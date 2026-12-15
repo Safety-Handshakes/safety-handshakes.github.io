@@ -414,3 +414,6 @@ body.focus section.block.keep { display: block; }
 @keyframes rise-c { 0% { transform: translateY(.5em) rotate(45deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: translateY(0) rotate(45deg); opacity: .8; } }
 @media (max-width: 640px) { .stats.three { grid-template-columns: 1fr; } .stats.three div + div { border-left: 0; border-top: 1px solid var(--rule); } }
 .stats .tenx strong::after { display: none !important; }
+.cite-link { margin: 14px 0 0; font-size: 14.5px; }
+.cite-link a { color: var(--ink-2); border-bottom: 1px solid var(--ink-4); padding-bottom: 1px; transition: color .15s, border-color .15s; }
+.cite-link a:hover { color: var(--blue); border-color: var(--blue); text-decoration: none; }
