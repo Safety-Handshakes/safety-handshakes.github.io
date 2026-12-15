@@ -110,7 +110,7 @@ h4 { margin: 0 0 14px; font-size: 15px; font-weight: 600; color: var(--ink); }
 .d-mon.alarm path { stroke: var(--red); }
 .d-edge { fill: none; stroke: #CBD1DC; stroke-width: 1.6; transition: stroke .3s, stroke-width .3s; }
 .d-edge.hs { stroke: var(--sky); stroke-dasharray: 6 5; }
-.d-edge.up { stroke: #E7C3D8; }
+.d-edge.up { stroke: #F7CFB6; stroke-dasharray: 6 5; }
 .d-lab { font-size: 12.5px; fill: var(--ink-3); }
 .d-world rect { fill: #E9ECF2; }
 .d-world text { font-size: 13px; fill: var(--ink-2); font-weight: 500; }
@@ -119,7 +119,7 @@ h4 { margin: 0 0 14px; font-size: 15px; font-weight: 600; color: var(--ink); }
 .d-edge.hot { stroke-width: 2.6; }
 .d-edge.hs.hot { stroke: var(--blue); }
 .d-edge.cmd.hot { stroke: var(--navy); }
-.d-edge.up.hot { stroke: #D27AAE; }
+.d-edge.up.hot { stroke: #E8956A; }
 .d-edge.con.hot { stroke: var(--blue); }
 .d-chip rect { fill: #fff; stroke: #DCE1EA; }
 .d-chip text { font-size: 12.5px; fill: var(--ink); font-weight: 500; }
@@ -286,7 +286,7 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
 .rp-log .ly { font-weight: 600; font-size: 12.5px; }
 .ly.G2, .ly.G1, .ly.G0 { color: var(--blue); font-family: "Times New Roman", serif; font-size: 16px !important; font-weight: 400 !important; }
 .ly sub { font-size: 10.5px; font-family: "Open Sauce Sans", sans-serif; font-style: normal; }
-.ly.feed, .ly.ATC, .ly.passenger, .ly.policy { color: #B4508A; }
+.ly.feed, .ly.ATC, .ly.passenger, .ly.policy { color: #D9783F; }
 .ly.task { color: var(--navy); }
 .ly.loop { color: var(--ink-3); }
 .rp-scrub { margin-top: 14px; grid-column: 1 / -1; }
@@ -362,3 +362,19 @@ footer { max-width: var(--wide); margin: 120px auto 0; padding: 28px 24px 56px; 
 .links .menu-pop a { border: 0; border-radius: 8px; padding: 8px 12px; display: block; font-size: 14.5px; }
 .links .menu-pop a:hover { background: var(--wash); }
 .links .menu-pop small { display: block; color: var(--ink-3); font-size: 12px; font-weight: 400; }
+/* violations stat: two bars, ours shrinks to a sliver */
+.stats .shrink { display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.sv-bars { display: grid; gap: 7px; max-width: 320px; margin: 0 auto; width: 100%; }
+.sv-row { display: grid; grid-template-columns: 136px 1fr; align-items: center; gap: 10px; }
+.sv-lab { font-size: 12.5px; color: var(--ink-2); text-align: right; white-space: nowrap; }
+.sv-row.ours .sv-lab { color: var(--blue); font-weight: 600; }
+.sv-track { height: 12px; display: block; }
+.sv-track i { display: block; height: 100%; border-radius: 4px; width: 100%; }
+.sv-base { background: #C9CED8; }
+.sv-ours { background: var(--blue); transition: width 1.8s cubic-bezier(.3,.7,.2,1) .25s; }
+.stats .shrink.go .sv-ours { width: 4.2%; }
+.stats .shrink div { padding: 0; border-left: 0; }
+.stats .shrink .sv-bars { padding: 0 6px; }
+.stats .shrink .sv-row { grid-template-columns: 158px 1fr; }
+.stats .shrink span.sv-lab { display: block; margin: 0; font-size: 13px; line-height: 1.2; }
+.stats .shrink span.sv-track { display: block; margin: 0; height: 12px; }

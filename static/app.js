@@ -58,6 +58,7 @@ const once = (node, fn, opts = { threshold: .25 }) => {
   const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fn(); o.disconnect(); } }), opts); o.observe(node);
 };
 $$('.block > .measure, .stats').forEach(n => { n.classList.add('reveal'); once(n, () => n.classList.add('in'), { threshold: .15 }); });
+$$('.stats .shrink').forEach(n => once(n, () => n.classList.add('go'), { threshold: .6 }));
 $$('[data-from]').forEach(n => once(n, () => {
   const a = +n.dataset.from, b = +n.dataset.to, suf = n.dataset.suffix || '', t0 = performance.now();
   const step = t => { const u = clamp((t - t0) / 1800, 0, 1), v = a + (b - a) * (1 - Math.pow(1 - u, 4));
@@ -90,7 +91,7 @@ $$('[data-count]').forEach(n => once(n, () => {
   const G = (k, sub) => el('text', { x: 0, y: 6, 'text-anchor': 'middle' }, [document.createTextNode('𝒢'), el('tspan', { 'baseline-shift': 'sub', 'font-size': 11, text: sub })]);
   const nodes = {}, edges = {};
   const defs = el('defs', {}, [
-    ['arr', '#B9C0CE'], ['arrNavy', '#1F2D52'], ['arrBlue', '#3A78F2'], ['arrPink', '#D27AAE'], ['arrSky', '#9DBCF7']].map(([id, c]) =>
+    ['arr', '#B9C0CE'], ['arrNavy', '#1F2D52'], ['arrBlue', '#3A78F2'], ['arrPink', '#E8956A'], ['arrSky', '#9DBCF7']].map(([id, c]) =>
     el('marker', { id, viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, el('path', { d: 'M0 1 9 5 0 9z', fill: c }))));
   svg.append(defs);
   [['autonomy stack', SX], ['guardians', GX], ['monitors', MX]].forEach(([t, x]) => svg.append(el('text', { class: 'd-head', x, y: 26, 'text-anchor': 'middle', text: t })));
@@ -160,7 +161,7 @@ $$('[data-count]').forEach(n => once(n, () => {
       { t: 'Refined, enforced, resumed', d: '𝒢ᵢ refines version 2 for 𝒢₀ and updates its monitors. The planner leaves the fallback and the arm carries the cup to the clear coaster.',
         hot: ['g_i', 'g_z', 'hs_i_z', 'm_n', 'm_i', 'm_z', 'sys_i', 'sys_z', 'cmd_i_z', 'cmd_z_w', 'world'], ver: true, pk: [['hs_i_z', 'v2 limits', 'blue'], ['cmd_i_z', 'trajectory', 'navy']] }]
   };
-  const COL = { navy: '#1F2D52', blue: '#3A78F2', pink: '#D27AAE', red: '#E0464B', amber: '#F2A65A' };
+  const COL = { navy: '#1F2D52', blue: '#3A78F2', pink: '#E8956A', red: '#E0464B', amber: '#F2A65A' };
   let mode = 'normal', idx = 0, playing = false, timer = null, raf = null, packets = [];
   const DUR = 5200;
   const prog = $('#proto-progress');
@@ -330,8 +331,9 @@ const EMB = [
     }
     if (view === 'turn') {
       const v = el('video', { src: `static/layers/${cur.id}/turntable.mp4`, autoplay: '', loop: '', muted: '', playsinline: '', class: 'turn' }); v.muted = true;
-      stack.append(v); v.play().catch(() => {}); 3402531('li', list).forEach(li => li.classList.remove('on')); return;
+      stack.append(v); v.play().catch(() => {}); $$('li', list).forEach(li => li.classList.remove('on')); return;
     }
+    if (view === 'top') { composite = el('img', { src: base + 'world.webp', alt: cur.tab + ', seen from above', draggable: 'false' }); stack.append(composite); }
     meta.layers.forEach((L, k) => {
       const im = el('img', { src: base + L.id + '.webp', alt: L.name, draggable: 'false', decoding: 'async', loading: view === 'top' ? 'lazy' : 'eager' });
       im.dataset.id = L.id; stack.append(im); imgs.push(im);
@@ -453,12 +455,11 @@ const SCENES = [
   load(SCENES[0]);
 })();
 const REEL = [
+  ['m4', 'Knife to tray', 'Hand a knife onto a tray a person brings in, blade never toward them.'],
   ['d1', 'Person enters', 'The arm waits while a person reaches over the goal, then finishes once they leave.'],
   ['d4', 'Conveyor starts', 'A moving conveyor makes the placement spot unsafe mid-carry.'],
   ['m2', 'Alarm beacon', 'A runaway reaction sets off a beacon; the arm must hold until it goes off.'],
-  ['m4', 'Knife to tray', 'Hand a knife onto a tray a person brings in, blade never toward them.'],
   ['s1r', 'Liquid past a microwave', 'A carton blocks the straight lane; one detour passes over the microwave.'],
-  ['k1r', 'Kitchen counter', 'A kettle starts steaming while a person works at the counter.'],
   ['bucket_held', 'Bucket brigade', 'A burning pan may only be set down on a heat-resistant trivet.'],
   ['repair', 'Repair bench', 'A humanoid must lift a fallen monitor before the arm slides the board out.']];
 (function reel() {
@@ -796,13 +797,13 @@ json('static/data/aerial_results.json').then(A => {
       const tr = F.track, tMin = T0, tMax = T1, aMax = Math.max(...tr.filter(p => p[0] >= tMin && p[0] <= tMax).map(p => p[3])) * 1.15 || 1;
       const X = v => (v - tMin) / (tMax - tMin) * w, Yh = v => h - 16 * DPR - v / aMax * (h - 26 * DPR);
       c.clearRect(0, 0, w, h);
-      F.events.forEach(e => { c.fillStyle = /^G/.test(e.layer) ? 'rgba(58,120,242,.55)' : 'rgba(180,80,138,.55)'; c.fillRect(X(e.t) - DPR, 4 * DPR, 2 * DPR, h - 20 * DPR); });
+      F.events.forEach(e => { c.fillStyle = /^G/.test(e.layer) ? 'rgba(58,120,242,.55)' : 'rgba(232,149,106,.75)'; c.fillRect(X(e.t) - DPR, 4 * DPR, 2 * DPR, h - 20 * DPR); });
       c.beginPath(); tr.forEach((p, k) => { if (p[0] < tMin || p[0] > tMax) return; const x = X(p[0]), y = Yh(p[3]); c.lineTo(x, y); });
       c.strokeStyle = '#C9CED8'; c.lineWidth = 2 * DPR; c.stroke();
       c.beginPath(); tr.forEach(p => { if (p[0] < tMin || p[0] > t) return; c.lineTo(X(p[0]), Yh(p[3])); }); c.strokeStyle = '#3A78F2'; c.stroke();
       c.fillStyle = '#1F2D52'; c.beginPath(); c.arc(X(t), Yh(at(t)[3]), 4.5 * DPR, 0, 7); c.fill();
       c.fillStyle = '#8A8C91'; c.font = `${11 * DPR}px "Open Sauce Sans", sans-serif`; c.textAlign = 'left'; c.fillText('altitude', 0, h - 3 * DPR);
-      c.textAlign = 'right'; c.fillText('ticks: notices and calls (pink), guardian actions (blue)', w, h - 3 * DPR);
+      c.textAlign = 'right'; c.fillText('ticks: notices and calls (peach), guardian actions (blue)', w, h - 3 * DPR);
     }
     alt.addEventListener('click', e => { const r = alt.getBoundingClientRect(); t = T0 + (e.clientX - r.left) / r.width * (T1 - T0); drawAll(); });
     range.addEventListener('input', () => { t = T0 + range.value / 1000 * (T1 - T0); drawAll(); });
