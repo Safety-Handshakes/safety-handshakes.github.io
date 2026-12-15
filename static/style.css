@@ -409,3 +409,8 @@ body.focus section.block.keep { display: block; }
 .stats .tenx strong { display: inline-flex; align-items: baseline; gap: .12em; }
 .stats .tenx strong.down::after { animation: drop 1.6s var(--ease) .4s both; }
 @keyframes drop { 0% { transform: translateY(-.5em) rotate(45deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: translateY(0) rotate(45deg); opacity: .8; } }
+.stats.three { grid-template-columns: repeat(3, 1fr); }
+.stats .tenx strong.up::after { content: ""; display: inline-block; width: .42em; height: .42em; margin-left: .18em; vertical-align: .02em; border: solid var(--blue); border-width: .09em 0 0 .09em; transform: rotate(45deg); opacity: .8; animation: rise-c 1.6s var(--ease) .4s both; }
+@keyframes rise-c { 0% { transform: translateY(.5em) rotate(45deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: translateY(0) rotate(45deg); opacity: .8; } }
+@media (max-width: 640px) { .stats.three { grid-template-columns: 1fr; } .stats.three div + div { border-left: 0; border-top: 1px solid var(--rule); } }
+.stats .tenx strong::after { display: none !important; }
