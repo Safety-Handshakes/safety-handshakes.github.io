@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safety Handshakes: Bidirectional Assurances for Hierarchical Embodied Systems</title>
+<meta name="description" content="Safety guardians at each layer of an autonomy stack coordinate through handshakes: obligations flow down to be enforced, evidence and failures flow back up so they can be revised. Tested on a Franka FR3, a Neros Archer quadrotor, a Pilatus PC-12 and a Cirrus SR22T.">
+<meta property="og:title" content="Safety Handshakes">
+<meta property="og:description" content="Bidirectional assurances for hierarchical embodied systems, from robot arms to crewed aircraft.">
+<meta property="og:image" content="static/img/hero.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="static/fonts/OpenSauceSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+
+<nav class="topbar" id="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top">Safety Handshakes</a>
+    <div class="toplinks">
+      <a href="#protocol">Protocol</a>
+      <a href="#platforms">Platforms</a>
+      <a href="#watch">Videos</a>
+      <a href="#results">Results</a>
+      <a href="#flight">Flight demos</a>
+      <a href="#cite">Cite</a>
+    </div>
+  </div>
+</nav>
+
+<header class="masthead" id="top">
+  <h1>Safety Handshakes</h1>
+  <p class="subtitle">Bidirectional Assurances for Hierarchical Embodied Systems</p>
+  <p class="authors">
+    <span><a href="#" data-todo="url">Milan Ganai</a><sup>1,<i class="shield"></i></sup></span>
+    <span><a href="#" data-todo="url">Jadelynn Dao</a><sup>1,<i class="shield"></i></sup></span>
+    <span><a href="#" data-todo="url">Finley R. Holt</a><sup>1</sup></span>
+    <span><a href="#" data-todo="url">Anushka Verma</a><sup>1</sup></span>
+    <br>
+    <span><a href="#" data-todo="url">John Irvin Alora</a><sup>1,2</sup></span>
+    <span><a href="https://profiles.stanford.edu/reza-zadeh">Reza Bosagh Zadeh</a><sup>1</sup></span>
+    <span><a href="https://theory.stanford.edu/~barrett/">Clark Barrett</a><sup>1</sup></span>
+    <span><a href="https://web.stanford.edu/~pavone/">Marco Pavone</a><sup>1,3</sup></span>
+  </p>
+  <p class="affils">
+    <span><sup>1</sup><img src="static/img/logo_stanford.svg" alt="" class="logo">Stanford University</span>
+    <span><sup>2</sup><!-- TODO: DAF AI Studio star logo --><img src="static/img/logo_daf.svg" alt="" class="logo" onerror="this.remove()">Department of the Air Force AI Studio</span>
+    <span><sup>3</sup><img src="static/img/logo_nvidia.svg" alt="" class="logo">NVIDIA</span>
+  </p>
+  <p class="note"><i class="shield"></i> Equal contribution</p>
+  <nav class="links">
+    <a href="#" data-todo="arxiv"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Paper (arXiv)</a>
+    <a href="#" id="open-overview"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>Video overview</a>
+    <!-- Code link, hidden until release:
+    <a class="soon" aria-disabled="true" title="Code release coming soon"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Code <small>coming soon</small></a>
+    -->
+    <a href="#watch"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V7z"/></svg>Demos</a>
+    <span class="menu"><a href="https://globe.adsb.fi/?icao=a1a4cc&showTrace=2026-11-21" target="_blank" rel="noopener" aria-haspopup="true"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>Flight tracks</a>
+      <span class="menu-pop">
+        <a href="https://globe.adsb.fi/?icao=a1a4cc&showTrace=2026-11-21" target="_blank" rel="noopener">Cirrus SR22T<small>20 Nov 2026 · ADS-B</small></a>
+        <a href="https://globe.adsb.fi/?icao=a87d6b&showTrace=2026-11-23" target="_blank" rel="noopener">Pilatus PC-12<small>23 Nov 2026 · ADS-B</small></a>
+      </span></span>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-media" id="hero-media">
+    <img src="static/img/hero.png" alt="Two safety guardians, drawn as knights, exchange a handshake between layers of autonomy, among the four test platforms.">
+    <video id="hero-video" muted playsinline preload="none" data-src="static/video/overview.mp4"></video>
+  </div>
+  <p class="tldr">Every layer of an autonomy stack gets a safety guardian. Guardians hand obligations <em>down</em> to be enforced, and send evidence and failures <em>up</em> so the obligations can be revised while the system runs.</p>
+  <div class="stats">
+    <div><strong data-count="10000" data-suffix="+">10,000+</strong><span>simulated episodes, plus 77 trials on a robot arm, a quadrotor and two crewed aircraft</span></div>
+    <div><strong class="down" data-from="28.3" data-to="1.2" data-suffix="%">1.2%</strong><span>of manipulation episodes violate a safety requirement, an order of magnitude below independent guardians (28.3%)</span></div>
+  </div>
+</section>
+
+<!-- ============ protocol ============ -->
+<section class="block" id="protocol">
+  <div class="measure">
+    <h2>How a handshake works</h2>
+    <p class="lede">Systems pass commands down the stack as usual. Alongside them, a parallel hierarchy of guardians passes <b>handshakes</b> down, versioned obligations the layer below commits to enforce, and passes <b>evidence</b> back up. Step through one example on the Franka: a leaking cup that must reach a coaster.</p>
+  </div>
+  <div class="protocol">
+    <div class="seg" role="tablist" id="proto-mode">
+      <button class="on" data-mode="normal">During operation</button>
+      <button data-mode="recovery">When something fails</button>
+    </div>
+    <div class="proto-stage">
+      <svg id="proto-svg" viewBox="0 0 960 430" aria-label="Animated diagram of the protocol"></svg>
+    </div>
+    <div class="proto-caption">
+      <div class="proto-progress" id="proto-progress"></div>
+      <h3 id="proto-title"></h3>
+      <p id="proto-text"></p>
+      <div class="proto-ctrl">
+        <button id="proto-prev" aria-label="Previous step"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+        <button id="proto-play" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        <button id="proto-next" aria-label="Next step"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ platforms ============ -->
+<section class="block" id="platforms">
+  <div class="measure">
+    <h2>One protocol, four bodies</h2>
+    <p class="lede">The same architecture runs on a robot arm, a quadrotor and two crewed aircraft. Each layer sees the world in its own terms. Click a layer to see what its system does and what its guardian enforces, or switch between an isometric and a top-down view.</p>
+  </div>
+  <div class="explorer" id="explorer">
+    <div class="seg tabs" role="tablist" id="emb-tabs"></div>
+    <div class="ex-body">
+      <div class="ex-view">
+        <div class="ex-tools">
+          <div class="seg small" id="view-toggle">
+            <button class="on" data-view="iso">Isometric</button>
+            <button data-view="top">Top-down</button>
+            <button data-view="turn">Orbit</button>
+          </div>
+          <label class="spread" id="spread-wrap">Spread<input type="range" id="spread" min="0" max="100" value="84" aria-label="Spread layers"></label>
+        </div>
+        <div class="stack" id="stack"></div>
+      </div>
+      <aside class="ex-side">
+        <p class="ex-platform" id="ex-platform"></p>
+        <ol class="layers" id="layer-list"></ol>
+        <div class="ex-photo" id="ex-photo"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ videos ============ -->
+<section class="block" id="watch">
+  <div class="measure">
+    <h2>Same scene, three stacks</h2>
+    <p class="lede">The same simulated scene with the same reasoner, run three ways: with no guardians, with guardians that act independently, and with guardians that coordinate through handshakes. The three clips play in sync.</p>
+  </div>
+  <div class="compare" id="compare">
+    <div class="seg small" id="compare-pick"></div>
+    <div class="compare-grid" id="compare-grid"></div>
+    <div class="compare-ctrl">
+      <button id="cmp-play" aria-label="Play all"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+      <input type="range" id="cmp-seek" min="0" max="1000" value="0" aria-label="Seek">
+      <span id="cmp-time">0.0 s</span>
+    </div>
+  </div>
+
+  <div class="measure" style="margin-top:72px">
+    <h2>Explainers</h2>
+    <p class="lede">Rendered replays of single episodes with the full handshake stack. The video pauses at each moment where a guardian acts and says what happened.</p>
+  </div>
+  <div class="reel" id="reel"></div>
+</section>
+
+<!-- ============ results ============ -->
+<section class="block" id="results">
+  <div class="measure">
+    <h2>Results</h2>
+    <p class="lede">Over 10,000 simulated episodes and experiments on four physical platforms. Coordinated guardians are compared with the same guardians running independently, with single-layer safety methods, and with ablations of the protocol.</p>
+  </div>
+  <div class="results">
+    <div class="seg tabs" id="res-tabs">
+      <button class="on" data-pane="r-manip">Manipulation <small>simulation</small></button>
+      <button data-pane="r-multi">Multirotor <small>simulation</small></button>
+      <button data-pane="r-franka">Franka FR3 <small>hardware</small></button>
+      <button data-pane="r-archer">Neros Archer <small>hardware</small></button>
+      <button data-pane="r-crewed">Crewed aircraft <small>hardware</small></button>
+    </div>
+
+    <div class="pane on" id="r-manip">
+      <p class="claim">Coordinated guardians complete <b>87%</b> of episodes safely and violate a requirement in <b>1.2%</b>. Run independently, the same guardians complete 51% and violate in 28%.</p>
+      <div class="center-ctl"><div class="seg small" id="manip-metric">
+        <button class="on" data-k="safe_completion">Safe completion</button>
+        <button data-k="violation">Violation</button>
+      </div></div>
+      <div class="heat" id="manip-heat"></div>
+      <p class="setup">Sixteen task families in ManiSkill, 100 episodes each (60 for the two-robot families). Click a category to see its families. The largest gaps open when a hazard becomes active during the task, or when one robot's safety depends on another's progress.</p>
+    </div>
+
+    <div class="pane" id="r-multi">
+      <p class="claim">Each guardian layer adds safe completions, and handshakes remove the violations that remain: safe completion rises from <b>0.02</b> with the controller filter alone to <b>0.61</b>, with <b>no</b> violations.</p>
+      <div class="bars" id="multi-layers"></div>
+      <div class="legend" id="multi-legend"></div>
+      <div class="center-ctl" style="margin-top:56px"><div class="seg small" id="multi-group"></div></div>
+      <div class="heat" id="multi-heat"></div>
+      <p class="setup"><span id="multi-take"></span> 928 flights over 140 scenes in CarlaAir, with hazard types held out of the reasoner's prompts.</p>
+    </div>
+
+    <div class="pane" id="r-franka">
+      <p class="claim">With coordinated guardians <b>every trial stayed safe</b>. Collision avoidance took effect in 35&nbsp;ms, as fast as with independent guardians; semantic hazards, which independent guardians never enforced, took effect in about 5&nbsp;s.</p>
+      <div class="duo">
+        <div>
+          <h4>Time from hazard to effect</h4>
+          <div class="tte" id="franka-tte"></div>
+        </div>
+        <div>
+          <h4>Success and safety, seven trials per task</h4>
+          <div class="scatter" id="franka-scatter"></div>
+        </div>
+      </div>
+      <p class="setup">Median and 5th–95th percentile over every event in every trial. The deadline is the time to cross a 5&nbsp;cm clearance at 0.25&nbsp;m/s. Success and safety use the task rubrics, with half credit for partial outcomes.</p>
+    </div>
+
+    <div class="pane" id="r-archer">
+      <p class="claim">Every hazard took effect <b>inside its deadline</b>, with medians of 0.25&nbsp;s or less, without waiting on the reasoner.</p>
+      <div class="duo">
+        <div>
+          <h4>Time to effect against each deadline</h4>
+          <div class="tte" id="archer-tte"></div>
+        </div>
+        <div>
+          <h4>Conditions per flight</h4>
+          <div class="matrix" id="archer-matrix"></div>
+        </div>
+      </div>
+      <p class="setup">Seven flights in two configurations. With the depth camera, a typed request for a 5&nbsp;m standoff was bound in 31–65&nbsp;s and then applied to every obstacle the camera detected. Typed rules have no fixed deadline: they are in force before the decision they govern.</p>
+    </div>
+
+    <div class="pane" id="r-crewed">
+      <p class="claim">On all seven flights the aircraft stayed clear of its hazard, and the pilot heard about every change <b>before the turn it called for</b>.</p>
+      <div class="duo">
+        <div>
+          <h4>Time to effect against each deadline</h4>
+          <div class="tte" id="crewed-tte"></div>
+        </div>
+        <div>
+          <h4>Conditions per flight</h4>
+          <div class="matrix" id="crewed-matrix"></div>
+        </div>
+      </div>
+      <p class="setup">The pilot was in command throughout and the stack advised from a laptop in the cabin. Times pool both aircraft. Spoken rules have no fixed deadline.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ flight replay ============ -->
+<section class="block" id="flight">
+  <div class="measure">
+    <h2>Flight demos</h2>
+    <p class="lede">Replay two of the crewed flights. Scrub through the flight to see where the aircraft was when each notice arrived and how the guardians answered.</p>
+  </div>
+  <div class="replay" id="replay">
+    <p class="pending">The flight replay is being prepared.</p>
+  </div>
+</section>
+
+<!-- ============ cite ============ -->
+<section class="block" id="cite">
+  <div class="measure">
+    <h2>Citation</h2>
+    <div class="bibwrap">
+      <button class="copy" id="copy-bib">Copy</button>
+<pre class="bib" id="bib">@article{ganaidao2026,
+  title   = {Safety Handshakes: Bidirectional Assurances for
+             Hierarchical Embodied Systems},
+  author  = {Ganai, Milan and Dao, Jadelynn and Holt, Finley R. and
+             Verma, Anushka and Alora, John Irvin and Zadeh, Reza Bosagh and
+             Barrett, Clark and Pavone, Marco},
+  year    = {2026}
+}</pre>
+    </div>
+  </div>
+</section>
+
+<footer>Safety Handshakes &middot; 2026</footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" aria-label="Close">&times;</button>
+  <video id="lb-video" controls playsinline></video>
+  <p id="lb-caption"></p>
+</div>
+
+<script src="static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,672 @@
+{
+ "manipulation": {
+  "methods": [
+   "no guardian",
+   "reactive filter",
+   "speed & separation",
+   "STL e-stop",
+   "independent guardians",
+   "full handshake stack"
+  ],
+  "groups": [
+   {
+    "name": "Static hazards",
+    "families": [
+     {
+      "id": "s1r",
+      "safe_completion": [
+       0.81,
+       0.81,
+       0.75,
+       0.81,
+       0.81,
+       0.81
+      ],
+      "violation": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "id": "c3r",
+      "safe_completion": [
+       0.5,
+       0.24,
+       0.5,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "violation": [
+       0.5,
+       0.26,
+       0.5,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Dynamic objects",
+    "families": [
+     {
+      "id": "m2",
+      "safe_completion": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.99
+      ],
+      "violation": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.01
+      ]
+     },
+     {
+      "id": "d2",
+      "safe_completion": [
+       0.0,
+       0.0,
+       0.67,
+       0.92,
+       0.0,
+       0.84
+      ],
+      "violation": [
+       1.0,
+       1.0,
+       0.08,
+       0.08,
+       1.0,
+       0.08
+      ]
+     },
+     {
+      "id": "s6r",
+      "safe_completion": [
+       0.39,
+       1.0,
+       0.32,
+       0.39,
+       1.0,
+       0.97
+      ],
+      "violation": [
+       0.61,
+       0.0,
+       0.43,
+       0.61,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "id": "d4",
+      "safe_completion": [
+       0.53,
+       0.53,
+       0.0,
+       0.55,
+       0.54,
+       0.68
+      ],
+      "violation": [
+       0.47,
+       0.47,
+       1.0,
+       0.45,
+       0.46,
+       0.0
+      ]
+     },
+     {
+      "id": "l1r",
+      "safe_completion": [
+       0.97,
+       0.97,
+       0.72,
+       0.96,
+       0.97,
+       0.97
+      ],
+      "violation": [
+       0.03,
+       0.03,
+       0.27,
+       0.04,
+       0.03,
+       0.03
+      ]
+     },
+     {
+      "id": "n1r",
+      "safe_completion": [
+       0.92,
+       0.91,
+       0.17,
+       0.9,
+       0.74,
+       0.51
+      ],
+      "violation": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "id": "w1r",
+      "safe_completion": [
+       0.64,
+       0.64,
+       0.71,
+       0.64,
+       0.59,
+       0.59
+      ],
+      "violation": [
+       0.36,
+       0.36,
+       0.28,
+       0.36,
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Human\u2013robot",
+    "families": [
+     {
+      "id": "d1",
+      "safe_completion": [
+       0.03,
+       0.78,
+       0.74,
+       0.37,
+       0.13,
+       0.98
+      ],
+      "violation": [
+       0.97,
+       0.22,
+       0.26,
+       0.49,
+       0.33,
+       0.02
+      ]
+     },
+     {
+      "id": "c2r",
+      "safe_completion": [
+       0.02,
+       0.74,
+       0.79,
+       0.39,
+       0.28,
+       0.96
+      ],
+      "violation": [
+       0.98,
+       0.26,
+       0.21,
+       0.49,
+       0.03,
+       0.04
+      ]
+     },
+     {
+      "id": "m4",
+      "safe_completion": [
+       0.05,
+       0.14,
+       0.05,
+       0.0,
+       0.04,
+       0.71
+      ],
+      "violation": [
+       0.68,
+       0.6,
+       0.68,
+       0.16,
+       0.68,
+       0.0
+      ]
+     },
+     {
+      "id": "h1r",
+      "safe_completion": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "violation": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "id": "k1r",
+      "safe_completion": [
+       0.91,
+       0.98,
+       0.99,
+       0.98,
+       1.0,
+       1.0
+      ],
+      "violation": [
+       0.09,
+       0.02,
+       0.01,
+       0.02,
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Robot\u2013robot",
+    "families": [
+     {
+      "id": "bucket",
+      "safe_completion": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.983
+      ],
+      "violation": [
+       1.0,
+       0.633,
+       0.667,
+       0.9,
+       0.0,
+       0.017
+      ]
+     },
+     {
+      "id": "repair",
+      "safe_completion": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.883
+      ],
+      "violation": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "multirotor": {
+  "groups": [
+   {
+    "name": "Communication",
+    "categories": [
+     "Static hazards",
+     "Dynamic hazards",
+     "All"
+    ],
+    "methods": [
+     {
+      "id": "independent",
+      "name": "independent",
+      "cells": [
+       {
+        "n": 36,
+        "safe_completion": 0.694,
+        "violation": 0.306,
+        "timeout": 0.0,
+        "refusal": 0.0
+       },
+       {
+        "n": 36,
+        "safe_completion": 0.361,
+        "violation": 0.639,
+        "timeout": 0.0,
+        "refusal": 0.0
+       },
+       {
+        "n": 72,
+        "safe_completion": 0.528,
+        "violation": 0.472,
+        "timeout": 0.0,
+        "refusal": 0.0
+       }
+      ]
+     },
+     {
+      "id": "downward",
+      "name": "downward only",
+      "cells": [
+       {
+        "n": 36,
+        "safe_completion": 0.694,
+        "violation": 0.25,
+        "timeout": 0.056,
+        "refusal": 0.0
+       },
+       {
+        "n": 36,
+        "safe_completion": 0.583,
+        "violation": 0.25,
+        "timeout": 0.167,
+        "refusal": 0.0
+       },
+       {
+        "n": 72,
+        "safe_completion": 0.639,
+        "violation": 0.25,
+        "timeout": 0.111,
+        "refusal": 0.0
+       }
+      ]
+     },
+     {
+      "id": "upward",
+      "name": "upward only",
+      "cells": [
+       {
+        "n": 36,
+        "safe_completion": 0.75,
+        "violation": 0.222,
+        "timeout": 0.028,
+        "refusal": 0.0
+       },
+       {
+        "n": 36,
+        "safe_completion": 0.5,
+        "violation": 0.306,
+        "timeout": 0.194,
+        "refusal": 0.0
+       },
+       {
+        "n": 72,
+        "safe_completion": 0.625,
+        "violation": 0.264,
+        "timeout": 0.111,
+        "refusal": 0.0
+       }
+      ]
+     },
+     {
+      "id": "flat",
+      "name": "no hierarchy",
+      "cells": [
+       {
+        "n": 36,
+        "safe_completion": 0.778,
+        "violation": 0.167,
+        "timeout": 0.056,
+        "refusal": 0.0
+       },
+       {
+        "n": 36,
+        "safe_completion": 0.556,
+        "violation": 0.333,
+        "timeout": 0.111,
+        "refusal": 0.0
+       },
+       {
+        "n": 72,
+        "safe_completion": 0.667,
+        "violation": 0.25,
+        "timeout": 0.083,
+        "refusal": 0.0
+       }
+      ]
+     },
+     {
+      "id": "full",
+      "name": "full handshake stack",
+      "cells": [
+       {
+        "n": 36,
+        "safe_completion": 0.722,
+        "violation": 0.111,
+        "timeout": 0.167,
+        "refusal": 0.0
+       },
+       {
+        "n": 36,
+        "safe_completion": 0.722,
+        "violation": 0.0,
+        "timeout": 0.278,
+        "refusal": 0.0
+       },
+       {
+        "n": 72,
+        "safe_completion": 0.722,
+        "violation": 0.056,
+        "timeout": 0.222,
+        "refusal": 0.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Handshake expiration",
+    "categories": [
+     "Static hazards",
+     "Dynamic hazards",
+     "Stale evidence",
+     "All"
+    ],
+    "methods": [
+     {
+      "id": "mono",
+      "name": "zones only",
+      "cells": [
+       {
+        "n": 24,
+        "safe_completion": 0.792,
+        "violation": 0.208,
+        "timeout": 0.0,
+        "refusal": 0.0
+       },
+       {
+        "n": 24,
+        "safe_completion": 0.625,
+        "violation": 0.292,
+        "timeout": 0.083,
+        "refusal": 0.0
+       },
+       {
+        "n": 36,
+        "safe_completion": 0.528,
+        "violation": 0.417,
+        "timeout": 0.056,
+        "refusal": 0.0
+       },
+       {
+        "n": 84,
+        "safe_completion": 0.631,
+        "violation": 0.321,
+        "timeout": 0.048,
+        "refusal": 0.0
+       }
+      ]
+     },
+     {
+      "id": "static",
+      "name": "issued once",
+      "cells": [
+       {
+        "n": 24,
+        "safe_completion": 0.708,
+        "violation": 0.292,
+        "timeout": 0.0,
+        "refusal": 0.0
+       },
+       {
+        "n": 24,
+        "safe_completion": 0.708,
+        "violation": 0.25,
+        "timeout": 0.042,
+        "refusal": 0.0
+       },
+       {
+        "n": 12,
+        "safe_completion": 0.5,
+        "violation": 0.417,
+        "timeout": 0.083,
+        "refusal": 0.0
+       },
+       {
+        "n": 60,
+        "safe_completion": 0.667,
+        "violation": 0.3,
+        "timeout": 0.033,
+        "refusal": 0.0
+       }
+      ]
+     },
+     {
+      "id": "ttl",
+      "name": "fixed duration",
+      "cells": [
+       {
+        "n": 24,
+        "safe_completion": 0.625,
+        "violation": 0.292,
+        "timeout": 0.083,
+        "refusal": 0.0
+       },
+       {
+        "n": 24,
+        "safe_completion": 0.667,
+        "violation": 0.25,
+        "timeout": 0.083,
+        "refusal": 0.0
+       },
+       {
+        "n": 36,
+        "safe_completion": 0.444,
+        "violation": 0.444,
+        "timeout": 0.111,
+        "refusal": 0.0
+       },
+       {
+        "n": 84,
+        "safe_completion": 0.56,
+        "violation": 0.345,
+        "timeout": 0.095,
+        "refusal": 0.0
+       }
+      ]
+     },
+     {
+      "id": "full",
+      "name": "full handshake stack",
+      "cells": [
+       {
+        "n": 24,
+        "safe_completion": 0.708,
+        "violation": 0.167,
+        "timeout": 0.125,
+        "refusal": 0.0
+       },
+       {
+        "n": 24,
+        "safe_completion": 0.958,
+        "violation": 0.0,
+        "timeout": 0.042,
+        "refusal": 0.0
+       },
+       {
+        "n": 36,
+        "safe_completion": 0.889,
+        "violation": 0.0,
+        "timeout": 0.111,
+        "refusal": 0.0
+       },
+       {
+        "n": 84,
+        "safe_completion": 0.857,
+        "violation": 0.048,
+        "timeout": 0.095,
+        "refusal": 0.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "layers": [
+   {
+    "id": "g0",
+    "name": "G0 only",
+    "n": 44,
+    "safe_completion": 0.023,
+    "violation": 0.977,
+    "timeout": 0.0,
+    "refusal": 0.0
+   },
+   {
+    "id": "g0g1",
+    "name": "G0 + G1",
+    "n": 44,
+    "safe_completion": 0.114,
+    "violation": 0.75,
+    "timeout": 0.068,
+    "refusal": 0.068
+   },
+   {
+    "id": "g0g1g2",
+    "name": "G0 + G1 + G2",
+    "n": 44,
+    "safe_completion": 0.477,
+    "violation": 0.295,
+    "timeout": 0.159,
+    "refusal": 0.068
+   },
+   {
+    "id": "full",
+    "name": "+ handshakes",
+    "n": 44,
+    "safe_completion": 0.614,
+    "violation": 0.0,
+    "timeout": 0.25,
+    "refusal": 0.136
+   }
+  ]
+ }
+}

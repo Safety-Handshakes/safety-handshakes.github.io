@@ -1,0 +1,112 @@
+{
+ "quad_tte": [
+  {
+   "kind": "Airspace notice",
+   "deadline": 3.2,
+   "median": 0.2,
+   "lo": 0.2,
+   "hi": 0.2
+  },
+  {
+   "kind": "Hazard check",
+   "deadline": 1.74,
+   "median": 0.25,
+   "lo": 0.2,
+   "hi": 0.3
+  },
+  {
+   "kind": "Obstacle detection",
+   "deadline": 0.8,
+   "median": 0.173,
+   "lo": 0.148,
+   "hi": 0.566
+  },
+  {
+   "kind": "Spoken or typed rule",
+   "deadline": null,
+   "median": 39.0,
+   "lo": 8.8,
+   "hi": 71.6
+  }
+ ],
+ "quad_conditions": {
+  "battery": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "ceiling": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "geofence": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "standoff": [
+   1,
+   1,
+   0,
+   1
+  ],
+  "no_takeover": [
+   1,
+   1,
+   0,
+   1
+  ],
+  "crew_told": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "delivered": [
+   1,
+   1,
+   0,
+   1
+  ],
+  "landed": [
+   1,
+   1,
+   0,
+   1
+  ]
+ },
+ "crewed_tte": [
+  {
+   "kind": "Airspace notice",
+   "deadline": 5.0,
+   "median": 1.0,
+   "lo": 1.0,
+   "hi": 1.0
+  },
+  {
+   "kind": "Hazard check",
+   "deadline": 5.0,
+   "median": 0.075,
+   "lo": 0.07,
+   "hi": 0.11
+  },
+  {
+   "kind": "Radio call",
+   "deadline": 10.0,
+   "median": 1.55,
+   "lo": 1.15,
+   "hi": 2.97
+  },
+  {
+   "kind": "Spoken rule",
+   "deadline": null,
+   "median": 30.0,
+   "lo": 28.0,
+   "hi": 67.0
+  }
+ ]
+}

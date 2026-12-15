@@ -1,0 +1,18 @@
+{
+ "sr22t": {
+  "url": "https://globe.adsb.fi/?icao=a1a4cc&showTrace=2026-11-21",
+  "url_alt": "https://globe.adsbexchange.com/?icao=a1a4cc&showTrace=2026-11-21",
+  "label": "Cirrus SR22T: full ADS-B track of the flight day on adsb.fi (2026-11-21 UTC)",
+  "label_alt": "the same track on ADS-B Exchange",
+  "date_utc": "2026-11-21",
+  "date_local": "2026-11-20"
+ },
+ "pc12": {
+  "url": "https://globe.adsb.fi/?icao=a87d6b&showTrace=2026-11-23",
+  "url_alt": "https://globe.adsbexchange.com/?icao=a87d6b&showTrace=2026-11-23",
+  "label": "Pilatus PC-12: full ADS-B track of the flight day on adsb.fi (2026-11-23 UTC)",
+  "label_alt": "the same track on ADS-B Exchange",
+  "date_utc": "2026-11-23",
+  "date_local": "2026-11-23"
+ }
+}

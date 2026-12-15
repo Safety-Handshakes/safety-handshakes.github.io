@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path d="M32 3 56 12.5v18C56 45 46.2 56.5 32 61 17.8 56.5 8 45 8 30.5v-18z" fill="#3A78F2"/>
+  <path d="M32 3 56 12.5v18C56 45 46.2 56.5 32 61z" fill="#2B3BC4" opacity=".35"/>
+  <text x="29" y="41" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="27" fill="#fff">G<tspan font-size="15" dy="5">i</tspan></text>
+</svg>

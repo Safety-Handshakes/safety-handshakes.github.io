@@ -1,0 +1,212 @@
+{
+ "layers": [
+  {
+   "id": "world",
+   "name": "Aircraft and world",
+   "description": "aircraft and world: terrain, the flown track, the PC-12",
+   "z": 0.0
+  },
+  {
+   "id": "ctrl",
+   "name": "Autopilot",
+   "description": "controller: the flight as flown, under the rules it must keep",
+   "z": 175.0
+  },
+  {
+   "id": "policy",
+   "name": "Planner",
+   "description": "policy: what it sees, and the route it plans around it",
+   "z": 350.0
+  },
+  {
+   "id": "task",
+   "name": "Task agent",
+   "description": "task agent: from here to Minden-Tahoe via Truckee",
+   "z": 525.0
+  },
+  {
+   "id": "inputs",
+   "name": "External inputs",
+   "description": "external inputs: not a layer of the stack (dashed)",
+   "z": 665.0
+  }
+ ],
+ "extras": [
+  "frame"
+ ],
+ "region": [
+  -120.0,
+  -120.0,
+  120.0,
+  120.0
+ ],
+ "iso": {
+  "width": 1600,
+  "height": 2971,
+  "camera": {
+   "type": "ORTHO",
+   "ortho_scale": 975.9069213867188,
+   "location": [
+    -1837.1173095703125,
+    -1837.1173095703125,
+    1852.5
+   ],
+   "rotation_euler": [
+    1.0471975803375244,
+    4.167318934378272e-09,
+    -0.7853983044624329
+   ]
+  },
+  "layers": {
+   "world": {
+    "center_px": [
+     800.0,
+     2414.9
+    ],
+    "corners_px": [
+     [
+      800.0,
+      2673.2
+     ],
+     [
+      1316.6,
+      2414.9
+     ],
+     [
+      800.0,
+      2156.5
+     ],
+     [
+      283.4,
+      2414.9
+     ]
+    ]
+   },
+   "ctrl": {
+    "center_px": [
+     800.0,
+     1953.5
+    ],
+    "corners_px": [
+     [
+      800.0,
+      2211.8
+     ],
+     [
+      1316.6,
+      1953.5
+     ],
+     [
+      800.0,
+      1695.2
+     ],
+     [
+      283.4,
+      1953.5
+     ]
+    ]
+   },
+   "policy": {
+    "center_px": [
+     800.0,
+     1492.1
+    ],
+    "corners_px": [
+     [
+      800.0,
+      1750.4
+     ],
+     [
+      1316.6,
+      1492.1
+     ],
+     [
+      800.0,
+      1233.8
+     ],
+     [
+      283.4,
+      1492.1
+     ]
+    ]
+   },
+   "task": {
+    "center_px": [
+     800.0,
+     1030.7
+    ],
+    "corners_px": [
+     [
+      800.0,
+      1289.0
+     ],
+     [
+      1316.6,
+      1030.7
+     ],
+     [
+      800.0,
+      772.4
+     ],
+     [
+      283.4,
+      1030.7
+     ]
+    ]
+   },
+   "inputs": {
+    "center_px": [
+     800.0,
+     661.6
+    ],
+    "corners_px": [
+     [
+      800.0,
+      919.9
+     ],
+     [
+      1316.6,
+      661.6
+     ],
+     [
+      800.0,
+      403.3
+     ],
+     [
+      283.4,
+      661.6
+     ]
+    ]
+   }
+  }
+ },
+ "top": {
+  "width": 1400,
+  "height": 1400,
+  "units_per_px": 0.18514285714285716,
+  "center": [
+   0.0,
+   0.0
+  ],
+  "note": "north (+y) up; region corners in px. world.webp = the world layer from straight above; <layer>.webp = the world (slightly washed/desaturated) with that layer's content projected flat on it (no slab plane); all.webp = the world with every layer's content. Same camera/framing for every image (crossfade-safe).",
+  "region_px": [
+   [
+    51.85185185185196,
+    1348.148148148148
+   ],
+   [
+    1348.148148148148,
+    1348.148148148148
+   ],
+   [
+    1348.148148148148,
+    51.85185185185196
+   ],
+   [
+    51.85185185185196,
+    51.85185185185196
+   ]
+  ],
+  "mode": "overlay"
+ }
+}

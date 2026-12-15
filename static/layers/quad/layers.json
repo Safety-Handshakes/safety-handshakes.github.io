@@ -1,0 +1,182 @@
+{
+ "layers": [
+  {
+   "id": "world",
+   "name": "Drone and world",
+   "description": "drone and world",
+   "z": 0.0
+  },
+  {
+   "id": "ctrl",
+   "name": "Controller",
+   "description": "controller: bounding volumes",
+   "z": 220.0
+  },
+  {
+   "id": "policy",
+   "name": "Planner",
+   "description": "policy: every obstacle as avoid cells; the plan as a wall",
+   "z": 460.0
+  },
+  {
+   "id": "task",
+   "name": "Task agent",
+   "description": "task agent: fixed field and start, chosen end point",
+   "z": 640.0
+  }
+ ],
+ "extras": [
+  "frame"
+ ],
+ "region": [
+  -135.0,
+  -135.0,
+  135.0,
+  135.0
+ ],
+ "iso": {
+  "width": 1600,
+  "height": 2971,
+  "camera": {
+   "type": "ORTHO",
+   "ortho_scale": 954.2562866210938,
+   "location": [
+    -1837.1173095703125,
+    -1837.1173095703125,
+    1840.0
+   ],
+   "rotation_euler": [
+    1.0471975803375244,
+    4.167318934378272e-09,
+    -0.7853983044624329
+   ]
+  },
+  "layers": {
+   "world": {
+    "center_px": [
+     800.0,
+     2402.2
+    ],
+    "corners_px": [
+     [
+      800.0,
+      2699.4
+     ],
+     [
+      1394.4,
+      2402.2
+     ],
+     [
+      800.0,
+      2105.0
+     ],
+     [
+      205.6,
+      2402.2
+     ]
+    ]
+   },
+   "ctrl": {
+    "center_px": [
+     800.0,
+     1809.1
+    ],
+    "corners_px": [
+     [
+      800.0,
+      2106.3
+     ],
+     [
+      1394.4,
+      1809.1
+     ],
+     [
+      800.0,
+      1511.9
+     ],
+     [
+      205.6,
+      1809.1
+     ]
+    ]
+   },
+   "policy": {
+    "center_px": [
+     800.0,
+     1161.9
+    ],
+    "corners_px": [
+     [
+      800.0,
+      1459.1
+     ],
+     [
+      1394.4,
+      1161.9
+     ],
+     [
+      800.0,
+      864.7
+     ],
+     [
+      205.6,
+      1161.9
+     ]
+    ]
+   },
+   "task": {
+    "center_px": [
+     800.0,
+     676.6
+    ],
+    "corners_px": [
+     [
+      800.0,
+      973.8
+     ],
+     [
+      1394.4,
+      676.6
+     ],
+     [
+      800.0,
+      379.4
+     ],
+     [
+      205.6,
+      676.6
+     ]
+    ]
+   }
+  }
+ },
+ "top": {
+  "width": 1400,
+  "height": 1400,
+  "units_per_px": 0.2082857142857143,
+  "center": [
+   0.0,
+   0.0
+  ],
+  "note": "north (+y) up; region corners in px. world.webp = the world layer from straight above; <layer>.webp = the world (slightly washed/desaturated) with that layer's content projected flat on it (no slab plane); all.webp = the world with every layer's content. Same camera/framing for every image (crossfade-safe).",
+  "region_px": [
+   [
+    51.85185185185196,
+    1348.148148148148
+   ],
+   [
+    1348.148148148148,
+    1348.148148148148
+   ],
+   [
+    1348.148148148148,
+    51.85185185185196
+   ],
+   [
+    51.85185185185196,
+    51.85185185185196
+   ]
+  ],
+  "mode": "overlay"
+ }
+}

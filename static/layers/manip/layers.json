@@ -1,0 +1,182 @@
+{
+ "layers": [
+  {
+   "id": "world",
+   "name": "Robot and world",
+   "description": "robot and world",
+   "z": 0.0
+  },
+  {
+   "id": "ctrl",
+   "name": "Controller",
+   "description": "controller: setpoints along the transport, with heading; keep-out = where the arm is and where it moves",
+   "z": 425.0
+  },
+  {
+   "id": "policy",
+   "name": "Policy",
+   "description": "policy: end-effector targets along the same transport, carrying the block",
+   "z": 645.0
+  },
+  {
+   "id": "plan",
+   "name": "Planner",
+   "description": "planner: home, the goal state, the moves that get there, the person",
+   "z": 865.0
+  }
+ ],
+ "extras": [
+  "frame"
+ ],
+ "region": [
+  -150.0,
+  -132.0,
+  240.0,
+  186.0
+ ],
+ "iso": {
+  "width": 1600,
+  "height": 2773,
+  "camera": {
+   "type": "ORTHO",
+   "ortho_scale": 1139.427734375,
+   "location": [
+    -1837.1173095703125,
+    1837.1173095703125,
+    1952.5
+   ],
+   "rotation_euler": [
+    1.0471974611282349,
+    -1.9599385225888e-08,
+    -2.356194496154785
+   ]
+  },
+  "layers": {
+   "world": {
+    "center_px": [
+     676.1,
+     2324.7
+    ],
+    "corners_px": [
+     [
+      1285.3,
+      2355.7
+     ],
+     [
+      614.1,
+      2020.1
+     ],
+     [
+      66.9,
+      2293.7
+     ],
+     [
+      738.0,
+      2629.3
+     ]
+    ]
+   },
+   "ctrl": {
+    "center_px": [
+     676.1,
+     1429.0
+    ],
+    "corners_px": [
+     [
+      1285.3,
+      1459.9
+     ],
+     [
+      614.1,
+      1124.4
+     ],
+     [
+      66.9,
+      1398.0
+     ],
+     [
+      738.0,
+      1733.6
+     ]
+    ]
+   },
+   "policy": {
+    "center_px": [
+     676.1,
+     965.3
+    ],
+    "corners_px": [
+     [
+      1285.3,
+      996.3
+     ],
+     [
+      614.1,
+      660.7
+     ],
+     [
+      66.9,
+      934.3
+     ],
+     [
+      738.0,
+      1269.9
+     ]
+    ]
+   },
+   "plan": {
+    "center_px": [
+     676.1,
+     501.6
+    ],
+    "corners_px": [
+     [
+      1285.3,
+      532.6
+     ],
+     [
+      614.1,
+      197.0
+     ],
+     [
+      66.9,
+      470.6
+     ],
+     [
+      738.0,
+      806.2
+     ]
+    ]
+   }
+  }
+ },
+ "top": {
+  "width": 1400,
+  "height": 1400,
+  "units_per_px": 0.3008571428571429,
+  "center": [
+   45.0,
+   27.0
+  ],
+  "note": "north (+y) up; region corners in px. world.webp = the world layer from straight above; <layer>.webp = the world (slightly washed/desaturated) with that layer's content projected flat on it (no slab plane); all.webp = the world with every layer's content. Same camera/framing for every image (crossfade-safe).",
+  "region_px": [
+   [
+    51.85185185185196,
+    1228.4900284900284
+   ],
+   [
+    1348.148148148148,
+    1228.4900284900284
+   ],
+   [
+    1348.148148148148,
+    171.5099715099716
+   ],
+   [
+    51.85185185185196,
+    171.5099715099716
+   ]
+  ],
+  "mode": "overlay"
+ }
+}
