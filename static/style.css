@@ -378,3 +378,27 @@ footer { max-width: var(--wide); margin: 120px auto 0; padding: 28px 24px 56px; 
 .stats .shrink .sv-row { grid-template-columns: 158px 1fr; }
 .stats .shrink span.sv-lab { display: block; margin: 0; font-size: 13px; line-height: 1.2; }
 .stats .shrink span.sv-track { display: block; margin: 0; height: 12px; }
+/* flight demos: a few key moments */
+.rp-steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.rp-steps li { padding: 13px 6px 13px 16px; border-bottom: 1px solid var(--rule); cursor: pointer; position: relative; transition: opacity .3s, background .2s; }
+.rp-steps li::before { content: ""; position: absolute; left: 0; top: 15px; bottom: 15px; width: 3px; border-radius: 2px; background: var(--rule); transition: background .3s; }
+.rp-steps li:hover { background: var(--wash); }
+.rp-steps li.future { opacity: .38; }
+.rp-steps li.now::before { background: var(--blue); }
+.rp-steps .sh { display: block; font-weight: 600; font-size: 15px; color: var(--ink); }
+.rp-steps li.now .sh { color: var(--navy); }
+.rp-steps .sp { display: block; font-size: 14px; color: var(--ink-2); line-height: 1.5; margin-top: 2px; }
+.rp-range { position: relative; flex: 1; display: flex; align-items: center; }
+.rp-range input { width: 100%; }
+.rp-marks { position: absolute; left: 8px; right: 8px; top: 50%; height: 0; pointer-events: none; }
+.rp-marks i { position: absolute; top: -7px; width: 2px; height: 14px; margin-left: -1px; background: var(--navy); border-radius: 1px; pointer-events: auto; cursor: pointer; opacity: .7; }
+.rp-scrub .speed { width: 64px; text-align: right; font-variant-numeric: tabular-nums; }
+/* results intros */
+.heat tr.pre td.v, .heat tr.pre .pair span { background: #F1F3F7 !important; color: transparent !important; }
+.heat tr td.v, .heat tr .pair span { transition: background .5s var(--ease), color .4s; }
+.heat tr.pop td.v, .heat tr.pop .pair { animation: pop 1.1s var(--ease); }
+@keyframes pop { 0% { box-shadow: 0 0 0 0 rgba(58,120,242,.5); } 100% { box-shadow: 0 0 0 10px rgba(58,120,242,0); } }
+.tte .dl, .tte .dl-line { transform-box: fill-box; transform-origin: left center; }
+.tte .pt, .scatter .sp { transform-box: view-box; }
+body.focus section.block, body.focus .masthead, body.focus .hero, body.focus footer { display: none; }
+body.focus section.block.keep { display: block; }

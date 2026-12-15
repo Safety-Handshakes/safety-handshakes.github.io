@@ -23,7 +23,7 @@
       <a href="#platforms">Platforms</a>
       <a href="#watch">Videos</a>
       <a href="#results">Results</a>
-      <a href="#flight">Flight demos</a>
+      
       <a href="#cite">Cite</a>
     </div>
   </div>
@@ -159,6 +159,14 @@
     <p class="lede">Rendered replays of single episodes with the full handshake stack. The video pauses at each moment where a guardian acts and says what happened.</p>
   </div>
   <div class="reel" id="reel"></div>
+
+  <div class="measure" id="flight" style="margin-top:96px">
+    <h2>Flight demos</h2>
+    <p class="lede">Two crewed flights. Each starts on its original route; then part of the airspace becomes restricted, and the guardians send the aircraft around it.</p>
+  </div>
+  <div class="replay" id="replay">
+    <p class="pending">The flight replay is being prepared.</p>
+  </div>
 </section>
 
 <!-- ============ results ============ -->
@@ -177,13 +185,13 @@
     </div>
 
     <div class="pane on" id="r-manip">
-      <p class="claim">Coordinated guardians complete <b>87%</b> of episodes safely and violate a requirement in <b>1.2%</b>. Run independently, the same guardians complete 51% and violate in 28%.</p>
+      <p class="claim">Against the best method without bidirectional communication, handshakes raise safe completion by <b>31 points</b> and cut safety violations <b>24-fold</b>.</p>
       <div class="center-ctl"><div class="seg small" id="manip-metric">
         <button class="on" data-k="safe_completion">Safe completion</button>
         <button data-k="violation">Violation</button>
       </div></div>
       <div class="heat" id="manip-heat"></div>
-      <p class="setup">Sixteen task families in ManiSkill, 100 episodes each (60 for the two-robot families). Click a category to see its families. The largest gaps open when a hazard becomes active during the task, or when one robot's safety depends on another's progress.</p>
+      <p class="setup">The strongest alternatives are an STL e-stop for safe completion (0.56) and independent guardians for violations (0.28); handshakes reach 0.87 and 0.01. Sixteen task families in ManiSkill, 100 episodes each (60 for the two-robot families). Click a category to see its families. The largest gaps open when a hazard becomes active during the task, or when one robot's safety depends on another's progress.</p>
     </div>
 
     <div class="pane" id="r-multi">
@@ -242,24 +250,13 @@
   </div>
 </section>
 
-<!-- ============ flight replay ============ -->
-<section class="block" id="flight">
-  <div class="measure">
-    <h2>Flight demos</h2>
-    <p class="lede">Replay two of the crewed flights. Scrub through the flight to see where the aircraft was when each notice arrived and how the guardians answered.</p>
-  </div>
-  <div class="replay" id="replay">
-    <p class="pending">The flight replay is being prepared.</p>
-  </div>
-</section>
-
 <!-- ============ cite ============ -->
 <section class="block" id="cite">
   <div class="measure">
     <h2>Citation</h2>
     <div class="bibwrap">
       <button class="copy" id="copy-bib">Copy</button>
-<pre class="bib" id="bib">@article{ganaidao2026,
+<pre class="bib" id="bib">@article{ganaidao2026safetyhandshakes,
   title   = {Safety Handshakes: Bidirectional Assurances for
              Hierarchical Embodied Systems},
   author  = {Ganai, Milan and Dao, Jadelynn and Holt, Finley R. and

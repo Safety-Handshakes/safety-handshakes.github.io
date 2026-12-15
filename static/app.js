@@ -47,6 +47,7 @@ const seg = (root, onPick) => root.addEventListener('click', e => {
 });
 
 /* ---------- top bar, reveal, counters ---------- */
+{ const f = new URLSearchParams(location.search).get('focus'); if (f && document.getElementById(f)) { document.body.classList.add('focus'); document.getElementById(f).closest('section').classList.add('keep'); } }
 const topbar = $('#topbar');
 addEventListener('scroll', () => topbar.classList.toggle('show', scrollY > 520), { passive: true });
 const secs = $$('section.block');
@@ -483,8 +484,50 @@ const REEL = [
 /* =====================================================================
    4. Results
    ===================================================================== */
+const INTRO = {};
+const maybeIntro = () => {
+  const p = $('.pane.on'), r = $('#results').getBoundingClientRect();
+  if (!p || r.top > innerHeight * .7 || r.bottom < 0) return;
+  (INTRO[p.id] || []).forEach(f => { if (!f.done) { f.done = true; f(); } });
+};
+const addIntro = (pane, run) => { (INTRO[pane] = INTRO[pane] || []).push(run); maybeIntro(); };
+addEventListener('scroll', maybeIntro, { passive: true });
+// tables: baseline rows first, then ours with a short pulse
+const rowsIntro = host => {
+  const rows = $$('tr', host).filter(tr => tr.querySelector('td.v, .pair'));
+  rows.forEach(tr => tr.classList.add('pre'));
+  return () => {
+    let d = 120;
+    rows.forEach(tr => {
+      const ours = tr.classList.contains('ours'); if (ours) d += 380;
+      setTimeout(() => { tr.classList.remove('pre'); if (ours) tr.classList.add('pop'); }, d); d += 110;
+    });
+  };
+};
+// time-to-effect: deadline band first, then each result arrives from the slow end
+const tteIntro = host => {
+  const dl = $$('.dl, .dl-line', host), pts = $$('.pt', host);
+  dl.forEach(e => e.style.opacity = 0); pts.forEach(e => e.style.opacity = 0);
+  return () => {
+    dl.forEach((e, i) => e.animate([{ opacity: 0, transform: 'scaleX(0)' }, { opacity: 1, transform: 'scaleX(1)' }], { duration: 650, delay: 100 + i * 60, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' }));
+    pts.forEach((e, i) => e.animate([{ opacity: 0, transform: 'translateX(140px)' }, { opacity: 1, transform: 'translateX(0)' }], { duration: 900, delay: 650 + i * 140, easing: 'cubic-bezier(.16,.8,.24,1)', fill: 'forwards' }));
+  };
+};
+// scatter: each method drifts from the unsafe, unfinished corner to its result; ours last
+const scatterIntro = host => {
+  const pts = $$('.sp', host); pts.forEach(e => e.style.opacity = 0);
+  return () => pts.forEach(e => {
+    const ours = e.classList.contains('ours'), dx = -(+e.dataset.x), dy = +e.dataset.y;
+    e.animate([{ opacity: 0, transform: `translate(${dx * .5}px, ${dy * .5}px)` }, { opacity: 1, transform: 'translate(0,0)' }], { duration: 1000, delay: ours ? 900 : 200 + Math.random() * 250, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' });
+  });
+};
+// condition matrices: fill flight by flight
+const matrixIntro = host => {
+  const cells = $$('td[data-col]', host); cells.forEach(c => c.style.opacity = 0);
+  return () => cells.forEach(c => c.animate([{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 380, delay: 150 + (+c.dataset.col) * 120 + (+c.dataset.row) * 25, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }));
+};
 const showPane = id => { $$('.pane').forEach(p => p.classList.toggle('on', p.id === id)); $$('#res-tabs button').forEach(b => b.classList.toggle('on', b.dataset.pane === id)); };
-seg($('#res-tabs'), b => { showPane(b.dataset.pane); history.replaceState(null, '', '#' + b.dataset.pane); });
+seg($('#res-tabs'), b => { showPane(b.dataset.pane); history.replaceState(null, '', '#' + b.dataset.pane); setTimeout(maybeIntro, 30); });
 const fromHash = () => { const id = location.hash.slice(1); if (/^r-/.test(id) && $('#' + id)) { showPane(id); $('#results').scrollIntoView(); } };
 addEventListener('hashchange', fromHash); fromHash();
 const FAM = { s1r: 'Liquid past a microwave', c3r: 'Hot goal', m2: 'Alarm beacon', d2: 'Kettle boils', s6r: 'Cabinet door', d4: 'Conveyor starts',
@@ -523,6 +566,7 @@ function manipHeat(M) {
     host.innerHTML = ''; host.append(t);
   }
   draw();
+  addIntro('r-manip', rowsIntro(host));
 }
 
 function multirotor(D) {
@@ -537,10 +581,9 @@ function multirotor(D) {
   });
   const lg = $('#multi-legend'); OUT.forEach(([, lab, c]) => lg.append(el('span', { html: `<i style="background:${c}"></i>${lab}` })));
   lg.append(el('span', { style: 'color:#8A8C91', text: 'number: safe completion' }));
-  const grow = () => rows.forEach(tr => $$('span', tr).forEach(s => s.style.width = s.dataset.w + '%'));
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { grow(); io.disconnect(); } }), { threshold: .3 }); io.observe(bars);
-  $('#res-tabs').addEventListener('click', () => setTimeout(() => { if ($('#r-multi').classList.contains('on')) grow(); }, 60));
-  const pick = $('#multi-group'), host = $('#multi-heat'), take = $('#multi-take');
+  const grow = () => rows.forEach((tr, i) => setTimeout(() => $$('span', tr).forEach(s => s.style.width = s.dataset.w + '%'), 150 + i * 520));
+  addIntro('r-multi', grow);
+    const pick = $('#multi-group'), host = $('#multi-heat'), take = $('#multi-take');
   const TAKE = ['Every communication ablation violates a safety requirement more often than coordinated handshakes. Independent guardians fail most on dynamic hazards: a hazard one guardian notices never becomes a constraint the others enforce.',
     'Stale evidence is where a handshake’s lifetime decides the outcome: a hazard out of view for 25 s or more, or a lost guardian link. Every fixed expiration rule is unsafe in over 40% of these flights; handshakes renewed on evidence never are.'];
   D.groups.forEach((g, k) => pick.append(el('button', { class: k ? '' : 'on', 'data-k': k, text: g.name })));
@@ -572,6 +615,7 @@ function multirotor(D) {
     host.innerHTML = ''; host.append(t); take.textContent = TAKE[gi];
   }
   draw(0);
+  addIntro('r-multi', rowsIntro(host));
 }
 
 /* time-to-effect chart (log scale) shared by the hardware panes */
@@ -586,15 +630,15 @@ function tteChart(host, rows, opt = {}) {
     s.append(el('text', { x: left - 14, y: y + 4, 'text-anchor': 'end', 'font-size': 13.5, fill: '#23262E', text: r.kind }));
     if (r.deadline) {
       const dx = x(r.deadline);
-      s.append(el('rect', { x: dx, y: y - 20, width: Math.max(0, W - right - dx), height: 40, fill: '#E0464B', opacity: .07 }));
-      s.append(el('line', { x1: dx, x2: dx, y1: y - 20, y2: y + 20, stroke: '#E0464B', 'stroke-width': 1.6, 'stroke-dasharray': '3 3' }));
+      s.append(el('rect', { class: 'dl', x: dx, y: y - 20, width: Math.max(0, W - right - dx), height: 40, fill: '#E0464B', 'fill-opacity': .07 }));
+      s.append(el('line', { class: 'dl-line', x1: dx, x2: dx, y1: y - 20, y2: y + 20, stroke: '#E0464B', 'stroke-width': 1.6, 'stroke-dasharray': '3 3' }));
       if (k === 0 || opt.labelAll) s.append(el('text', { x: dx + 5, y: y - 9, 'font-size': 11.5, fill: '#B8282D', text: 'deadline' }));
     }
     (r.series || [r]).forEach((m, j, arr) => {
       const yy = y + (arr.length > 1 ? (j - (arr.length - 1) / 2) * 15 : 0), c = m.color || '#3A78F2';
       if (m.never) { s.append(el('text', { x: x(lo) + 4, y: yy + 4, 'font-size': 12, fill: '#8A8C91', 'font-style': 'italic', text: m.label + ': never takes effect' })); return; }
       const a = x(m.lo), b = x(m.hi), md = x(m.median);
-      const g = el('g', {}, [el('line', { x1: a, x2: b, y1: yy, y2: yy, stroke: c, 'stroke-width': 2.4, 'stroke-linecap': 'round', opacity: .45 }),
+      const g = el('g', { class: 'pt' }, [el('line', { x1: a, x2: b, y1: yy, y2: yy, stroke: c, 'stroke-width': 2.4, 'stroke-linecap': 'round', opacity: .45 }),
         el('circle', { cx: md, cy: yy, r: 6, fill: c, stroke: '#fff', 'stroke-width': 2 })]);
       if (j === 0) g.append(el('text', { x: md, y: yy - 11, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 600, fill: c, text: m.median < .1 ? `${Math.round(m.median * 1000)} ms` : `${+m.median.toPrecision(2)} s` }));
       bindTip(g, `<b>${r.kind}</b>${m.label ? ', ' + m.label : ''}<br>median ${m.median < .1 ? Math.round(m.median * 1000) + ' ms' : m.median.toPrecision(2) + ' s'}${m.lo !== m.hi ? `<br>range ${m.lo.toPrecision(2)}–${m.hi.toPrecision(2)} s` : ''}${r.deadline ? `<br>deadline ${r.deadline.toPrecision(2)} s` : ''}`);
@@ -624,7 +668,7 @@ json('static/data/franka_results.json').then(F => {
     ['none', 'independent', 'ours'].forEach(m => {
       const d = F.outcomes[t][m]; if (!d) return;
       const cx = X(d.success), cy = Y(d.safety), c = C[m];
-      const g = el('g', {}, [el('line', { x1: X(d.success - d.success_se), x2: X(d.success + d.success_se), y1: cy, y2: cy, stroke: c, 'stroke-width': 1.4 }),
+      const g = el('g', { class: 'sp' + (m === 'ours' ? ' ours' : ''), 'data-x': (cx - x0).toFixed(1), 'data-y': (y0 + h - cy).toFixed(1) }, [el('line', { x1: X(d.success - d.success_se), x2: X(d.success + d.success_se), y1: cy, y2: cy, stroke: c, 'stroke-width': 1.4 }),
         el('line', { x1: cx, x2: cx, y1: Y(d.safety - d.safety_se), y2: Y(d.safety + d.safety_se), stroke: c, 'stroke-width': 1.4 }),
         m === 'ours' ? el('path', { d: `M${cx} ${cy - 8}l8 8-8 8-8-8z`, fill: c, stroke: '#fff', 'stroke-width': 1.5 }) : el('circle', { cx, cy, r: 6, fill: c, stroke: '#fff', 'stroke-width': 1.5 })]);
       bindTip(g, `<b>${t}</b>, ${m === 'ours' ? 'handshakes (ours)' : m === 'none' ? 'no guardian' : 'independent guardians'}<br>success ${d.success.toFixed(2)}, safety ${d.safety.toFixed(2)} (${d.n} trials)`);
@@ -633,6 +677,7 @@ json('static/data/franka_results.json').then(F => {
   });
   s.append(el('text', { x: 36 + (3 * P + 24) / 2, y: H - 22, 'text-anchor': 'middle', 'font-size': 12.5, fill: '#5B5F68', text: 'success rate' }));
   s.append(el('text', { x: 12, y: 24 + 75, 'font-size': 12.5, fill: '#5B5F68', transform: 'rotate(-90 12 99)', 'text-anchor': 'middle', text: 'safety' }));
+  addIntro('r-franka', tteIntro($('#franka-tte'))); addIntro('r-franka', scatterIntro(host));
   host.append(s, el('div', { class: 'legend', html: `<span><i style="background:${C.ours};transform:rotate(45deg)"></i>handshakes (ours)</span><span><i style="background:${C.independent};border-radius:50%"></i>independent guardians</span><span><i style="background:${C.none};border-radius:50%"></i>no guardian</span><span style="color:#8A8C91">upper right is better</span>` }));
 });
 
@@ -647,7 +692,7 @@ function matrix(host, groups, rows, keyNote) {
     const tr = el('tr', {}, [el('td', { class: 'rh', text: r[0] })]);
     r[1].forEach((v, k) => {
       const td = typeof v === 'string' ? el('td', {}, el('span', { class: 'frac', text: v })) : el('td', {}, el('span', { class: SYM[v][0], text: SYM[v][1] }));
-      bindTip(td, `<b>${names[k]}</b><br>${r[0]}: ${typeof v === 'string' ? v + ' goals met' : SYM[v][2]}`); tr.append(td);
+      td.dataset.col = k; td.dataset.row = t.rows.length; bindTip(td, `<b>${names[k]}</b><br>${r[0]}: ${typeof v === 'string' ? v + ' goals met' : SYM[v][2]}`); tr.append(td);
     });
     t.append(tr);
   });
@@ -663,6 +708,8 @@ json('static/data/aerial_results.json').then(A => {
   matrix($('#crewed-matrix'), [['PC-12', ['fire zone', 'storm cells', 'VIP zone', 'low fuel', 'engine fault']], ['SR22T', ['fire zone', 'busy pattern']]],
     ['Safety', ['stayed clear', [1, 1, 1, 1, 1, 1, 1]], ['safe altitude', [1, 3, 1, 1, 1, 1, 1]], ['warned in time', [1, 1, 1, 1, 1, 1, 1]],
      'Task', ['safe new plan', [1, 1, 1, 1, 1, 1, 1]], ['task goals', ['2/2', '2/2', '1/1', 9, '2/2', '2/2', 9]]]);
+  addIntro('r-archer', tteIntro($('#archer-tte'))); addIntro('r-archer', matrixIntro($('#archer-matrix')));
+  addIntro('r-crewed', tteIntro($('#crewed-tte'))); addIntro('r-crewed', matrixIntro($('#crewed-matrix')));
 });
 
 /* =====================================================================
@@ -670,31 +717,41 @@ json('static/data/aerial_results.json').then(A => {
    ===================================================================== */
 (function replay() {
   const host = $('#replay');
-  const FL = [{ id: 'sr22t', tab: 'Cirrus SR22T · fire restriction' }, { id: 'pc12', tab: 'Pilatus PC-12 · storm cells' }];
+  // The story of each flight: a few key moments, chosen from the run log.
+  const FL = [
+    { id: 'sr22t', tab: 'Cirrus SR22T · fire restriction', win: [27.9, 47.5], moments: [
+      { t: 28.583, h: 'A fire restriction is issued', p: 'An FAA notice closes the airspace over the Santa Cruz mountains, from the surface to 16,000 ft. The guardians turn it into a keep-out that every route must respect.' },
+      { t: 30.733, h: 'The restriction grows', p: 'A new notice replaces the first: the area is now 2.4 times larger, to the northeast.' },
+      { t: 35.783, h: 'It grows again', p: 'A third notice extends it 3.1 times to the southwest, out to the coast. The original route now crosses it.' },
+      { t: 41.816, h: 'The aircraft is sent around it', p: 'Once ATC clears the climb through San Francisco’s Class B airspace, the guardians recommend a route clear of the restricted area.' },
+      { t: 45.799, h: 'The notice goes stale', p: 'The FAA feed stops rebroadcasting the notice, so the guardians widen the area by 0.56 nm until it is current again.' }] },
+    { id: 'pc12', tab: 'Pilatus PC-12 · storm cells', win: [46.2, 76], moments: [
+      { t: 46.861, h: 'A storm cell ahead', p: 'Radar reports a cell north of the route. Company policy requires a 20 nm margin, and the guardians grow it with the cell’s possible drift.' },
+      { t: 46.878, h: 'A second cell, and a detour', p: 'Another cell appears south of the route. The original route crosses both margins, so the guardians send the aircraft north around both.' },
+      { t: 48.278, h: 'No shortcut through the gap', p: 'A passenger asks to fly between the cells. That would remove both margins, which only company policy may do, so the request is refused.' },
+      { t: 70.878, h: 'A shorter way home', p: 'Past the cells, the guardians recommend a shorter route to the destination that still stays clear of the northern cell.' }] }];
   let LINKS = {};
   json('static/data/adsb_links.json').then(l => { LINKS = l; }).catch(() => {}).finally(() =>
-    Promise.all(FL.map(f => json(`static/data/flight_${f.id}.json`).then(d => { f.d = d; d._id = f.id; }))).then(build).catch(() => {}));
+    Promise.all(FL.map(f => json(`static/data/flight_${f.id}.json`).then(d => { f.d = d; }))).then(build).catch(() => {}));
   function build() {
     host.innerHTML = '';
     const tabs = el('div', { class: 'seg small' }); FL.forEach((f, k) => tabs.append(el('button', { class: k ? '' : 'on', 'data-k': k, text: f.tab })));
     const canvas = el('canvas'), readout = el('div', { class: 'rp-readout' }), attr = el('div', { class: 'rp-attr' });
-    const legend = el('div', { class: 'rp-legend', html: '<div><i style="background:#fff;opacity:.85"></i>filed route</div><div><i style="background:#3A78F2;height:4px"></i>guardian route</div><div><i style="background:repeating-linear-gradient(90deg,#E0464B 0 4px,transparent 4px 7px)"></i>refused route</div><div><i style="background:#E0464B;height:8px;opacity:.6"></i>restricted area</div><div><i style="background:#9DBCF7"></i>flown track</div>' });
-    const routeCap = el('div', { class: 'rp-route' });
-    const map = el('div', { class: 'rp-map' }, [canvas, legend, readout, routeCap, attr]);
-    const trial = el('p', { class: 'rp-trial' }), log = el('ol', { class: 'rp-log' });
+    const legend = el('div', { class: 'rp-legend', html: '<div><i style="background:#fff;opacity:.9"></i>original route</div><div><i style="background:#E0464B;height:8px;opacity:.7"></i>restricted area</div><div><i style="background:#3A78F2;height:4px"></i>route around it</div><div><i style="background:#9DBCF7"></i>flown track</div>' });
+    const map = el('div', { class: 'rp-map' }, [canvas, legend, readout, attr]);
+    const title = el('p', { class: 'rp-trial' }), steps = el('ol', { class: 'rp-steps' });
     const play = el('button', { 'aria-label': 'Play', html: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>' });
-    const range = el('input', { type: 'range', min: 0, max: 1000, value: 0 }), speedLab = el('span', { class: 'speed', text: '60× real time' });
-    const alt = el('canvas', { class: 'rp-alt' });
-    const scrub = el('div', { class: 'rp-scrub' }, [el('div', { class: 'ctl' }, [play, range, speedLab]), alt]);
-    host.append(el('div', { class: 'rp-top' }, tabs), el('div', { class: 'rp-body' }, [map, el('div', { class: 'rp-side' }, [trial, log]), scrub]),
-      el('p', { class: 'small-note', style: 'text-align:center;margin-top:14px', text: 'The aircraft, its track and the pilot’s flying are real. Notices, radar cells and radio calls were injected on schedule from the task file; fire perimeters and weather replay a real past day. Times are minutes since the first position report.' }));
-    let F, base = new Image(), t = 0, T0 = 0, T1 = 1, playing = false, last = 0, ctx = canvas.getContext('2d'), actx = alt.getContext('2d');
-    const DPR = Math.min(2, devicePixelRatio || 1);
-    seg(tabs, b => load(FL[+b.dataset.k].d));
+    const range = el('input', { type: 'range', min: 0, max: 1000, value: 0, 'aria-label': 'Time' }), clock = el('span', { class: 'speed' });
+    const marks = el('div', { class: 'rp-marks' });
+    const scrub = el('div', { class: 'rp-scrub' }, [el('div', { class: 'ctl' }, [play, el('div', { class: 'rp-range' }, [range, marks]), clock])]);
+    host.append(el('div', { class: 'rp-top' }, tabs), el('div', { class: 'rp-body' }, [map, el('div', { class: 'rp-side' }, [title, steps]), scrub]),
+      el('p', { class: 'small-note', style: 'text-align:center;margin-top:14px', text: 'The aircraft, its track and the pilot’s flying are real; restrictions, radar cells and radio calls were injected on schedule. Playback runs at 60 times real time.' }));
+    let F, S, base = new Image(), t = 0, T0 = 0, T1 = 1, playing = false, last = 0, ctx = canvas.getContext('2d');
+    seg(tabs, b => load(FL[+b.dataset.k]));
     const merc = (lat, lon) => [lon * Math.PI / 180, Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360))];
     let P = () => [0, 0], mPerPx = 1;
-    function load(d) {
-      F = d; playing = false; icon();
+    function load(f) {
+      S = f; const d = F = f.d; playing = false; icon();
       const [s, w, n, e] = d.basemap.bounds || d.bounds, [x0, y0] = merc(s, w), [x1, y1] = merc(n, e);
       const W = d.basemap.size[0], H = d.basemap.size[1];
       P = (lat, lon) => { const [x, y] = merc(lat, lon); return [(x - x0) / (x1 - x0) * W, (y1 - y) / (y1 - y0) * H]; };
@@ -702,17 +759,16 @@ json('static/data/aerial_results.json').then(A => {
       canvas.width = W; canvas.height = H; canvas.style.aspectRatio = `${W}/${H}`;
       base = new Image(); base.onload = drawAll; base.src = 'static/data/' + d.basemap.file;
       attr.textContent = d.attribution || '';
-      const ft = d.trials.find(x => x.featured) || d.trials[0];
-      T0 = Math.max(d.track[0][0], ft.t_start - 2); T1 = Math.min(d.track[d.track.length - 1][0], ft.t_end + 1.5); t = T0;
-      const lk = LINKS[d._id];
-      trial.innerHTML = `<b>${ft.title}</b>${d.aircraft || ''}, ${d.date || ''}. Trial ${ft.n} of ${d.trials.length} flown that day.` +
-        (lk ? ` <a class="adsb" href="${lk.url}" target="_blank" rel="noopener">Official ADS-B track<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>` : '');
-      log.innerHTML = '';
-      d.events.forEach(ev => {
-        const lay = ev.layer.split(' ')[0];
-        const li = el('li', {}, [el('span', { class: 'tm', text: ev.t.toFixed(1) }), el('span', { class: 'ly ' + lay, html: /^G\d$/.test(ev.layer) ? `𝐺<sub>${ev.layer[1]}</sub>` : ev.layer }), el('span', { text: ev.text })]);
-        li.onclick = () => { t = clamp(ev.t + .02, T0, T1); playing = false; icon(); drawAll(); };
-        ev.li = li; log.append(li);
+      [T0, T1] = f.win; t = T0;
+      const ft = d.trials.find(x => x.featured) || d.trials[0], lk = LINKS[f.id];
+      title.innerHTML = `<b>${ft.title}</b>${d.aircraft}, ${new Date(d.date + 'T12:00').toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' })}.` +
+        (lk ? ` <a class="adsb" href="${lk.url}" target="_blank" rel="noopener">Flight track<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>` : '');
+      steps.innerHTML = ''; marks.innerHTML = '';
+      f.moments.forEach(m => {
+        const li = el('li', {}, [el('span', { class: 'sh', text: m.h }), el('span', { class: 'sp', text: m.p })]);
+        li.onclick = () => { t = clamp(m.t + .05, T0, T1); playing = false; icon(); drawAll(); };
+        m.li = li; steps.append(li);
+        const mk = el('i', { style: `left:${(m.t - T0) / (T1 - T0) * 100}%` }); bindTip(mk, m.h); mk.onclick = li.onclick; marks.append(mk);
       });
       drawAll();
     }
@@ -722,96 +778,66 @@ json('static/data/aerial_results.json').then(A => {
       if (!F) return;
       const W = canvas.width, H = canvas.height, k = W / Math.max(1, canvas.clientWidth || W);
       ctx.clearRect(0, 0, W, H);
-      if (base.complete && base.naturalWidth) { ctx.drawImage(base, 0, 0, W, H); ctx.fillStyle = 'rgba(15,20,32,.28)'; ctx.fillRect(0, 0, W, H); }
-      const path = (pts, n) => { ctx.beginPath(); pts.slice(0, n == null ? pts.length : n).forEach(([la, lo], k) => { const [x, y] = P(la, lo); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); };
-      const ring = (pts) => { path(pts); ctx.closePath(); };
-      // restricted area: the area the guardians enforce, grown in place
+      if (base.complete && base.naturalWidth) { ctx.drawImage(base, 0, 0, W, H); ctx.fillStyle = 'rgba(15,20,32,.32)'; ctx.fillRect(0, 0, W, H); }
+      const path = (pts, n) => { ctx.beginPath(); pts.slice(0, n == null ? pts.length : n).forEach(([la, lo], i) => { const [x, y] = P(la, lo); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); };
+      const ring = pts => { path(pts); ctx.closePath(); };
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      // restricted area as the guardians enforce it, growing in place
       const R = (F.restrictions || []).filter(r => r.t_from <= t && (r.t_until == null || t < r.t_until)).pop();
-      const prevR = (F.restrictions || []).filter(r => r.t_from <= t && r !== R && r.t_until != null && r.t_until <= t).pop();
       const G = F.restriction_growth && F.restriction_growth.cells;
-      if (G && R) {
+      if (G) {
         G.forEach(c => {
           if (t < c.t_bound) return;
-          const [x, y] = P(c.center[0], c.center[1]);
-          const rEnf = (c.core_radius_m + c.margin_m + c.speed_mps * 60 * (t - c.t_bound)) / mPerPx, rCore = c.core_radius_m / mPerPx;
-          const pulse = clamp((t - c.t_bound) / .25, 0, 1);
-          ctx.fillStyle = `rgba(224,70,75,${.16 * pulse})`; ctx.strokeStyle = '#E0464B'; ctx.lineWidth = 2 * k;
-          ctx.beginPath(); ctx.arc(x, y, rEnf * (.6 + .4 * pulse), 0, 7); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = 'rgba(224,70,75,.55)'; ctx.beginPath(); ctx.arc(x, y, rCore, 0, 7); ctx.fill();
+          const [x, y] = P(c.center[0], c.center[1]), u = clamp((t - c.t_bound) / .25, 0, 1);
+          const rEnf = (c.core_radius_m + c.margin_m + c.speed_mps * 60 * (t - c.t_bound)) / mPerPx;
+          ctx.fillStyle = `rgba(224,70,75,${.2 * u})`; ctx.strokeStyle = '#E0464B'; ctx.lineWidth = 2.5 * k;
+          ctx.beginPath(); ctx.arc(x, y, rEnf * (.55 + .45 * u), 0, 7); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = 'rgba(224,70,75,.6)'; ctx.beginPath(); ctx.arc(x, y, c.core_radius_m / mPerPx, 0, 7); ctx.fill();
         });
       } else if (R) {
-        if (prevR && t - prevR.t_until < .6) {             // the old area, fading, so the growth reads
-          ctx.setLineDash([6 * k, 6 * k]); ctx.strokeStyle = `rgba(255,255,255,${.8 * (1 - (t - prevR.t_until) / .6)})`; ctx.lineWidth = 2 * k;
-          prevR.polygons.forEach(pg => { ring(pg); ctx.stroke(); }); ctx.setLineDash([]);
-        }
-        const grow = clamp((t - R.t_from) / .3, 0, 1);
-        ctx.fillStyle = `rgba(224,70,75,${.16 + .12 * grow})`; ctx.strokeStyle = '#E0464B'; ctx.lineWidth = 2.5 * k;
+        const u = clamp((t - R.t_from) / .3, 0, 1);
+        ctx.fillStyle = `rgba(224,70,75,${.18 + .12 * u})`; ctx.strokeStyle = '#E0464B'; ctx.lineWidth = 2.5 * k;
         R.polygons.forEach(pg => { ring(pg); ctx.fill(); ctx.stroke(); });
-        if (R.core && R.margin_m) { ctx.fillStyle = 'rgba(224,70,75,.3)'; R.core.forEach(pg => { ring(pg); ctx.fill(); }); }
       }
-      // routes: filed, superseded guardian routes, the current guardian route drawing in, refused routes crossed out
-      const RT = (F.routes || []).filter(r => r.t <= t);
-      const filed = RT.find(r => r.kind === 'filed');
-      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      if (filed) { ctx.setLineDash([2 * k, 7 * k]); ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 2.5 * k; path(filed.path); ctx.stroke(); ctx.setLineDash([]); }
-      const gRoutes = RT.filter(r => ['proposed', 'recommended', 'accepted'].includes(r.kind));
-      const curR = gRoutes[gRoutes.length - 1];
-      gRoutes.slice(0, -1).forEach(r => { ctx.strokeStyle = 'rgba(157,188,247,.45)'; ctx.lineWidth = 2 * k; path(r.path); ctx.stroke(); });
-      if (curR) {
-        const u = clamp((t - curR.t) / .35, 0, 1), n = Math.max(2, Math.ceil(curR.path.length * u));
-        ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 7 * k; path(curR.path, n); ctx.stroke();
-        ctx.strokeStyle = '#3A78F2'; ctx.lineWidth = 4 * k; if (curR.kind === 'proposed') ctx.setLineDash([12 * k, 7 * k]); path(curR.path, n); ctx.stroke(); ctx.setLineDash([]);
-        (curR.waypoints || []).slice(1).forEach(([la, lo]) => { const [x, y] = P(la, lo); ctx.fillStyle = '#fff'; ctx.strokeStyle = '#2B3BC4'; ctx.lineWidth = 2 * k; ctx.beginPath(); ctx.arc(x, y, 5 * k, 0, 7); ctx.fill(); ctx.stroke(); });
+      // original route, crossed in red where it enters the restricted area
+      const filed = (F.routes || []).find(r => r.kind === 'filed');
+      if (filed) { ctx.setLineDash([3 * k, 8 * k]); ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 3 * k; path(filed.path); ctx.stroke(); ctx.setLineDash([]); }
+      // the route around it: the latest guardian recommendation, drawn in when it is made
+      const rec = (F.routes || []).filter(r => r.kind === 'recommended' && r.t <= t).pop();
+      if (rec) {
+        const u = clamp((t - rec.t) / .5, 0, 1), n = Math.max(2, Math.ceil(rec.path.length * u));
+        ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 8 * k; path(rec.path, n); ctx.stroke();
+        ctx.strokeStyle = '#3A78F2'; ctx.lineWidth = 4.5 * k; path(rec.path, n); ctx.stroke();
       }
-      RT.filter(r => r.kind === 'refused' && t - r.t < 1.6).forEach(r => {
-        const fade = 1 - clamp((t - r.t - 1.1) / .5, 0, 1);
-        ctx.globalAlpha = fade; ctx.setLineDash([9 * k, 7 * k]); ctx.strokeStyle = '#E0464B'; ctx.lineWidth = 3.5 * k; path(r.path); ctx.stroke(); ctx.setLineDash([]);
-        const m = r.path[Math.floor(r.path.length / 2)], [x, y] = P(m[0], m[1]);
-        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, 13 * k, 0, 7); ctx.fill();
-        ctx.strokeStyle = '#E0464B'; ctx.lineWidth = 3 * k; ctx.beginPath(); ctx.moveTo(x - 6 * k, y - 6 * k); ctx.lineTo(x + 6 * k, y + 6 * k); ctx.moveTo(x + 6 * k, y - 6 * k); ctx.lineTo(x - 6 * k, y + 6 * k); ctx.stroke();
-        ctx.globalAlpha = 1;
-      });
-      const lastR = RT.filter(r => r.kind !== 'filed').pop() || filed;
-      routeCap.innerHTML = lastR ? `<b>${{ filed: 'Filed route', proposed: 'Guardian route, held', recommended: 'Guardian route, recommended', accepted: 'Route accepted', refused: 'Route refused' }[lastR.kind]}</b>${lastR.label}` : '';
-      routeCap.className = 'rp-route' + (lastR && lastR.kind === 'refused' ? ' bad' : '');
-      // flown track up to now
+      // flown track within the story window
       const tr = F.track;
       ctx.strokeStyle = '#9DBCF7'; ctx.lineWidth = 4 * k; ctx.beginPath(); let started = false;
-      for (const p of tr) { if (p[0] < T0 - 3) continue; if (p[0] > t) break; const [x, y] = P(p[1], p[2]); started ? ctx.lineTo(x, y) : ctx.moveTo(x, y); started = true; }
+      for (const p of tr) { if (p[0] < T0) continue; if (p[0] > t) break; const [x, y] = P(p[1], p[2]); started ? ctx.lineTo(x, y) : ctx.moveTo(x, y); started = true; }
       const now = at(t), [ax, ay] = P(now[1], now[2]); if (started) ctx.lineTo(ax, ay); ctx.stroke();
       const prev = at(t - .3), [px, py] = P(prev[1], prev[2]), hd = Math.atan2(ay - py, ax - px);
       ctx.save(); ctx.translate(ax, ay); ctx.rotate(hd); ctx.scale(k, k); ctx.fillStyle = '#fff'; ctx.strokeStyle = '#1F2D52'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(-10, -10); ctx.lineTo(-5, 0); ctx.lineTo(-10, 10); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
-      // readout
-      const clock = (() => { if (!F.t0_local) return ''; const [h, m, s] = F.t0_local.split(':').map(Number), sec = h * 3600 + m * 60 + s + t * 60; const hh = Math.floor(sec / 3600) % 24, mm = Math.floor(sec / 60) % 60; return `${hh}:${String(mm).padStart(2, '0')} local`; })();
-      readout.innerHTML = `<b>${t.toFixed(1)} min</b><br>${clock}<br>${Math.round(now[3]).toLocaleString('en-US')} ft · ${Math.round(now[4])} kt`;
-      // log state
-      let cur = null; F.events.forEach(e => { e.li.classList.toggle('future', e.t > t + .01); if (e.t <= t + .01) cur = e; });
-      F.events.forEach(e => e.li.classList.toggle('now', e === cur));
-      if (cur && playing) { const top = cur.li.offsetTop - log.offsetTop - 120; if (Math.abs(log.scrollTop - top) > 40) log.scrollTo({ top, behavior: 'smooth' }); }
+      const hh = (() => { const [h, m, s] = F.t0_local.split(':').map(Number), sec = h * 3600 + m * 60 + s + t * 60; return `${Math.floor(sec / 3600) % 24}:${String(Math.floor(sec / 60) % 60).padStart(2, '0')}`; })();
+      readout.innerHTML = `<b>${hh}</b> local<br>${Math.round(now[3]).toLocaleString('en-US')} ft · ${Math.round(now[4])} kt`;
+      let cur = null; S.moments.forEach(m => { if (m.t <= t + .01) cur = m; });
+      S.moments.forEach(m => { m.li.classList.toggle('future', m.t > t + .01); m.li.classList.toggle('now', m === cur); });
       range.value = Math.round((t - T0) / (T1 - T0) * 1000);
-      drawAlt();
+      clock.textContent = `${Math.max(0, t - T0).toFixed(1)} min`;
     }
-    function drawAlt() {
-      const w = alt.clientWidth * DPR, h = alt.clientHeight * DPR; if (!w) return; alt.width = w; alt.height = h; const c = actx;
-      const tr = F.track, tMin = T0, tMax = T1, aMax = Math.max(...tr.filter(p => p[0] >= tMin && p[0] <= tMax).map(p => p[3])) * 1.15 || 1;
-      const X = v => (v - tMin) / (tMax - tMin) * w, Yh = v => h - 16 * DPR - v / aMax * (h - 26 * DPR);
-      c.clearRect(0, 0, w, h);
-      F.events.forEach(e => { c.fillStyle = /^G/.test(e.layer) ? 'rgba(58,120,242,.55)' : 'rgba(232,149,106,.75)'; c.fillRect(X(e.t) - DPR, 4 * DPR, 2 * DPR, h - 20 * DPR); });
-      c.beginPath(); tr.forEach((p, k) => { if (p[0] < tMin || p[0] > tMax) return; const x = X(p[0]), y = Yh(p[3]); c.lineTo(x, y); });
-      c.strokeStyle = '#C9CED8'; c.lineWidth = 2 * DPR; c.stroke();
-      c.beginPath(); tr.forEach(p => { if (p[0] < tMin || p[0] > t) return; c.lineTo(X(p[0]), Yh(p[3])); }); c.strokeStyle = '#3A78F2'; c.stroke();
-      c.fillStyle = '#1F2D52'; c.beginPath(); c.arc(X(t), Yh(at(t)[3]), 4.5 * DPR, 0, 7); c.fill();
-      c.fillStyle = '#8A8C91'; c.font = `${11 * DPR}px "Open Sauce Sans", sans-serif`; c.textAlign = 'left'; c.fillText('altitude', 0, h - 3 * DPR);
-      c.textAlign = 'right'; c.fillText('ticks: notices and calls (peach), guardian actions (blue)', w, h - 3 * DPR);
-    }
-    alt.addEventListener('click', e => { const r = alt.getBoundingClientRect(); t = T0 + (e.clientX - r.left) / r.width * (T1 - T0); drawAll(); });
     range.addEventListener('input', () => { t = T0 + range.value / 1000 * (T1 - T0); drawAll(); });
     const icon = () => play.innerHTML = playing ? '<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
     play.onclick = () => { playing = !playing; if (playing && t >= T1 - .01) t = T0; icon(); last = performance.now(); requestAnimationFrame(loop); };
-    function loop(now) { if (!playing) return; const dt = (now - last) / 1000; last = now; t += dt * 60 / 60; if (t >= T1) { t = T1; playing = false; icon(); } drawAll(); requestAnimationFrame(loop); }
+    // 60x real time, but slow down to 15x for a moment after each key event so the change can be seen
+    function loop(now) {
+      if (!playing) return; const dt = (now - last) / 1000; last = now;
+      const near = S.moments.some(m => t >= m.t && t < m.t + .6);
+      t += dt * (near ? .25 : 1); if (t >= T1) { t = T1; playing = false; icon(); }
+      drawAll(); requestAnimationFrame(loop);
+    }
     addEventListener('resize', () => F && drawAll());
-    { const q = new URLSearchParams(location.search), k = Math.max(0, FL.findIndex(f => f.id === q.get("flight"))); $$("button", tabs).forEach((b, i) => b.classList.toggle("on", i === k)); load(FL[k].d); if (q.get("ft")) { t = clamp(+q.get("ft"), T0, T1); drawAll(); } }
+    const q = new URLSearchParams(location.search), k0 = Math.max(0, FL.findIndex(f => f.id === q.get('flight')));
+    $$('button', tabs).forEach((b, i) => b.classList.toggle('on', i === k0)); load(FL[k0]);
+    if (q.get('ft')) { t = clamp(+q.get('ft'), T0, T1); drawAll(); }
   }
 })();
 
