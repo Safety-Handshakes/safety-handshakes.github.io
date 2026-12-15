@@ -402,3 +402,10 @@ footer { max-width: var(--wide); margin: 120px auto 0; padding: 28px 24px 56px; 
 .tte .pt, .scatter .sp { transform-box: view-box; }
 body.focus section.block, body.focus .masthead, body.focus .hero, body.focus footer { display: none; }
 body.focus section.block.keep { display: block; }
+/* handshakes: both directions share one style */
+.d-edge.up { stroke: var(--sky); stroke-dasharray: 6 5; }
+.d-edge.up.hot { stroke: var(--blue); }
+/* "10x fewer": a downward cue rather than a growing number */
+.stats .tenx strong { display: inline-flex; align-items: baseline; gap: .12em; }
+.stats .tenx strong.down::after { animation: drop 1.6s var(--ease) .4s both; }
+@keyframes drop { 0% { transform: translateY(-.5em) rotate(45deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: translateY(0) rotate(45deg); opacity: .8; } }

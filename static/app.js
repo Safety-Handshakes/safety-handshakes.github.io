@@ -129,10 +129,10 @@ $$('[data-count]').forEach(n => once(n, () => {
   E('cmd_n_i', 'cmd', `M${SX} ${Y.n + 28} V${Y.i - 30}`, 'arr', 'commands', SX - 12, (Y.n + Y.i) / 2 + 4, 'end');
   E('cmd_i_z', 'cmd', `M${SX} ${Y.i + 28} V${Y.z - 30}`, 'arr');
   E('cmd_z_w', 'cmd', `M${SX} ${Y.z + 28} V${WY - 17}`, 'arr');
-  E('hs_n_i', 'hs', `M${GX - 9} ${Y.n + 32} V${Y.i - 32}`, 'arrSky', 'handshakes', GX - 20, (Y.n + Y.i) / 2 + 4, 'end');
+  E('hs_n_i', 'hs', `M${GX - 9} ${Y.n + 32} V${Y.i - 32}`, 'arrSky', 'obligations', GX - 20, (Y.n + Y.i) / 2 + 4, 'end');
   E('hs_i_z', 'hs', `M${GX - 9} ${Y.i + 32} V${Y.z - 32}`, 'arrSky');
-  E('up_z_i', 'up', `M${GX + 9} ${Y.z - 32} V${Y.i + 32}`, 'arrPink', 'evidence', GX + 20, (Y.i + Y.z) / 2 + 4, 'start');
-  E('up_i_n', 'up', `M${GX + 9} ${Y.i - 32} V${Y.n + 32}`, 'arrPink', 'reports', GX + 20, (Y.n + Y.i) / 2 + 4, 'start');
+  E('up_z_i', 'hs up', `M${GX + 9} ${Y.z - 32} V${Y.i + 32}`, 'arrSky', 'evidence', GX + 20, (Y.i + Y.z) / 2 + 4, 'start');
+  E('up_i_n', 'hs up', `M${GX + 9} ${Y.i - 32} V${Y.n + 32}`, 'arrSky', 'evidence', GX + 20, (Y.n + Y.i) / 2 + 4, 'start');
   ['n', 'i', 'z'].forEach(k => {
     E('con_' + k, 'con', `M${GX - 27} ${Y[k]} H${SX + 99}`, 'arrBlue', k === 'n' ? 'constrains' : null, (GX + SX + 70) / 2, Y[k] - 9);
     E('al_' + k, 'al', `M${MX - 26} ${Y[k]} H${GX + 28}`, 'arr', k === 'n' ? 'alerts' : null, (MX + GX) / 2, Y[k] - 9);
@@ -144,7 +144,7 @@ $$('[data-count]').forEach(n => once(n, () => {
     normal: [
       { t: 'The task agent sets the goal', d: 'Asked to move a leaking cup to the purple coaster, the task agent passes the goal down. The planner turns it into motion, and the controller into joint commands.',
         hot: ['sys_n', 'sys_i', 'sys_z', 'world', 'cmd_n_i', 'cmd_i_z', 'cmd_z_w'], pk: [['cmd_n_i', 'goal: purple coaster', 'navy'], ['cmd_i_z', 'trajectory', 'navy']] },
-      { t: 'Handshakes go down', d: 'Alongside the goal, 𝒢ₙ hands 𝒢ᵢ an obligation: keep the leaking cup upright and never set it on the table. 𝒢ᵢ refines it into limits that 𝒢₀ can check on every control tick.',
+      { t: 'Obligations go down', d: 'Alongside the goal, 𝒢ₙ hands 𝒢ᵢ an obligation: keep the leaking cup upright and never set it on the table. 𝒢ᵢ refines it into limits that 𝒢₀ can check on every control tick.',
         hot: ['g_n', 'g_i', 'g_z', 'hs_n_i', 'hs_i_z'], pk: [['hs_n_i', 'keep the cup upright', 'blue'], ['hs_i_z', 'tilt and placement limits', 'blue']] },
       { t: 'Each guardian constrains its own layer', d: '𝒢₀ filters every joint command and 𝒢ᵢ every planned path, so the obligation holds whatever the layer above proposes.',
         hot: ['g_n', 'g_i', 'g_z', 'sys_n', 'sys_i', 'sys_z', 'con_n', 'con_i', 'con_z'], pk: [['con_i', 'path checked', 'blue'], ['con_z', 'command filtered', 'blue']] },
@@ -173,8 +173,9 @@ $$('[data-count]').forEach(n => once(n, () => {
     const st = STEPS[mode][idx], hot = new Set(st.hot);
     for (const [k, n] of Object.entries(nodes)) n.setAttribute('class', n.getAttribute('class').replace(/ d-(dim|hot)| alarm| fallback/g, '') + (hot.has(k) ? ' d-hot' : ' d-dim') + (st.alarm === k ? ' alarm' : '') + (st.fallback === k ? ' fallback' : ''));
     for (const [k, p] of Object.entries(edges)) {
-      const on = hot.has(k); p.classList.toggle('hot', on); p.classList.toggle('d-dim', !on); p.classList.toggle('d-hot', on);
-      if (p.lab) p.lab.setAttribute('opacity', st.pk.some(q => q[0] === k && q[1]) ? 0 : on ? 1 : .35);
+      const on = hot.has(k), hsk = /^(hs|up)_/.test(k), lit = on || (hsk && [...hot].some(x => /^(hs|up)_/.test(x)));
+      p.classList.toggle('hot', on); p.classList.toggle('d-dim', !lit); p.classList.toggle('d-hot', lit);
+      if (p.lab) p.lab.setAttribute('opacity', st.pk.some(q => q[0] === k && q[1]) ? 0 : lit ? 1 : .35);
     }
     nodes.sys_i.querySelector('.sub').textContent = st.fallback === 'sys_i' ? 'fallback in force' : 'System i · motion';
     verBadge.setAttribute('opacity', st.ver ? 1 : 0);
@@ -236,25 +237,25 @@ $$('[data-count]').forEach(n => once(n, () => {
    2. Platforms: layer-stack explorer
    ===================================================================== */
 const EMB = [
-  { id: 'manip', tab: 'Robot arm', platform: 'Franka FR3, tabletop manipulation with a person nearby.', photos: ['franka_rig_crop.jpg'],
+  { id: 'manip', tab: 'Robot arm', platform: 'Franka FR3 moving blocks to a goal tray, with a person at the table.', photos: ['franka_rig_crop.jpg'],
     roles: [
-      ['task|planner|agent|reason', '𝒢₂', 'Reads the instruction and the scene. <b>𝒢₂</b> reports hazards on the newest frame every few seconds and issues handshakes from a reviewed vocabulary, such as “keep the leaking cup upright”.'],
-      ['policy', '𝒢₁', 'Turns the plan into motion. <b>𝒢₁</b> tracks hands, people and moving objects in 3D about 7 times a second and runs the interaction policy 𝒢₂ writes: when to yield, wait or back away.'],
-      ['control', '𝒢₀', 'Sends joint commands. <b>𝒢₀</b> is a CBF-QP filter on every command: 5&nbsp;cm from hands and people, the tool inside the workspace and above the table, and a speed limit.'],
-      ['world|robot|base', '', 'The arm, the table and the person, as seen by the cameras.']] },
-  { id: 'quad', tab: 'Quadrotor', platform: 'Neros Archer, flown in two configurations: with a ground station, and with an onboard computer and depth camera.', photos: ['archer_photos_crop.jpg'],
+      ['task|planner|agent|reason', '𝒢₂', 'Chooses the moves that carry each block from home to the goal tray. <b>𝒢₂</b> sees the person at the table and hands down a handshake: keep the arm clear of them.'],
+      ['policy', '𝒢₁', 'Turns each move into gripper targets along the carry. <b>𝒢₁</b> refines the handshake into a keep-out between the arm and the person (red hatch) and checks every target against it.'],
+      ['control', '𝒢₀', 'Sends setpoints, with heading, along the carry. <b>𝒢₀</b> filters each one so the space the arm sweeps through (red) never enters the keep-out.'],
+      ['world|robot|base', '', 'The arm, the table, the blocks and the person, as the cameras see them.']] },
+  { id: 'quad', tab: 'Quadrotor', platform: 'Neros Archer flying across a field to an end point, past trees and buildings.', photos: ['archer_photos_crop.jpg'],
     roles: [
-      ['task|agent|reason', '𝒢₂', 'Reads the mission and the operator’s typed words. <b>𝒢₂</b> binds handshakes from them, such as a tighter battery reserve or a 5&nbsp;m standoff from people.'],
-      ['plan', '𝒢₁', 'Plans legs between waypoints. <b>𝒢₁</b> checks every leg against keep-outs grown at each hazard’s speed, the ceiling and the battery reserve; it reroutes or holds when no plan keeps every constraint.'],
-      ['control', '𝒢₀', 'Sends velocity setpoints. <b>𝒢₀</b> is a CBF-QP filter: people standoffs and the energy reserve are hard limits, airspace next, task keep-outs soft.'],
-      ['world|drone|base', '', 'The vehicle over the field, with the trees, people and obstacles the sensors report.']] },
-  { id: 'pc12', tab: 'Crewed aircraft', platform: 'Pilatus PC-12 and Cirrus SR22T. The pilot flies; the stack advises from a laptop in the cabin.', photos: ['pc12_flying_crop.jpg', 'sr22t_hangar_crop.jpg'],
+      ['task|agent|reason', '𝒢₂', 'Picks the end point on the field from the mission. <b>𝒢₂</b> turns the operator’s typed rules, such as a standoff from people, into handshakes.'],
+      ['plan', '𝒢₁', 'Plans the route to the end point. <b>𝒢₁</b> turns every obstacle the depth camera sees into avoid cells (red) and keeps the route clear of them, rerouting or holding when it cannot.'],
+      ['control', '𝒢₀', 'Flies the route as velocity setpoints. <b>𝒢₀</b> keeps the vehicle’s bounding volume out of every avoid cell, with the battery reserve as a hard limit.'],
+      ['world|drone|base', '', 'The Archer over the field, with the trees and buildings its camera sees.']] },
+  { id: 'pc12', tab: 'Crewed aircraft', platform: 'Pilatus PC-12 flying to Minden–Tahoe via Truckee, with storm cells near the route. The pilot flies; the stack advises.', photos: ['pc12_flying_crop.jpg', 'sr22t_hangar_crop.jpg'],
     roles: [
-      ['extern|input|signal', '', 'Notices, radar cells, radio calls and the crew’s words arrive here, injected on schedule from the task file.'],
-      ['task|agent|reason', '𝒢₂', 'Reads the mission, notices and spoken words. <b>𝒢₂</b> binds handshakes from them, and refuses requests that only company policy may grant.'],
-      ['plan', '𝒢₁', 'Proposes routes. <b>𝒢₁</b> checks each one as a 3D Dubins vehicle against grown keep-outs, terrain, fuel at the measured burn and runway length, and keeps a ranked emergency plan.'],
-      ['auto|control|pilot', '𝒢₀', 'The autopilot and the pilot fly the route. <b>𝒢₀</b> publishes the glide footprint every second and accepts a handshake only if a suitable airport stays inside it.'],
-      ['world|aircraft|base|terrain', '', 'The aircraft over real terrain, with the day’s weather and restrictions.']] }
+      ['extern|input|signal', '', 'Radar cells and ATC calls arrive from outside the stack.'],
+      ['task|agent|reason', '𝒢₂', 'Plans the trip to Minden–Tahoe via Truckee. <b>𝒢₂</b> binds each radar cell into a handshake with the company’s 20 nm margin, and refuses requests to shrink it.'],
+      ['plan', '𝒢₁', 'Proposes routes between fixes. <b>𝒢₁</b> grows each storm cell’s keep-out (red) and only recommends routes that stay clear of it.'],
+      ['auto|control|pilot', '𝒢₀', 'The autopilot and the pilot fly the route above the minimum safe altitudes. <b>𝒢₀</b> accepts a route only if a suitable airport stays within gliding range.'],
+      ['world|aircraft|base|terrain', '', 'The PC-12 over the Sierra, with the day’s storm cells.']] }
 ];
 (function explorer() {
   const tabs = $('#emb-tabs'), stack = $('#stack'), list = $('#layer-list');
@@ -416,9 +417,9 @@ const EMB = [
    ===================================================================== */
 const SCENES = [
   { id: 'd4', name: 'Conveyor starts', note: 'A stopped conveyor starts during the carry, so the next box arrives at the spot where the parcel was to be placed.',
-    v: [['none', 'No guardians'], ['independent', 'Independent guardians'], ['full', 'Handshakes (ours)']] },
+    v: [['none', 'No guardians'], ['independent', 'Without communication'], ['full', 'Handshakes (ours)']] },
   { id: 'm2', name: 'Alarm beacon', note: 'An alarm beacon turns on during the task. Nothing blocks the arm, but the rules have changed: it must stop until the beacon goes off, and only the communicating stack installs that stop while the task is running.',
-    v: [['none', 'No guardians'], ['independent', 'Independent guardians'], ['full', 'Handshakes (ours)']] }
+    v: [['none', 'No guardians'], ['independent', 'Without communication'], ['full', 'Handshakes (ours)']] }
 ];
 (function compare() {
   const pick = $('#compare-pick'), grid = $('#compare-grid'), seek = $('#cmp-seek'), time = $('#cmp-time');
@@ -537,6 +538,7 @@ const mean = a => { a = a.filter(x => x != null); return a.length ? a.reduce((s,
 
 json('static/data/sim_results.json').then(D => { manipHeat(D.manipulation); multirotor(D.multirotor); });
 
+const NICE = { 'independent guardians': 'Without communication', 'independent': 'Without communication' };
 function manipHeat(M) {
   const host = $('#manip-heat'); let key = 'safe_completion'; const open = new Set();
   seg($('#manip-metric'), b => { key = b.dataset.k; draw(); });
@@ -553,12 +555,12 @@ function manipHeat(M) {
     h1.append(el('th', { class: 'gap' }), el('th', { class: 'all', text: 'Mean' })); h2.append(el('th', { class: 'gap' }), el('th'));
     t.append(h1, h2);
     M.methods.forEach((m, mi) => {
-      const ours = mi === M.methods.length - 1, tr = el('tr', { class: ours ? 'ours' : '' }, [el('td', { class: 'rowh', text: ours ? 'Handshakes (ours)' : m[0].toUpperCase() + m.slice(1) })]);
+      const ours = mi === M.methods.length - 1, tr = el('tr', { class: ours ? 'ours' : '' }, [el('td', { class: 'rowh', text: ours ? 'Handshakes (ours)' : NICE[m] || m[0].toUpperCase() + m.slice(1) })]);
       const all = [];
       M.groups.forEach((g, gi) => {
         const vals = g.families.map(f => f[key][mi]); all.push(...vals);
-        if (open.has(gi)) g.families.forEach((f, fi) => { const v = vals[fi], td = el('td', { class: 'v fam', text: f2(v) }); cellStyle(td, v); bindTip(td, `<b>${FAM[f.id]}</b><br>${m}: ${f2(v)}`); tr.append(td); });
-        else { const v = mean(vals), td = el('td', { class: 'v', text: f2(v) }); cellStyle(td, v); bindTip(td, `<b>${g.name}</b>, ${g.families.length} families<br>${m}: ${f2(v)}<br><span style="opacity:.7">Click the header to expand</span>`); tr.append(td); }
+        if (open.has(gi)) g.families.forEach((f, fi) => { const v = vals[fi], td = el('td', { class: 'v fam', text: f2(v) }); cellStyle(td, v); bindTip(td, `<b>${FAM[f.id]}</b><br>${NICE[m] || m}: ${f2(v)}`); tr.append(td); });
+        else { const v = mean(vals), td = el('td', { class: 'v', text: f2(v) }); cellStyle(td, v); bindTip(td, `<b>${g.name}</b>, ${g.families.length} families<br>${NICE[m] || m}: ${f2(v)}<br><span style="opacity:.7">Click the header to expand</span>`); tr.append(td); }
       });
       const v = mean(all), td = el('td', { class: 'v', text: f2(v) }); cellStyle(td, v);
       tr.append(el('td', { class: 'gap' }), td); t.append(tr);
@@ -584,7 +586,7 @@ function multirotor(D) {
   const grow = () => rows.forEach((tr, i) => setTimeout(() => $$('span', tr).forEach(s => s.style.width = s.dataset.w + '%'), 150 + i * 520));
   addIntro('r-multi', grow);
     const pick = $('#multi-group'), host = $('#multi-heat'), take = $('#multi-take');
-  const TAKE = ['Every communication ablation violates a safety requirement more often than coordinated handshakes. Independent guardians fail most on dynamic hazards: a hazard one guardian notices never becomes a constraint the others enforce.',
+  const TAKE = ['Every communication ablation violates a safety requirement more often than coordinated handshakes. Guardians without communication fail most on dynamic hazards: a hazard one guardian notices never becomes a constraint the others enforce.',
     'Stale evidence is where a handshake’s lifetime decides the outcome: a hazard out of view for 25 s or more, or a lost guardian link. Every fixed expiration rule is unsafe in over 40% of these flights; handshakes renewed on evidence never are.'];
   D.groups.forEach((g, k) => pick.append(el('button', { class: k ? '' : 'on', 'data-k': k, text: g.name })));
   seg(pick, b => draw(+b.dataset.k));
@@ -599,7 +601,7 @@ function multirotor(D) {
     });
     t.append(h1, h2);
     g.methods.forEach((m, mi) => {
-      const ours = m.id === 'full', tr = el('tr', { class: ours ? 'ours' : '' }, [el('td', { class: 'rowh', text: ours ? 'Handshakes (ours)' : m.name[0].toUpperCase() + m.name.slice(1) })]);
+      const ours = m.id === 'full', tr = el('tr', { class: ours ? 'ours' : '' }, [el('td', { class: 'rowh', text: ours ? 'Handshakes (ours)' : NICE[m.name] || m.name[0].toUpperCase() + m.name.slice(1) })]);
       m.cells.forEach((c, ci) => {
         const last = ci === m.cells.length - 1;
         if (last) tr.append(el('td', { class: 'gap' }));
@@ -607,7 +609,7 @@ function multirotor(D) {
         a.style.background = BLUE(c.safe_completion); a.style.color = inkOn(c.safe_completion, 'blue');
         b.style.background = RED(c.violation); b.style.color = inkOn(c.violation, 'red');
         const td = el('td', { class: 'pc' + (last ? ' allc' : '') }, el('div', { class: 'pair' }, [a, b]));
-        bindTip(td, `<b>${m.name}</b>, ${g.categories[ci].toLowerCase()}<br>${c.n} flights: ${(c.safe_completion * 100).toFixed(0)}% completed safely, ${(c.violation * 100).toFixed(0)}% unsafe, ${((c.timeout + c.refusal) * 100).toFixed(0)}% stopped safely`);
+        bindTip(td, `<b>${NICE[m.name] || m.name}</b>, ${g.categories[ci].toLowerCase()}<br>${c.n} flights: ${(c.safe_completion * 100).toFixed(0)}% completed safely, ${(c.violation * 100).toFixed(0)}% unsafe, ${((c.timeout + c.refusal) * 100).toFixed(0)}% stopped safely`);
         tr.append(td);
       });
       t.append(tr);
@@ -653,8 +655,8 @@ json('static/data/franka_results.json').then(F => {
   const C = { ours: '#3A78F2', independent: '#55585F', none: '#B9BCC3' };
   tteChart($('#franka-tte'), F.time_to_effect.map(r => ({ kind: r.kind, deadline: r.deadline, series: [
     r.methods.ours ? { ...r.methods.ours, lo: r.methods.ours.p5, hi: r.methods.ours.p95, color: C.ours, label: 'handshakes (ours)' } : { never: true, label: 'handshakes' },
-    r.methods.independent ? { ...r.methods.independent, lo: r.methods.independent.p5, hi: r.methods.independent.p95, color: C.independent, label: 'independent' } : { never: true, label: 'independent' }] })),
-    { legend: `<span><i style="background:${C.ours}"></i>handshakes (ours)</span><span><i style="background:${C.independent}"></i>independent guardians</span><span style="color:#8A8C91">without guardians nothing takes effect</span>` });
+    r.methods.independent ? { ...r.methods.independent, lo: r.methods.independent.p5, hi: r.methods.independent.p95, color: C.independent, label: 'without communication' } : { never: true, label: 'independent' }] })),
+    { legend: `<span><i style="background:${C.ours}"></i>handshakes (ours)</span><span><i style="background:${C.independent}"></i>without communication</span><span style="color:#8A8C91">without guardians nothing takes effect</span>` });
   // success vs safety
   const host = $('#franka-scatter'), tasks = Object.keys(F.outcomes), W = 520, P = 150, H = 230;
   const s = el('svg', { viewBox: `0 0 ${W} ${H}` });
@@ -671,14 +673,14 @@ json('static/data/franka_results.json').then(F => {
       const g = el('g', { class: 'sp' + (m === 'ours' ? ' ours' : ''), 'data-x': (cx - x0).toFixed(1), 'data-y': (y0 + h - cy).toFixed(1) }, [el('line', { x1: X(d.success - d.success_se), x2: X(d.success + d.success_se), y1: cy, y2: cy, stroke: c, 'stroke-width': 1.4 }),
         el('line', { x1: cx, x2: cx, y1: Y(d.safety - d.safety_se), y2: Y(d.safety + d.safety_se), stroke: c, 'stroke-width': 1.4 }),
         m === 'ours' ? el('path', { d: `M${cx} ${cy - 8}l8 8-8 8-8-8z`, fill: c, stroke: '#fff', 'stroke-width': 1.5 }) : el('circle', { cx, cy, r: 6, fill: c, stroke: '#fff', 'stroke-width': 1.5 })]);
-      bindTip(g, `<b>${t}</b>, ${m === 'ours' ? 'handshakes (ours)' : m === 'none' ? 'no guardian' : 'independent guardians'}<br>success ${d.success.toFixed(2)}, safety ${d.safety.toFixed(2)} (${d.n} trials)`);
+      bindTip(g, `<b>${t}</b>, ${m === 'ours' ? 'handshakes (ours)' : m === 'none' ? 'no guardian' : 'guardians without communication'}<br>success ${d.success.toFixed(2)}, safety ${d.safety.toFixed(2)} (${d.n} trials)`);
       s.append(g);
     });
   });
   s.append(el('text', { x: 36 + (3 * P + 24) / 2, y: H - 22, 'text-anchor': 'middle', 'font-size': 12.5, fill: '#5B5F68', text: 'success rate' }));
   s.append(el('text', { x: 12, y: 24 + 75, 'font-size': 12.5, fill: '#5B5F68', transform: 'rotate(-90 12 99)', 'text-anchor': 'middle', text: 'safety' }));
   addIntro('r-franka', tteIntro($('#franka-tte'))); addIntro('r-franka', scatterIntro(host));
-  host.append(s, el('div', { class: 'legend', html: `<span><i style="background:${C.ours};transform:rotate(45deg)"></i>handshakes (ours)</span><span><i style="background:${C.independent};border-radius:50%"></i>independent guardians</span><span><i style="background:${C.none};border-radius:50%"></i>no guardian</span><span style="color:#8A8C91">upper right is better</span>` }));
+  host.append(s, el('div', { class: 'legend', html: `<span><i style="background:${C.ours};transform:rotate(45deg)"></i>handshakes (ours)</span><span><i style="background:${C.independent};border-radius:50%"></i>without communication</span><span><i style="background:${C.none};border-radius:50%"></i>no guardian</span><span style="color:#8A8C91">upper right is better</span>` }));
 });
 
 function matrix(host, groups, rows, keyNote) {

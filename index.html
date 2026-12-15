@@ -72,21 +72,15 @@
   <p class="tldr">Every layer of an autonomy stack gets a safety guardian. Guardians hand obligations <em>down</em> to be enforced, and send evidence and failures <em>up</em> so the obligations can be revised while the system runs.</p>
   <div class="stats">
     <div><strong data-count="10000" data-suffix="+">10,000+</strong><span>simulated episodes, plus hardware trials on a robot arm, a quadrotor and two crewed aircraft</span></div>
-    <div class="shrink">
-      <div class="sv-bars" aria-hidden="true">
-        <div class="sv-row"><span class="sv-lab">Independent guardians</span><span class="sv-track"><i class="sv-base"></i></span></div>
-        <div class="sv-row ours"><span class="sv-lab">Safety Handshakes</span><span class="sv-track"><i class="sv-ours"></i></span></div>
-      </div>
-      <span>an order of magnitude fewer safety violations than the same guardians running independently</span>
-    </div>
+    <div class="tenx"><strong class="down">10&times; fewer</strong><span>safety violations than the same safety systems without communication</span></div>
   </div>
 </section>
 
 <!-- ============ protocol ============ -->
 <section class="block" id="protocol">
   <div class="measure">
-    <h2>How a handshake works</h2>
-    <p class="lede">Systems pass commands down the stack as usual. Alongside them, a parallel hierarchy of guardians passes <b>handshakes</b> down, versioned obligations the layer below commits to enforce, and passes <b>evidence</b> back up. Step through one example on the Franka: a leaking cup that must reach a coaster.</p>
+    <h2>Method</h2>
+    <p class="lede">Systems pass commands down the stack as usual. Alongside them, a parallel hierarchy of safety guardians exchanges <b>handshakes</b> in both directions: versioned obligations go down for the layer below to enforce, and evidence comes back up so the obligations can be revised. Step through one example on the Franka: a leaking cup that must reach a coaster.</p>
   </div>
   <div class="protocol">
     <div class="seg" role="tablist" id="proto-mode">
@@ -112,8 +106,8 @@
 <!-- ============ platforms ============ -->
 <section class="block" id="platforms">
   <div class="measure">
-    <h2>One protocol, four bodies</h2>
-    <p class="lede">The same architecture runs on a robot arm, a quadrotor and two crewed aircraft. Each layer sees the world in its own terms. Click a layer to see what its system does and what its guardian enforces, or switch between an isometric and a top-down view.</p>
+    <h2>Across autonomous systems</h2>
+    <p class="lede">The same architecture carries over to very different autonomous systems, from robot arms to drones and crewed aircraft. Each layer sees the world in its own terms. Click a layer to see what its system does and what its guardian enforces, or switch between an isometric and a top-down view.</p>
   </div>
   <div class="explorer" id="explorer">
     <div class="seg tabs" role="tablist" id="emb-tabs"></div>
@@ -141,8 +135,8 @@
 <!-- ============ videos ============ -->
 <section class="block" id="watch">
   <div class="measure">
-    <h2>Same scene, three stacks</h2>
-    <p class="lede">The same simulated scene with the same reasoner, run three ways: with no guardians, with guardians that act independently, and with guardians that coordinate through handshakes. The three clips play in sync.</p>
+    <h2>Comparing safety systems</h2>
+    <p class="lede">The same simulated scene with the same reasoner: with no safety guardians, with guardians that do not communicate, and with Safety Handshakes. The clips play in sync.</p>
   </div>
   <div class="compare" id="compare">
     <div class="seg small" id="compare-pick"></div>
@@ -173,7 +167,7 @@
 <section class="block" id="results">
   <div class="measure">
     <h2>Results</h2>
-    <p class="lede">Over 10,000 simulated episodes and experiments on four physical platforms. Coordinated guardians are compared with the same guardians running independently, with single-layer safety methods, and with ablations of the protocol.</p>
+    <p class="lede">Over 10,000 simulated episodes and hardware experiments. Safety Handshakes are compared with the same guardians without communication, with single-layer safety methods, and with ablations of the protocol.</p>
   </div>
   <div class="results">
     <div class="seg tabs" id="res-tabs">
@@ -191,7 +185,7 @@
         <button data-k="violation">Violation</button>
       </div></div>
       <div class="heat" id="manip-heat"></div>
-      <p class="setup">The strongest alternatives are an STL e-stop for safe completion (0.56) and independent guardians for violations (0.28); handshakes reach 0.87 and 0.01. Sixteen task families in ManiSkill, 100 episodes each (60 for the two-robot families). Click a category to see its families. The largest gaps open when a hazard becomes active during the task, or when one robot's safety depends on another's progress.</p>
+      <p class="setup">The strongest alternatives are an STL e-stop for safe completion (0.56) and guardians without communication for violations (0.28); handshakes reach 0.87 and 0.01. Sixteen task families in ManiSkill, 100 episodes each (60 for the two-robot families). Click a category to see its families. The largest gaps open when a hazard becomes active during the task, or when one robot's safety depends on another's progress.</p>
     </div>
 
     <div class="pane" id="r-multi">
@@ -204,7 +198,7 @@
     </div>
 
     <div class="pane" id="r-franka">
-      <p class="claim">With coordinated guardians <b>every trial stayed safe</b>. Collision avoidance took effect in 35&nbsp;ms, as fast as with independent guardians; semantic hazards, which independent guardians never enforced, took effect in about 5&nbsp;s.</p>
+      <p class="claim">With coordinated guardians <b>every trial stayed safe</b>. Collision avoidance took effect in 35&nbsp;ms, as fast as guardians without communication; semantic hazards, which those guardians never enforced, took effect in about 5&nbsp;s.</p>
       <div class="duo">
         <div>
           <h4>Time from hazard to effect</h4>
