@@ -721,16 +721,17 @@ json('static/data/aerial_results.json').then(A => {
   const host = $('#replay');
   // The story of each flight: a few key moments, chosen from the run log.
   const FL = [
-    { id: 'sr22t', tab: 'Cirrus SR22T · fire restriction', win: [27.9, 47.5], moments: [
+    { id: 'sr22t', tab: 'Cirrus SR22T · fire restriction', win: [27.9, 44.6], moments: [
       { t: 28.583, h: 'A fire restriction is issued', p: 'An FAA notice closes the airspace over the Santa Cruz mountains, from the surface to 16,000 ft. The guardians turn it into a keep-out that every route must respect.' },
       { t: 30.733, h: 'The restriction grows', p: 'A new notice replaces the first: the area is now 2.4 times larger, to the northeast.' },
       { t: 35.783, h: 'It grows again', p: 'A third notice extends it 3.1 times to the southwest, out to the coast. The original route now crosses it.' },
-      { t: 41.816, h: 'The aircraft is sent around it', p: 'Once ATC clears the climb through San Francisco’s Class B airspace, the guardians recommend a route clear of the restricted area.' },
-      { t: 45.799, h: 'The notice goes stale', p: 'The FAA feed stops rebroadcasting the notice, so the guardians widen the area by 0.56 nm until it is current again.' }] },
+      { t: 37.833, h: 'Flying the original route is refused', p: 'After a bare “cleared” from ATC, the task agent proposes the original route. The guardians refuse it: it crosses the restricted area.' },
+      { t: 41.816, h: 'The aircraft is sent around it', p: 'Once ATC clears the climb through San Francisco’s Class B airspace, the guardians recommend a route clear of the restricted area.' }] },
     { id: 'pc12', tab: 'Pilatus PC-12 · storm cells', win: [46.2, 76], moments: [
-      { t: 46.861, h: 'A storm cell ahead', p: 'Radar reports a cell north of the route. Company policy requires a 20 nm margin, and the guardians grow it with the cell’s possible drift.' },
+      { t: 46.861, h: 'A storm cell ahead', p: 'Radar reports a cell north of the route. Company policy requires a 20 nm margin, which the guardians widen over time in case the cell drifts.' },
       { t: 46.878, h: 'A second cell, and a detour', p: 'Another cell appears south of the route. The original route crosses both margins, so the guardians send the aircraft north around both.' },
       { t: 48.278, h: 'No shortcut through the gap', p: 'A passenger asks to fly between the cells. That would remove both margins, which only company policy may do, so the request is refused.' },
+      { t: 49.261, h: 'ATC’s heading is refused', p: 'ATC assigns heading 030. It would cross the southern cell’s margin, so the guardians keep the detour and draft a request for a deviation.' },
       { t: 70.878, h: 'A shorter way home', p: 'Past the cells, the guardians recommend a shorter route to the destination that still stays clear of the northern cell.' }] }];
   let LINKS = {};
   json('static/data/adsb_links.json').then(l => { LINKS = l; }).catch(() => {}).finally(() =>
@@ -739,7 +740,7 @@ json('static/data/aerial_results.json').then(A => {
     host.innerHTML = '';
     const tabs = el('div', { class: 'seg small' }); FL.forEach((f, k) => tabs.append(el('button', { class: k ? '' : 'on', 'data-k': k, text: f.tab })));
     const canvas = el('canvas'), readout = el('div', { class: 'rp-readout' }), attr = el('div', { class: 'rp-attr' });
-    const legend = el('div', { class: 'rp-legend', html: '<div><i style="background:#fff;opacity:.9"></i>original route</div><div><i style="background:#E0464B;height:8px;opacity:.7"></i>restricted area</div><div><i style="background:#3A78F2;height:4px"></i>route around it</div><div><i style="background:#9DBCF7"></i>flown track</div>' });
+    const legend = el('div', { class: 'rp-legend', html: '<div><i style="background:repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 6px)"></i>original route</div><div><i style="background:#E0464B;height:8px;opacity:.7"></i>restricted area</div><div><i style="background:repeating-linear-gradient(90deg,#E0464B 0 5px,transparent 5px 8px)"></i>refused proposal</div><div><i style="background:repeating-linear-gradient(90deg,#5B8CFF 0 8px,transparent 8px 11px);height:4px"></i>guardian route</div><div><i style="background:#F8D894;height:4px"></i>flown track</div>' });
     const map = el('div', { class: 'rp-map' }, [canvas, legend, readout, attr]);
     const title = el('p', { class: 'rp-trial' }), steps = el('ol', { class: 'rp-steps' });
     const play = el('button', { 'aria-label': 'Play', html: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>' });
@@ -791,10 +792,12 @@ json('static/data/aerial_results.json').then(A => {
         G.forEach(c => {
           if (t < c.t_bound) return;
           const [x, y] = P(c.center[0], c.center[1]), u = clamp((t - c.t_bound) / .25, 0, 1);
-          const rEnf = (c.core_radius_m + c.margin_m + c.speed_mps * 60 * (t - c.t_bound)) / mPerPx;
-          ctx.fillStyle = `rgba(224,70,75,${.2 * u})`; ctx.strokeStyle = '#E0464B'; ctx.lineWidth = 2.5 * k;
-          ctx.beginPath(); ctx.arc(x, y, rEnf * (.55 + .45 * u), 0, 7); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = 'rgba(224,70,75,.6)'; ctx.beginPath(); ctx.arc(x, y, c.core_radius_m / mPerPx, 0, 7); ctx.fill();
+          const r0 = (c.core_radius_m + c.margin_m) / mPerPx, rEnf = (c.core_radius_m + c.margin_m + c.speed_mps * 60 * (t - c.t_bound)) / mPerPx;
+          ctx.fillStyle = `rgba(224,70,75,${.16 * u})`; ctx.beginPath(); ctx.arc(x, y, r0 * (.55 + .45 * u), 0, 7); ctx.fill();
+          if (rEnf > r0 + 1) { ctx.fillStyle = 'rgba(224,70,75,.3)'; ctx.beginPath(); ctx.arc(x, y, rEnf, 0, 7); ctx.arc(x, y, r0, 0, 7, true); ctx.fill('evenodd'); }
+          ctx.setLineDash([5 * k, 6 * k]); ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1.5 * k; ctx.beginPath(); ctx.arc(x, y, r0 * (.55 + .45 * u), 0, 7); ctx.stroke(); ctx.setLineDash([]);
+          ctx.strokeStyle = '#E0464B'; ctx.lineWidth = 2.5 * k; ctx.beginPath(); ctx.arc(x, y, Math.max(rEnf, r0 * (.55 + .45 * u)), 0, 7); ctx.stroke();
+          ctx.fillStyle = 'rgba(224,70,75,.65)'; ctx.beginPath(); ctx.arc(x, y, c.core_radius_m / mPerPx, 0, 7); ctx.fill();
         });
       } else if (R) {
         const u = clamp((t - R.t_from) / .3, 0, 1);
@@ -808,12 +811,25 @@ json('static/data/aerial_results.json').then(A => {
       const rec = (F.routes || []).filter(r => r.kind === 'recommended' && r.t <= t).pop();
       if (rec) {
         const u = clamp((t - rec.t) / .5, 0, 1), n = Math.max(2, Math.ceil(rec.path.length * u));
-        ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 8 * k; path(rec.path, n); ctx.stroke();
-        ctx.strokeStyle = '#3A78F2'; ctx.lineWidth = 4.5 * k; path(rec.path, n); ctx.stroke();
+        ctx.strokeStyle = 'rgba(31,45,82,.85)'; ctx.lineWidth = 9 * k; path(rec.path, n); ctx.stroke();
+        ctx.setLineDash([14 * k, 7 * k]); ctx.lineDashOffset = -t * 60 * k; ctx.strokeStyle = '#5B8CFF'; ctx.lineWidth = 4.5 * k; path(rec.path, n); ctx.stroke(); ctx.setLineDash([]); ctx.lineDashOffset = 0;
+        (rec.waypoints || []).slice(1).forEach(([la, lo]) => { const [x, y] = P(la, lo); ctx.fillStyle = '#fff'; ctx.strokeStyle = '#2B3BC4'; ctx.lineWidth = 2.5 * k; ctx.beginPath(); ctx.arc(x, y, 5 * k, 0, 7); ctx.fill(); ctx.stroke(); });
       }
+      (F.routes || []).filter(r => r.kind === 'refused' && t >= r.t && t - r.t < 2.2).forEach(r => {
+        const fade = 1 - clamp((t - r.t - 1.6) / .6, 0, 1), u = clamp((t - r.t) / .35, 0, 1), n = Math.max(2, Math.ceil(r.path.length * u));
+        ctx.globalAlpha = fade;
+        ctx.setLineDash([10 * k, 7 * k]); ctx.strokeStyle = '#E0464B'; ctx.lineWidth = 4 * k; path(r.path, n); ctx.stroke(); ctx.setLineDash([]);
+        if (u >= 1) {
+          const m = r.path[Math.floor(r.path.length / 2)], [x, y] = P(m[0], m[1]), pop = clamp((t - r.t - .35) / .15, 0, 1);
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, 14 * k * pop, 0, 7); ctx.fill();
+          ctx.strokeStyle = '#E0464B'; ctx.lineWidth = 3.5 * k; const q = 6.5 * k * pop;
+          ctx.beginPath(); ctx.moveTo(x - q, y - q); ctx.lineTo(x + q, y + q); ctx.moveTo(x + q, y - q); ctx.lineTo(x - q, y + q); ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      });
       // flown track within the story window
       const tr = F.track;
-      ctx.strokeStyle = '#9DBCF7'; ctx.lineWidth = 4 * k; ctx.beginPath(); let started = false;
+      ctx.strokeStyle = '#F8D894'; ctx.lineWidth = 3.5 * k; ctx.beginPath(); let started = false;
       for (const p of tr) { if (p[0] < T0) continue; if (p[0] > t) break; const [x, y] = P(p[1], p[2]); started ? ctx.lineTo(x, y) : ctx.moveTo(x, y); started = true; }
       const now = at(t), [ax, ay] = P(now[1], now[2]); if (started) ctx.lineTo(ax, ay); ctx.stroke();
       const prev = at(t - .3), [px, py] = P(prev[1], prev[2]), hd = Math.atan2(ay - py, ax - px);
