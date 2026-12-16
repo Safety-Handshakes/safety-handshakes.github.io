@@ -649,7 +649,7 @@ function multirotor(D) {
       });
       t.append(tr);
     });
-    host.innerHTML = ''; host.append(t); take.textContent = TAKE[gi];
+    host.innerHTML = ''; host.append(t); if (take) take.textContent = TAKE[gi];
   }
   draw(0);
   addIntro('r-multi', rowsIntro(host));

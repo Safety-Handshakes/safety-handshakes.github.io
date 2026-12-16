@@ -71,11 +71,10 @@
     <video id="hero-video" muted playsinline preload="none" data-src="static/video/overview.mp4"></video>
   </div>
   <div class="tldr">
-    <p>As autonomous systems integrate increasingly capable reasoning, planning, and control mechanisms, a central challenge emerges: how to coordinate safety across heterogeneous components operating at different levels of abstraction and timescales.</p>
-    <p><u class="sh">Safety Handshakes</u> introduce a communication protocol that makes safety a coordinated property of the autonomy stack, rather than a collection of isolated safeguards. Safety obligations are refined <span class="dn">downward</span> into enforceable constraints, while evidence of enforcement and failures propagate <span class="upw">upward</span>, enabling context-aware adaptation and recovery.</p>
+    <p>As autonomy stacks incorporate new layers of intelligence, safety must scale across heterogeneous components with distinct levels of abstraction and temporal requirements.</p>
+    <p><u class="sh">Safety Handshakes</u> enable this through a bidirectional communication protocol, refining obligations <span class="dn">downward</span> into actionable constraints and reporting enforcement outcomes <span class="upw">upward</span> for context-aware adaptation and recovery.</p>
   </div>
-  <p class="headline">Across <strong>10,000+</strong> simulated episodes, coordinating the same guardians through handshakes cuts safety violations <strong class="r">8&ndash;24&times;</strong> and <strong class="b">almost doubles</strong> safe task completion rates.</p>
-  <p class="headline-note">Against identical guardians without Safety Handshakes, we reduce violation rates in simulated flight (0.47 &rarr; 0.06) and manipulation (0.34 &rarr; 0.014), while substantially improving safe task completion (manipulation, 0.47 &rarr; 0.87).</p>
+  <p class="headline">Across <strong>10,000+</strong> simulated episodes, coordinating the same<br class="wide-br"> guardians via handshakes cuts safety violations <span class="tag-num"><strong class="r">8&ndash;24&times;</strong><small>sim quad &ndash; sim manip</small></span><br class="wide-br"> and <span class="tag-num"><strong class="b">almost doubles</strong><small>sim manip</small></span> safe task completion rates.</p>
 </section>
 
 <!-- ============ protocol ============ -->
@@ -157,7 +156,7 @@
   </div>
 
   <div class="measure" style="margin-top:72px">
-    <h2>Explainers</h2>
+    <h2>Simulation demos</h2>
     <p class="lede">Single episodes with <u class="sh">Safety Handshakes</u>, paused at each guardian action.</p>
   </div>
   <div class="reel" id="reel"></div>
@@ -193,7 +192,6 @@
         <button data-k="violation">Violation</button>
       </div></div>
       <div class="heat" id="manip-heat"></div>
-      <p class="setup">Best alternatives: STL e-stop for safe completion (0.51), guardians without communication for violations (0.34). Sixteen task families in ManiSkill; select a category to see its families.</p>
     </div>
 
     <div class="pane" id="r-multi">
@@ -202,7 +200,6 @@
       <div class="legend" id="multi-legend"></div>
       <div class="center-ctl" style="margin-top:56px"><div class="seg small" id="multi-group"></div></div>
       <div class="heat" id="multi-heat"></div>
-      <p class="setup"><span id="multi-take"></span> 928 flights over 140 scenes in CarlaAir.</p>
     </div>
 
     <div class="pane" id="r-franka">
@@ -217,7 +214,6 @@
           <div class="scatter" id="franka-scatter"></div>
         </div>
       </div>
-      <p class="setup">Median and 5th–95th percentile; the deadline is the time to cross a 5&nbsp;cm clearance at 0.25&nbsp;m/s. Scores give half credit for partial outcomes.</p>
     </div>
 
     <div class="pane" id="r-archer">
@@ -232,7 +228,6 @@
           <div class="matrix" id="archer-matrix"></div>
         </div>
       </div>
-      <p class="setup">Seven flights, with a ground station or an onboard depth camera. Typed rules have no fixed deadline.</p>
     </div>
 
     <div class="pane" id="r-crewed">
@@ -247,7 +242,6 @@
           <div class="matrix" id="crewed-matrix"></div>
         </div>
       </div>
-      <p class="setup">The pilot flew; the stack advised. Times pool both aircraft.</p>
     </div>
   </div>
 </section>
