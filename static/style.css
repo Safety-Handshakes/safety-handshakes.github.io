@@ -454,3 +454,6 @@ body.focus section.block.keep { display: block; }
 .keys p { color: var(--ink-3); }
 .keys p b { display: inline-block; margin-bottom: 4px; font-size: 17px; }
 .keys .dn, .keys .upw { color: var(--blue); font-weight: 500; }
+.stack .lbl.left { transform: translate(-100%, -50%); text-align: right; }
+.resolves { margin: 0 0 34px; }
+.keys { margin-bottom: 26px; }

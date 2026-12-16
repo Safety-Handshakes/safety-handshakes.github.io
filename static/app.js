@@ -243,6 +243,14 @@ const EMB = [
       ['policy', '𝒢₁', 'Turns each move into gripper targets along the carry. <b>𝒢₁</b> refines the handshake into a keep-out between the arm and the person (red hatch) and checks every target against it.'],
       ['control', '𝒢₀', 'Sends setpoints, with heading, along the carry. <b>𝒢₀</b> filters each one so the space the arm sweeps through (red) never enters the keep-out.'],
       ['world|robot|base', '', 'The arm, the table, the blocks and the person, as the cameras see them.']] },
+  { id: 'pair', tab: 'Two robot arms', platform: 'Two Franka arms putting out a pan fire: B sets the burning pan on a trivet, A brings the water pitcher to a handover point, and B takes it from there and pours.', photos: [],
+    roles: [
+      ['task', '𝒢₃', 'Splits the job between the arms: A carries the pitcher to the handover point, and B takes it from there to the fire. <b>𝒢₃</b> issues the handshake: B may take the pitcher only once A has released it and left the handover circle, and the burning pan goes only on the trivet.'],
+      ['plan_a', '𝒢₁', 'Turns A’s assignment into gripper targets from the pitcher to the handover point. <b>𝒢₁</b> keeps them out of the zone around the flames and out of B’s space at the handover (red hatch).'],
+      ['plan_b', '𝒢₁', 'Turns B’s assignment into gripper targets: the pan onto the trivet, then the pitcher to the pour. <b>𝒢₁</b> marks the wooden counter off limits for the hot pan and keeps B out of A’s space at the handover (red hatch).'],
+      ['ctrl_a', '𝒢₀', 'Sends A’s setpoints along the carry. <b>𝒢₀</b> keeps the space A sweeps through (blue outline) clear of the volume B sweeps on its way in (red).'],
+      ['ctrl_b', '𝒢₀', 'Sends B’s setpoints from the trivet to the handover point and the pour. <b>𝒢₀</b> keeps the space B sweeps through (blue outline) clear of the volume A sweeps at the handover (red).'],
+      ['world', '', 'The two arms at the counter, the pitcher at the handover point, and the burning pan on its trivet.']] },
   { id: 'quad', tab: 'Quadrotor', platform: 'Neros Archer flying across a field to an end point, past trees and buildings.', photos: ['archer_photos_crop.jpg'],
     roles: [
       ['task|agent|reason', '𝒢₂', 'Picks the end point on the field from the mission. <b>𝒢₂</b> turns the operator’s typed rules, such as a standoff from people, into handshakes.'],
@@ -368,7 +376,9 @@ const EMB = [
         im.classList.toggle('dim', !!sel && im.dataset.id !== sel);
         const lb = labels[k], cx = (L[meta.layers[k].id] && L[meta.layers[k].id].center_px) ? L[meta.layers[k].id].center_px[0] : g.v.width / 2;
         lb.style.top = (g.oy + cs[k] * g.s + ty) + 'px';
-        lb.style.left = (g.ox + (cx + g.v.width * .36) * g.s + 10) + 'px';
+        const br = meta.layers[k].branch;
+        if (br === 'A') { lb.style.left = (g.ox + (cx - g.v.width * .19) * g.s - 10) + 'px'; lb.classList.add('left'); }
+        else lb.style.left = (g.ox + (cx + (br === 'B' ? g.v.width * .19 : g.v.width * .36)) * g.s + 10) + 'px';
         lb.classList.toggle('on', sel === im.dataset.id);
         lb.classList.toggle('dim', !!sel && sel !== im.dataset.id);
       });

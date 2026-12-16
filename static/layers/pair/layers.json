@@ -47,7 +47,7 @@
   },
   {
    "id": "task",
-   "name": "System 3 task coordinator",
+   "name": "Task coordinator",
    "description": "task coordinator, System 3 (G3): who does what; the handover (pitcher changes hands at one point, the receiver waits until the sender has released it and backed clear) and the trivet as the only set-down for the burning pan",
    "z": 760.0,
    "branch": null,

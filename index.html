@@ -19,7 +19,7 @@
   <div class="topbar-in">
     <a class="brand" href="#top">Safety Handshakes</a>
     <div class="toplinks">
-      <a href="#protocol">Method</a>
+      <a href="#protocol">Safety Handshakes</a>
       <a href="#platforms">Platforms</a>
       <a href="#watch">Videos</a>
       <a href="#results">Results</a>
@@ -38,7 +38,7 @@
     <span><a href="https://github.com/FinleyHolt">Finley R. Holt</a><sup>1,2</sup></span>
     <span><a href="https://profiles.stanford.edu/av-verma">Anushka Verma</a><sup>1</sup></span>
     <br>
-    <span><a href="https://github.com/jjalora">John Irvin Alora</a><sup>1,2</sup></span>
+    <span><a href="https://stanfordasl.github.io/team/john-alora/">John Irvin Alora</a><sup>1,2</sup></span>
     <span><a href="https://stanford.edu/~rezab/">Reza Bosagh Zadeh</a><sup>1</sup></span>
     <span><a href="https://theory.stanford.edu/~barrett/">Clark Barrett</a><sup>1</sup></span>
     <span><a href="https://web.stanford.edu/~pavone/">Marco Pavone</a><sup>1,3</sup></span>
@@ -81,12 +81,14 @@
 <!-- ============ protocol ============ -->
 <section class="block" id="protocol">
   <div class="measure">
-    <h2>Method</h2>
+    <h2>Safety Handshakes</h2>
+    <p class="lede">Safety Handshakes add a parallel hierarchy of safety guardians to an agentic autonomy stack, one at each layer, coordinating through executable, versioned assume&ndash;guarantee handshakes.</p>
     <div class="keys">
-      <p><b>Cross-layer coordination</b><br>A safety guardian at every layer of the autonomy stack, coordinating instead of acting alone.</p>
-      <p><b>Bidirectional refinement</b><br>Obligations are refined <span class="dn">downward</span> into enforceable constraints; failures and feedback propagate <span class="upw">upward</span>.</p>
-      <p><b>Evidence-driven revision</b><br>Obligations are revised as evidence changes, instead of being fixed or expiring on a timer.</p>
+      <p><b>Cross-layer coordination</b><br>The layer that recognizes a hazard is often not the layer that can stop it. Guardians connect the two, so a reasoner&rsquo;s judgment becomes a constraint a fast controller enforces.</p>
+      <p><b>Bidirectional refinement</b><br>Obligations are refined <span class="dn">downward</span> into constraints each layer can enforce. Assumption failures, interventions and infeasibilities propagate <span class="upw">upward</span>, so the layer above can recover in context.</p>
+      <p><b>Evidence-driven revision</b><br>Obligations change as evidence changes, rather than being fixed in advance or expiring on a timer. Every update is acknowledged before it takes effect, and relaxing a constraint requires explicit authority.</p>
     </div>
+    <p class="lede resolves">Conventional safety mechanisms give timely, physically grounded guarantees but miss implicit, context-dependent hazards; agentic reasoners understand context but offer no timing or physical guarantees. With handshakes, reasoners decide <i>what</i> must be protected, safety mechanisms decide <i>whether</i> an action is admissible, and the protocol decides <i>when</i> requirements are established, revised or retired.</p>
   </div>
   <div class="protocol">
     <div class="seg" role="tablist" id="proto-mode">
@@ -113,7 +115,7 @@
 <section class="block" id="platforms">
   <div class="measure">
     <h2>Across autonomous systems</h2>
-    <p class="lede">The same architecture applies to robot arms, drones and crewed aircraft. Select a layer to see what its system does and what its guardian enforces.</p>
+    <p class="lede">The same architecture applies to robot arms, multi-robot teams, drones and crewed aircraft. Select a layer to see what its system does and what its guardian enforces.</p>
   </div>
   <div class="explorer" id="explorer">
     <div class="seg tabs" role="tablist" id="emb-tabs"></div>
