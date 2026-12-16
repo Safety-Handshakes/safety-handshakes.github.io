@@ -82,13 +82,13 @@
 <section class="block" id="protocol">
   <div class="measure">
     <h2>Safety Handshakes</h2>
-    <p class="lede">Safety Handshakes add a parallel hierarchy of safety guardians to an agentic autonomy stack, one at each layer, coordinating through executable, versioned assume&ndash;guarantee handshakes.</p>
+    <p class="lede">Safety Handshakes add a safety guardian to each layer of an agentic autonomy stack, coordinating through versioned assume&ndash;guarantee handshakes.</p>
     <div class="keys">
-      <p><b>Cross-layer coordination</b><br>The layer that recognizes a hazard is often not the layer that can stop it. Guardians connect the two, so a reasoner&rsquo;s judgment becomes a constraint a fast controller enforces.</p>
-      <p><b>Bidirectional refinement</b><br>Obligations are refined <span class="dn">downward</span> into constraints each layer can enforce. Assumption failures, interventions and infeasibilities propagate <span class="upw">upward</span>, so the layer above can recover in context.</p>
-      <p><b>Evidence-driven revision</b><br>Obligations change as evidence changes, rather than being fixed in advance or expiring on a timer. Every update is acknowledged before it takes effect, and relaxing a constraint requires explicit authority.</p>
+      <p><b>Cross-layer coordination.</b> A hazard one layer recognizes becomes a constraint another layer enforces.</p>
+      <p><b>Bidirectional refinement.</b> Obligations are refined <span class="dn">downward</span> into enforceable constraints, and failures are reported <span class="upw">upward</span> for recovery.</p>
+      <p><b>Evidence-driven revision.</b> Obligations are revised as evidence changes, and relaxing one requires explicit authority.</p>
     </div>
-    <p class="lede resolves">Conventional safety mechanisms give timely, physically grounded guarantees but miss implicit, context-dependent hazards; agentic reasoners understand context but offer no timing or physical guarantees. With handshakes, reasoners decide <i>what</i> must be protected, safety mechanisms decide <i>whether</i> an action is admissible, and the protocol decides <i>when</i> requirements are established, revised or retired.</p>
+    <p class="lede resolves">Reasoners decide <i>what</i> must be protected, safety mechanisms decide <i>whether</i> an action is admissible, and the protocol decides <i>when</i> requirements change, combining the context of agentic reasoning with the timing and physical guarantees of conventional safety.</p>
   </div>
   <div class="protocol">
     <div class="seg" role="tablist" id="proto-mode">

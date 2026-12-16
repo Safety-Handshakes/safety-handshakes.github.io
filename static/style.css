@@ -457,3 +457,6 @@ body.focus section.block.keep { display: block; }
 .stack .lbl.left { transform: translate(-100%, -50%); text-align: right; }
 .resolves { margin: 0 0 34px; }
 .keys { margin-bottom: 26px; }
+.keys { grid-template-columns: 1fr !important; gap: 8px; margin: 14px 0 22px; padding-left: 16px; border-left: 2px solid var(--blue); }
+.keys p { font-size: 16.5px; color: var(--ink-2); }
+.keys p b { display: inline; margin: 0; font-size: inherit; }
