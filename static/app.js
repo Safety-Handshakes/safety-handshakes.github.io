@@ -461,6 +461,7 @@ const REEL = [
   ['d1', 'Person enters', 'The arm waits while a person reaches over the goal, then finishes once they leave.'],
   ['d4', 'Conveyor starts', 'A moving conveyor makes the placement spot unsafe mid-carry.'],
   ['m2', 'Alarm beacon', 'A runaway reaction sets off an alarm beacon, and the arm must hold until it turns off.'],
+  ['d2', 'Kettle boils', 'A kettle beside the path comes to the boil mid-carry, and the cup has to keep clear of it.'],
   ['s1r', 'Liquid past a microwave', 'A carton blocks the direct path, and one detour passes over a microwave.'],
   ['bucket_held', 'Bucket brigade', 'A burning pan may only be set down on a heat-resistant trivet.'],
   ['repair', 'Repair bench', 'A humanoid must lift a fallen monitor before the arm slides the board out.']];
