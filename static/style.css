@@ -499,3 +499,11 @@ body { font-size: 18px; }
 .reel button .thumb video.ready ~ .play { opacity: 0; }
 .reel button:hover .thumb .play { opacity: 1; }
 u.sh { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .16em; }
+/* wider text */
+:root { --measure: 1000px; }
+.tldr { max-width: 1000px; }
+.compare-note, .pane-head p { max-width: 960px; }
+.pane .setup, .claim { max-width: 1000px; }
+.stats-v2 { max-width: 1040px; }
+.proto-caption { max-width: 860px; }
+.hero { max-width: 1060px; }
