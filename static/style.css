@@ -445,3 +445,8 @@ body.focus section.block.keep { display: block; }
 .tenets b { color: var(--ink); font-weight: 600; }
 .tenets b .dn, .tenets b .upw { color: var(--blue); font-weight: 600; }
 @media (max-width: 720px) { .tenets { grid-template-columns: 1fr; } }
+.keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 32px; margin: 18px 0 34px; }
+.keys p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+.keys b { color: var(--ink); font-weight: 600; }
+.keys b .dn, .keys b .upw { color: var(--blue); font-weight: 600; }
+@media (max-width: 760px) { .keys { grid-template-columns: 1fr; } }

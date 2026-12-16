@@ -70,7 +70,7 @@
     <img src="static/img/hero.png" alt="Two safety guardians, drawn as knights, exchange a handshake between layers of autonomy, among the four test platforms.">
     <video id="hero-video" muted playsinline preload="none" data-src="static/video/overview.mp4"></video>
   </div>
-  <p class="tldr">As agentic embodied systems grow in capability, safety decisions span heterogeneous layers of autonomy. Safety Handshakes augment an agentic autonomy stack with a parallel hierarchy of safety guardians that coordinate through executable, versioned assume&ndash;guarantee protocols, refining semantic safety obligations into physically enforceable constraints <span class="dn">downward</span> while propagating assumption failures and enforcement feedback <span class="upw">upward</span> to guide contextual recovery.</p>
+  <p class="tldr">As agents take on open-ended decisions, autonomy stacks grow deeper, and safety has to scale with them, from low-level execution up to high-level planning. Safety Handshakes pair every layer of the stack with a safety guardian. Guardians refine safety obligations <span class="dn">downward</span> into constraints each layer can enforce, and report failures <span class="upw">upward</span> so the stack can recover in context.</p>
   <div class="stats-v2">
     <div><strong data-count="10048">10,048</strong><b>Simulated episodes</b><span>Complemented by real-world validation on a robotic arm, a quadrotor, and two crewed aircraft.</span></div>
     <div><strong>8&ndash;24&times;</strong><b>Reduction in safety violations</b><span>Across simulated drone flight and manipulation, compared to identical guardians operating independently.</span></div>
@@ -82,14 +82,13 @@
 <section class="block" id="protocol">
   <div class="measure">
     <h2>Method</h2>
-    <p class="lede">Semantic reasoners determine <i>what</i> must be protected, faster safety mechanisms determine <i>whether</i> an action is admissible, and the protocol determines <i>when</i> requirements must be established, revised or retired.</p>
-    <div class="tenets">
-      <p><b>Two hierarchies.</b> The autonomy stack passes goals and commands down as usual. A parallel assurance hierarchy attaches a safety guardian and monitors to each of its layers.</p>
-      <p><b>Handshakes are contracts.</b> Each handshake is a versioned assume&ndash;guarantee contract with its own monitors, enforcer and fallback. A command runs only if it satisfies every active handshake; otherwise the fallback takes over.</p>
-      <p><b>Refined <span class="dn">downward</span>.</b> A parent obligation is split into children that lower guardians can enforce, and together the children must guarantee the parent.</p>
-      <p><b>Reported <span class="upw">upward</span>.</b> When evidence goes stale or an assumption fails, the guardian applies its fallback and reports the failure up, without dropping the obligation.</p>
-      <p><b>Placed by deadline.</b> A guardian may hold an obligation only if it can detect, decide and act before the hazard becomes irrecoverable. A hand entering the workspace goes to the controller&rsquo;s guardian; a semantic hazard can wait for the reasoner.</p>
-      <p><b>Updates never weaken safety by accident.</b> Tightening is always allowed. Relaxing needs explicit authority and stops at a floor, and while an update is pending, enforcers apply both the old and the new constraints.</p>
+    <div class="keys">
+      <p>A <b>guardian</b> sits beside every layer of the autonomy stack.</p>
+      <p>Guardians exchange <b>handshakes</b>: versioned assume&ndash;guarantee contracts.</p>
+      <p>Obligations are refined <b><span class="dn">downward</span></b> into constraints each layer can enforce.</p>
+      <p>Failures and stale evidence are reported <b><span class="upw">upward</span></b>, with a fallback in place.</p>
+      <p>Each hazard goes to a layer fast enough to <b>meet its deadline</b>.</p>
+      <p>Tightening is always allowed; <b>relaxing needs authority</b>.</p>
     </div>
   </div>
   <div class="protocol">
