@@ -435,3 +435,8 @@ body.focus section.block.keep { display: block; }
 .claim b.r { color: #D8343A; }
 .heat .pair, .heat .subh { width: 150px; }
 .heat .subh span { white-space: nowrap; font-size: 11px; }
+.tldr .upw, .lede .upw, .points .upw, .points .dn { color: var(--blue); font-weight: 500; }
+.points { list-style: none; padding: 0; margin: 4px 0 30px; display: grid; gap: 10px; color: var(--ink-2); font-size: 17px; line-height: 1.55; }
+.points li { position: relative; padding-left: 22px; }
+.points li::before { content: ''; position: absolute; left: 4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+.points { margin-top: 18px; }

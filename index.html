@@ -82,7 +82,13 @@
 <section class="block" id="protocol">
   <div class="measure">
     <h2>Method</h2>
-    <p class="lede">Semantic reasoners determine <i>what</i> must be protected, faster safety mechanisms determine <i>whether</i> an action is admissible, and the protocol determines <i>when</i> requirements must be established, revised or retired. Guardians refine versioned assume&ndash;guarantee obligations <span class="dn">downward</span> and report assumption failures, interventions and infeasibilities <span class="upw">upward</span>. Every update is acknowledged by the guardians that enforce it before it takes effect, timing deadlines decide which layer handles each hazard, and relaxing a constraint requires explicit authority.</p>
+    <p class="lede">Semantic reasoners determine <i>what</i> must be protected, faster safety mechanisms determine <i>whether</i> an action is admissible, and the protocol determines <i>when</i> requirements must be established, revised or retired.</p>
+    <ul class="points">
+      <li>Guardians refine versioned assume&ndash;guarantee obligations <span class="dn">downward</span> into constraints each layer can enforce.</li>
+      <li>They report assumption failures, interventions and infeasibilities <span class="upw">upward</span>, so obligations are revised during operation.</li>
+      <li>An update takes effect only after every guardian enforcing it acknowledges it, and relaxing a constraint requires explicit authority.</li>
+      <li>Timing deadlines decide which layer handles each hazard.</li>
+    </ul>
   </div>
   <div class="protocol">
     <div class="seg" role="tablist" id="proto-mode">
