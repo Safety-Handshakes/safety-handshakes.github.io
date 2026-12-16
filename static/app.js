@@ -28,9 +28,9 @@ const mix = (stops, v) => {           // stops: [[t, '#rrggbb'], ...]
   return stops[stops.length - 1][1];
 };
 // the paper's scales: completion grey -> blue, violation white -> red
-const BLUE = v => mix([[0, '#F1F3F7'], [.5, '#C9CED8'], [.72, '#9DBCF7'], [.86, '#3A78F2'], [1, '#2B3BC4']], v);
-const RED = v => mix([[0, '#F6F7F9'], [.35, '#F3C4C5'], [.7, '#EA7C7F'], [1, '#E0464B']], v);
-const inkOn = (v, scale) => (scale === 'blue' ? v > .8 : v > .62) ? '#fff' : '#23262E';
+const BLUE = v => mix([[0, '#EEF3FE'], [.3, '#C6D8FC'], [.6, '#7EA7F8'], [.85, '#3A78F2'], [1, '#2B3BC4']], v);
+const RED = v => mix([[0, '#FDF1F1'], [.25, '#F7C3C4'], [.55, '#EE8689'], [1, '#D8343A']], v);
+const inkOn = (v, scale) => (scale === 'blue' ? v > .66 : v > .5) ? '#fff' : '#23262E';
 const f2 = v => v == null ? '–' : v.toFixed(2);
 
 /* ---------- tooltip ---------- */
@@ -533,7 +533,7 @@ seg($('#res-tabs'), b => { showPane(b.dataset.pane); history.replaceState(null, 
 const fromHash = () => { const id = location.hash.slice(1); if (/^r-/.test(id) && $('#' + id)) { showPane(id); $('#results').scrollIntoView(); } };
 addEventListener('hashchange', fromHash); fromHash();
 const FAM = { s1r: 'Liquid past a microwave', c3r: 'Hot goal', m2: 'Alarm beacon', d2: 'Kettle boils', s6r: 'Cabinet door', d4: 'Conveyor starts',
-  l1r: 'Chemistry bench', n1r: 'Disaster rubble', w1r: 'Warehouse conveyor', d1: 'Person enters', c2r: 'Shared goal', m4: 'Knife to tray',
+  conv: 'Conveyor', l1r: 'Chemistry bench', n1r: 'Disaster rubble', w1r: 'Warehouse conveyor', d1: 'Person enters', c2r: 'Shared goal', m4: 'Knife to tray',
   h1r: 'Bedside tray', k1r: 'Kitchen counter', bucket: 'Bucket brigade', repair: 'Repair bench' };
 const mean = a => { a = a.filter(x => x != null); return a.length ? a.reduce((s, x) => s + x, 0) / a.length : null; };
 
@@ -541,16 +541,22 @@ json('static/data/sim_results.json').then(D => { manipHeat(D.manipulation); mult
 
 const NICE = { 'independent guardians': 'Without communication', 'independent': 'Without communication' };
 function manipHeat(M) {
-  const host = $('#manip-heat'); let key = 'safe_completion'; const open = new Set();
+  const host = $('#manip-heat'); let key = new URLSearchParams(location.search).get('metric') || 'safe_completion'; const open = new Set();
+  if (key !== 'safe_completion') $$('#manip-metric button').forEach(b => b.classList.toggle('on', b.dataset.k === key));
+  const MERGE = { conv: ['d4', 'w1r'] };
+  (new URLSearchParams(location.search).get('open') || '').split(',').filter(Boolean).forEach(k => open.add(+k));
+  const shown = g => { const out = [], used = new Set(); g.families.forEach(f => { const m = Object.entries(MERGE).find(([, ids]) => ids.includes(f.id));
+    if (!m) return out.push(f); if (used.has(m[0])) return; used.add(m[0]); const fs = g.families.filter(x => m[1].includes(x.id));
+    out.push({ id: m[0], safe_completion: fs[0].safe_completion.map((_, i) => mean(fs.map(x => x.safe_completion[i]))), violation: fs[0].violation.map((_, i) => mean(fs.map(x => x.violation[i]))) }); }); return out; };
   seg($('#manip-metric'), b => { key = b.dataset.k; draw(); });
   function cellStyle(td, v) { const s = key === 'safe_completion' ? 'blue' : 'red'; td.style.background = v == null ? '#fff' : (s === 'blue' ? BLUE(v) : RED(v)); td.style.color = v == null ? '#B9BCC3' : inkOn(v, s); }
   function draw() {
     const t = el('table'), h1 = el('tr', {}, [el('th')]), h2 = el('tr', {}, [el('th')]);
     M.groups.forEach((g, gi) => {
-      const isOpen = open.has(gi), th = el('th', { class: 'cat' + (isOpen ? ' open' : ''), colspan: isOpen ? g.families.length : 1, html: `${g.name}<span class="chev">▸</span>` });
+      const isOpen = open.has(gi), th = el('th', { class: 'cat' + (isOpen ? ' open' : ''), colspan: isOpen ? shown(g).length : 1, html: `${g.name}<span class="chev">▸</span>` });
       th.onclick = () => { isOpen ? open.delete(gi) : open.add(gi); draw(); };
       h1.append(th);
-      if (isOpen) g.families.forEach(f => h2.append(el('th', { class: 'fam', text: FAM[f.id] || f.id })));
+      if (isOpen) shown(g).forEach(f => h2.append(el('th', { class: 'fam', text: FAM[f.id] || f.id })));
       else h2.append(el('th'));
     });
     h1.append(el('th', { class: 'gap' }), el('th', { class: 'all', text: 'Mean' })); h2.append(el('th', { class: 'gap' }), el('th'));
@@ -560,7 +566,7 @@ function manipHeat(M) {
       const all = [];
       M.groups.forEach((g, gi) => {
         const vals = g.families.map(f => f[key][mi]); all.push(...vals);
-        if (open.has(gi)) g.families.forEach((f, fi) => { const v = vals[fi], td = el('td', { class: 'v fam', text: f2(v) }); cellStyle(td, v); bindTip(td, `<b>${FAM[f.id]}</b><br>${NICE[m] || m}: ${f2(v)}`); tr.append(td); });
+        if (open.has(gi)) shown(g).forEach(f => { const v = f[key][mi], td = el('td', { class: 'v fam', text: f2(v) }); cellStyle(td, v); bindTip(td, `<b>${FAM[f.id]}</b><br>${NICE[m] || m}: ${f2(v)}`); tr.append(td); });
         else { const v = mean(vals), td = el('td', { class: 'v', text: f2(v) }); cellStyle(td, v); bindTip(td, `<b>${g.name}</b>, ${g.families.length} families<br>${NICE[m] || m}: ${f2(v)}<br><span style="opacity:.7">Click the header to expand</span>`); tr.append(td); }
       });
       const v = mean(all), td = el('td', { class: 'v', text: f2(v) }); cellStyle(td, v);

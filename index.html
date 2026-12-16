@@ -70,7 +70,7 @@
     <img src="static/img/hero.png" alt="Two safety guardians, drawn as knights, exchange a handshake between layers of autonomy, among the four test platforms.">
     <video id="hero-video" muted playsinline preload="none" data-src="static/video/overview.mp4"></video>
   </div>
-  <p class="tldr">Safety guardians at each layer of an autonomy stack coordinate through handshakes: obligations are refined <em>downward</em> into enforceable constraints, and evidence and failures are reported <em>upward</em> so obligations can be revised during operation.</p>
+  <p class="tldr">As agentic embodied systems grow in capability, safety decisions span heterogeneous layers of autonomy. Safety Handshakes augment an agentic autonomy stack with a parallel hierarchy of safety guardians that coordinate through executable, versioned assume&ndash;guarantee protocols, refining semantic safety obligations into physically enforceable constraints <span class="dn">downward</span> while propagating assumption failures and enforcement feedback <span class="upw">upward</span> to guide contextual recovery.</p>
   <div class="stats-v2">
     <div><strong data-count="10048">10,048</strong><b>Simulated episodes</b><span>Complemented by real-world validation on a robotic arm, a quadrotor, and two crewed aircraft.</span></div>
     <div><strong>8&ndash;24&times;</strong><b>Reduction in safety violations</b><span>Across simulated drone flight and manipulation, compared to identical guardians operating independently.</span></div>
@@ -82,12 +82,12 @@
 <section class="block" id="protocol">
   <div class="measure">
     <h2>Method</h2>
-    <p class="lede">Systems pass commands downward, while guardians pass obligations downward and report evidence upward; together these form a <b>handshake</b>. The example is a leaking cup on the Franka that must reach a coaster.</p>
+    <p class="lede">Semantic reasoners determine <i>what</i> must be protected, faster safety mechanisms determine <i>whether</i> an action is admissible, and the protocol determines <i>when</i> requirements must be established, revised or retired. Guardians refine versioned assume&ndash;guarantee obligations <span class="dn">downward</span> and report assumption failures, interventions and infeasibilities <span class="upw">upward</span>. Every update is acknowledged by the guardians that enforce it before it takes effect, timing deadlines decide which layer handles each hazard, and relaxing a constraint requires explicit authority.</p>
   </div>
   <div class="protocol">
     <div class="seg" role="tablist" id="proto-mode">
-      <button class="on" data-mode="normal">Operation</button>
-      <button data-mode="recovery">Recovery</button>
+      <button class="on" data-mode="normal">Nominal operation</button>
+      <button data-mode="recovery">Failure + recovery</button>
     </div>
     <div class="proto-stage">
       <svg id="proto-svg" viewBox="0 0 960 430" aria-label="Animated diagram of the protocol"></svg>
@@ -138,7 +138,7 @@
 <section class="block" id="watch">
   <div class="measure">
     <h2>Comparing safety systems</h2>
-    <p class="lede">The same scene and reasoner with no guardians, with guardians that do not communicate, and with Safety Handshakes.</p>
+    <p class="lede">The same scene and autonomy stack under three safety configurations: no guardians, independently operating guardians, and guardians coordinated through Safety Handshakes.</p>
   </div>
   <div class="compare" id="compare">
     <div class="seg small" id="compare-pick"></div>
@@ -181,7 +181,7 @@
     </div>
 
     <div class="pane on" id="r-manip">
-      <p class="claim">Against the best method without bidirectional communication, handshakes raise safe completion by <b>31 points</b> and cut safety violations <b>24-fold</b>.</p>
+      <p class="claim">Against the best method without bidirectional communication, handshakes raise safe completion by <b>31 points</b> and cut safety violations <b class="r">24-fold</b>.</p>
       <div class="center-ctl"><div class="seg small" id="manip-metric">
         <button class="on" data-k="safe_completion">Safe completion</button>
         <button data-k="violation">Violation</button>
@@ -191,7 +191,7 @@
     </div>
 
     <div class="pane" id="r-multi">
-      <p class="claim">Adding guardian layers raises safe completion from <b>0.02</b> to <b>0.48</b>; handshakes raise it to <b>0.61</b> with <b>no</b> violations.</p>
+      <p class="claim">Adding guardian layers raises safe completion from <b>0.02</b> to <b>0.48</b>; handshakes raise it to <b>0.61</b> with <b class="r">no violations</b>.</p>
       <div class="bars" id="multi-layers"></div>
       <div class="legend" id="multi-legend"></div>
       <div class="center-ctl" style="margin-top:56px"><div class="seg small" id="multi-group"></div></div>
@@ -200,7 +200,7 @@
     </div>
 
     <div class="pane" id="r-franka">
-      <p class="claim">Every trial with Safety Handshakes <b>stayed safe</b>. Collision avoidance takes effect in 35&nbsp;ms, as fast as without communication; semantic hazards, which guardians without communication never enforce, take effect in about 5&nbsp;s.</p>
+      <p class="claim">Every trial with Safety Handshakes <b class="r">stayed safe</b>. Collision avoidance takes effect in 35&nbsp;ms, as fast as without communication; semantic hazards, which guardians without communication never enforce, take effect in about 5&nbsp;s.</p>
       <div class="duo">
         <div>
           <h4>Time from hazard to effect</h4>

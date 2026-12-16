@@ -428,3 +428,10 @@ body.focus section.block.keep { display: block; }
 @media (max-width: 900px) { .stats-v2 b { white-space: normal; } }
 .stats-v2 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 640px) { .stats-v2 { grid-template-columns: 1fr; } }
+
+/* round 5 */
+.tldr .dn, .lede .dn { color: var(--blue); font-weight: 500; }
+.tldr .upw, .lede .upw { color: #D9783F; font-weight: 500; }
+.claim b.r { color: #D8343A; }
+.heat .pair, .heat .subh { width: 150px; }
+.heat .subh span { white-space: nowrap; font-size: 11px; }
