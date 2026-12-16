@@ -460,3 +460,35 @@ body.focus section.block.keep { display: block; }
 .keys { grid-template-columns: 1fr !important; gap: 8px; margin: 14px 0 22px; padding-left: 16px; border-left: 2px solid var(--blue); }
 .keys p { font-size: 16.5px; color: var(--ink-2); }
 .keys p b { display: inline; margin: 0; font-size: inherit; }
+.ds b.arm { color: var(--ink); font-weight: 600; margin-right: 4px; }
+.layers li.on .ds { max-height: 520px; }
+.tldr p { margin: 0; }
+.tldr p + p { margin-top: 16px; }
+.tldr .dn, .tldr .upw { color: var(--blue); font-weight: 500; }
+/* readability: wider text column, larger type, darker secondary text */
+:root { --measure: 860px; --ink-2: #4A4E57; --ink-3: #6B6F78; }
+body { font-size: 18px; }
+.tldr { max-width: 860px; font-size: 21px; }
+.lede { font-size: 19px; }
+.keys p { font-size: 18px; }
+.compare-note { font-size: 16.5px; max-width: 820px; }
+.reel .t { font-size: 16px; }
+.reel .d { font-size: 14.5px; }
+.pane-head p { font-size: 16.5px; max-width: 820px; }
+.pane .setup { font-size: 15.5px; max-width: 860px; }
+.small-note { font-size: 14.5px; }
+.claim { max-width: 900px; font-size: 21px; }
+.stats-v2 { max-width: 960px; }
+.stats-v2 b { font-size: 17.5px; }
+.stats-v2 span { font-size: 15.5px; }
+.layers li .ds { font-size: 15px; }
+.proto-caption { max-width: 760px; }
+/* play affordances */
+.reel .thumb video.ready { opacity: 1; }
+.reel .thumb .play { right: auto; bottom: auto; left: 50%; top: 50%; width: 54px; height: 54px; transform: translate(-50%, -50%); background: rgba(58,120,242,.92); box-shadow: 0 6px 18px rgba(31,45,82,.25); transition: transform .25s var(--ease), background .2s, opacity .3s; }
+.reel .thumb .play svg { width: 22px; height: 22px; fill: #fff; margin-left: 3px; }
+.reel button:hover .thumb .play { transform: translate(-50%, -50%) scale(1.12); background: var(--blue); }
+#watch .big-play { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); width: 76px; height: 76px; padding: 0; border-radius: 50%; border: 0; background: rgba(58,120,242,.94); box-shadow: 0 10px 28px rgba(31,45,82,.3); display: grid; place-items: center; cursor: pointer; z-index: 3; transition: opacity .3s, transform .25s var(--ease); }
+#watch .big-play svg { width: 32px; height: 32px; fill: #fff; margin-left: 4px; }
+#watch .big-play:hover { transform: translate(-50%, -50%) scale(1.08); }
+#watch .big-play.hide { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .3s, visibility 0s .3s; }

@@ -302,7 +302,7 @@
    0.0,
    0.0
   ],
-  "note": "north (+y) up; region corners in px. world.webp = the world from straight above; <layer>.webp = the world (slightly washed/desaturated) with that layer's content projected flat on it at true positions (branch shift removed, no slab plane); all.webp = the world with every layer's content. Same camera/framing for every image.",
+  "note": "north (+y) up; region corners in px. world.webp = the world from straight above; <layer>.webp = the world (slightly washed/desaturated) with that layer's content projected flat on it at true positions (branch shift removed, no slab plane); all.webp = the world with every layer's content. Same camera/framing for every image. ctrl_ab/plan_ab/task_ab.webp = the world with both arms' overlays for that level.",
   "region_px": [
    [
     51.85185185185196,
@@ -321,7 +321,12 @@
     335.41666666666674
    ]
   ],
-  "mode": "overlay"
+  "mode": "overlay",
+  "level_images": {
+   "ctrl": "ctrl_ab",
+   "plan": "plan_ab",
+   "task_agent": "task_ab"
+  }
  },
  "layout": "tree: world at the bottom; per-arm controller, planner and task-agent layers side by side at the same height (branch A left, branch B right, each over its own reach of the counter, pushed apart by 54 units for the iso view); the shared task coordinator (System 3) spans both on top. iso.layers[id].center_px is each slab's own centre.",
  "source": "trace ~/hero/traces/bucket_held.json (seed 900000), world at frame 165, t = 8.25 s"

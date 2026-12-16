@@ -270,6 +270,7 @@ const EMB = [
 (function explorer() {
   const tabs = $('#emb-tabs'), stack = $('#stack'), list = $('#layer-list');
   let cur = null, view = 'iso', sel = null, spread = 84, meta = null;
+  const gk = id => id ? id.replace(/_[ab]$/, '_ab') : id, isSel = id => !!sel && gk(id) === sel;
   EMB.forEach((e, k) => tabs.append(el('button', { class: k ? '' : 'on', 'data-id': e.id, text: e.tab })));
   seg(tabs, b => load(EMB.find(e => e.id === b.dataset.id)));
   seg($('#view-toggle'), b => { view = b.dataset.view; $('#spread-wrap').classList.toggle('off', view !== 'iso'); if (view === 'turn') sel = null; draw(); });
@@ -309,13 +310,17 @@ const EMB = [
     if (!meta) { stack.innerHTML = '<div class="ph">Layer renders are on their way.</div>'; list.innerHTML = ''; return; }
     const layers = meta.layers;      // bottom -> top
     list.innerHTML = '';
+    const done = new Set();
     [...layers].reverse().forEach(L => {
-      const r = role(e, L);
-      const li = el('li', { 'data-id': L.id }, [
-        el('div', { class: 'nm' }, [el('span', { text: L.name }), el('span', { class: 'gd', text: r[1] })]),
-        el('div', { class: 'ds', html: `<p>${r[2]}</p>` })]);
-      li.onclick = () => pick(sel === L.id ? null : L.id);
-      li.onmouseenter = () => hover(L.id); li.onmouseleave = () => hover(null);
+      const k = gk(L.id); if (done.has(k)) return; done.add(k);
+      const mates = layers.filter(x => gk(x.id) === k), r = role(e, L);
+      const name = mates.length > 1 ? L.name.replace(/^Arm [AB] /, 'Arms A and B ') + 's' : L.name;
+      const ds = mates.length > 1 ? [...mates].sort((x, y) => x.id < y.id ? -1 : 1).map(x => `<p><b class="arm">${x.id.endsWith('_a') ? 'A' : 'B'}</b> ${role(e, x)[2]}</p>`).join('') : `<p>${r[2]}</p>`;
+      const li = el('li', { 'data-id': k }, [
+        el('div', { class: 'nm' }, [el('span', { text: name }), el('span', { class: 'gd', text: r[1] })]),
+        el('div', { class: 'ds', html: ds })]);
+      li.onclick = () => pick(sel === k ? null : k);
+      li.onmouseenter = () => hover(k); li.onmouseleave = () => hover(null);
       list.append(li);
     });
     if (!seen.has(e.id) && view === 'iso') { spread = 0; $('#spread').value = 0; }
@@ -346,15 +351,16 @@ const EMB = [
       stack.append(v); v.play().catch(() => {}); $$('li', list).forEach(li => li.classList.remove('on')); return;
     }
     if (view === 'top') { composite = el('img', { src: base + 'world.webp', alt: cur.tab + ', seen from above', draggable: 'false' }); stack.append(composite); }
-    meta.layers.forEach((L, k) => {
+    const tops = view === 'top' ? [...new Set(meta.layers.map(L => gk(L.id)))].map(k => ({ id: k, name: k })) : meta.layers;
+    tops.forEach((L, k) => {
       const im = el('img', { src: base + L.id + '.webp', alt: L.name, draggable: 'false', decoding: 'async', loading: view === 'top' ? 'lazy' : 'eager' });
       im.dataset.id = L.id; stack.append(im); imgs.push(im);
       if (view === 'iso') alphaMap(im, k);
       if (view === 'iso') {
         const r = role(cur, L);
         const lb = el('button', { class: 'lbl', html: `${L.name}${r[1] ? ` <span>${r[1]}</span>` : ''}` });
-        lb.onclick = ev => { ev.stopPropagation(); pick(sel === L.id ? null : L.id); };
-        lb.onmouseenter = () => hover(L.id); lb.onmouseleave = () => hover(null);
+        lb.onclick = ev => { ev.stopPropagation(); pick(sel === gk(L.id) ? null : gk(L.id)); };
+        lb.onmouseenter = () => hover(gk(L.id)); lb.onmouseleave = () => hover(null);
         stack.append(lb); labels.push(lb);
       }
     });
@@ -372,17 +378,17 @@ const EMB = [
       const top = Math.min(...cs), bot = Math.max(...cs), mid = (top + bot) / 2;
       if (frame) { frame.style.transformOrigin = `50% ${(g.oy + mid * g.s)}px`; frame.style.transform = `scaleY(${f})`; frame.classList.toggle('gone', f < .35); }
       imgs.forEach((im, k) => {
-        const ty = (cs[k] - mid) * (f - 1) * g.s + (sel === im.dataset.id ? -10 : 0);
+        const ty = (cs[k] - mid) * (f - 1) * g.s + (isSel(im.dataset.id) ? -10 : 0);
         im.style.transform = `translateY(${ty}px)`; im.dataset.ty = ty;
         im.classList.remove('gone');
-        im.classList.toggle('dim', !!sel && im.dataset.id !== sel);
+        im.classList.toggle('dim', !!sel && !isSel(im.dataset.id));
         const lb = labels[k], cx = (L[meta.layers[k].id] && L[meta.layers[k].id].center_px) ? L[meta.layers[k].id].center_px[0] : g.v.width / 2;
         lb.style.top = (g.oy + cs[k] * g.s + ty) + 'px';
         const br = meta.layers[k].branch;
         if (br === 'A') { lb.style.left = (g.ox + (cx - g.v.width * .19) * g.s - 10) + 'px'; lb.classList.add('left'); }
         else lb.style.left = (g.ox + (cx + (br === 'B' ? g.v.width * .19 : g.v.width * .36)) * g.s + 10) + 'px';
-        lb.classList.toggle('on', sel === im.dataset.id);
-        lb.classList.toggle('dim', !!sel && sel !== im.dataset.id);
+        lb.classList.toggle('on', isSel(im.dataset.id));
+        lb.classList.toggle('dim', !!sel && !isSel(im.dataset.id));
       });
     } else {
       if (composite) composite.classList.toggle('gone', !!sel);
@@ -395,8 +401,8 @@ const EMB = [
   }
   function hover(id) {
     if (sel || view !== 'iso') return;
-    imgs.forEach(im => im.classList.toggle('dim', !!id && im.dataset.id !== id));
-    labels.forEach((lb, k) => lb.classList.toggle('dim', !!id && imgs[k].dataset.id !== id));
+    imgs.forEach(im => im.classList.toggle('dim', !!id && gk(im.dataset.id) !== id));
+    labels.forEach((lb, k) => lb.classList.toggle('dim', !!id && gk(imgs[k].dataset.id) !== id));
   }
   function pick(id) {
     if (view === 'turn' && id) { sel = id; $('#view-toggle [data-view="iso"]').click(); }
@@ -413,7 +419,7 @@ const EMB = [
     }
     return null;
   };
-  stack.addEventListener('click', e => { if (!meta || view !== 'iso') return; const id = hitLayer(e); pick(id && id !== sel ? id : null); });
+  stack.addEventListener('click', e => { if (!meta || view !== 'iso') return; const id = gk(hitLayer(e)); pick(id && id !== sel ? id : null); });
   stack.addEventListener('mousemove', e => { if (!meta || view !== 'iso') return; const id = hitLayer(e); stack.style.cursor = id ? 'pointer' : 'default'; hover(id); });
   stack.addEventListener('mouseleave', () => hover(null));
   addEventListener('resize', () => place());
@@ -435,10 +441,13 @@ const SCENES = [
 ];
 (function compare() {
   const pick = $('#compare-pick'), grid = $('#compare-grid'), seek = $('#cmp-seek'), time = $('#cmp-time');
-  let vids = [], playing = false;
+  let vids = [], playing = false, big = null;
   const note = el('p', { class: 'compare-note' }); grid.after(note);
   SCENES.forEach((s, k) => pick.append(el('button', { class: k ? '' : 'on', 'data-id': s.id, text: s.name })));
-  seg(pick, b => load(SCENES.find(s => s.id === b.dataset.id)));
+  seg(pick, b => { load(SCENES.find(s => s.id === b.dataset.id)); if (inView) setTimeout(go, 200); });
+  let inView = false; big = el('button', { class: 'big-play', 'aria-label': 'Play', html: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>' });
+  grid.parentNode.style.position = 'relative'; grid.after(big); big.onclick = () => go();
+  new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; if (inView && !playing && !master().ended && master().currentTime === 0) go(); if (!inView && playing) $('#cmp-play').click(); }), { threshold: .45 }).observe(grid);
   const master = () => vids[vids.length - 1];
   function load(s) {
     playing = false; icon(); grid.innerHTML = ''; note.textContent = s.note;
@@ -459,7 +468,8 @@ const SCENES = [
     vids.forEach(v => { if (v !== master() && v.duration && Math.abs(v.currentTime - Math.min(t, v.duration)) > .2) v.currentTime = Math.min(t, v.duration - .05); });
     seek.value = Math.round(1000 * t / dur()); time.textContent = t.toFixed(1) + ' s';
   }
-  const icon = () => $('#cmp-play').innerHTML = playing ? '<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" style="fill:#23262E;stroke:none"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+  const go = () => { if (!playing) $('#cmp-play').click(); };
+  const icon = () => (big && big.classList.toggle('hide', playing), $('#cmp-play').innerHTML = playing ? '<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" style="fill:#23262E;stroke:none"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>');
   $('#cmp-play').onclick = () => {
     playing = !playing; icon();
     if (playing) { if (master().ended) vids.forEach(v => v.currentTime = 0); vids.forEach(v => v.play().catch(() => {})); }
@@ -486,7 +496,8 @@ const REEL = [
         el('span', { class: 'play', html: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>' })]),
       el('span', { class: 't', text: t }), el('span', { class: 'd', text: d })]);
     b.onmouseenter = () => { if (!vid.src) vid.src = `static/video/explainers/${id}.mp4`; vid.oncanplay = () => vid.classList.add('ready'); vid.currentTime = 4; vid.play().catch(() => {}); };
-    b.onmouseleave = () => vid.pause();
+    b.onmouseleave = () => { if (!b.vis) vid.pause(); };
+    new IntersectionObserver(es => es.forEach(e => { b.vis = e.isIntersecting; if (b.vis) { if (!vid.src) { vid.src = `static/video/explainers/${id}.mp4`; vid.oncanplay = () => vid.classList.add('ready'); vid.currentTime = 4; } vid.play().catch(() => {}); } else vid.pause(); }), { threshold: .6 }).observe(b);
     b.onclick = () => { lv.src = `static/video/explainers/${id}.mp4`; $('#lb-caption').textContent = `${t}. ${d}`; lb.hidden = false; lv.play().catch(() => {}); };
     r.append(b);
   });
@@ -863,6 +874,7 @@ json('static/data/aerial_results.json').then(A => {
     range.addEventListener('input', () => { t = T0 + range.value / 1000 * (T1 - T0); drawAll(); });
     const icon = () => play.innerHTML = playing ? '<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
     play.onclick = () => { playing = !playing; if (playing && t >= T1 - .01) t = T0; icon(); last = performance.now(); requestAnimationFrame(loop); };
+    let auto = false; new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !auto && !playing) { auto = true; setTimeout(() => { if (!playing) play.click(); }, 600); } }), { threshold: .5 }).observe(canvas);
     // 60x real time, but slow down to 15x for a moment after each key event so the change can be seen
     function loop(now) {
       if (!playing) return; const dt = (now - last) / 1000; last = now;

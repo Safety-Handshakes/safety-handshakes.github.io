@@ -70,7 +70,10 @@
     <img src="static/img/hero.png" alt="Two safety guardians, drawn as knights, exchange a handshake between layers of autonomy, among the four test platforms.">
     <video id="hero-video" muted playsinline preload="none" data-src="static/video/overview.mp4"></video>
   </div>
-  <p class="tldr">As agents take on open-ended decisions, autonomy stacks grow deeper, and safety has to scale with them, from low-level execution up to high-level planning. Safety Handshakes pair every layer of the stack with a safety guardian. Guardians refine safety obligations <span class="dn">downward</span> into constraints each layer can enforce, and report failures <span class="upw">upward</span> so the stack can recover in context.</p>
+  <div class="tldr">
+    <p>As autonomous systems integrate increasingly capable reasoning, planning, and control mechanisms, a central challenge emerges: how to coordinate safety across heterogeneous components operating at different levels of abstraction and timescales.</p>
+    <p>Safety Handshakes introduce a communication protocol that makes safety a coordinated property of the autonomy stack, rather than a collection of isolated safeguards. Safety obligations are refined <span class="dn">downward</span> into enforceable constraints, while evidence of enforcement and failures propagate <span class="upw">upward</span>, enabling context-aware adaptation and recovery.</p>
+  </div>
   <div class="stats-v2">
     <div><strong data-count="10048">10,048</strong><b>Simulated episodes</b><span>Complemented by real-world validation on a robotic arm, a quadrotor, and crewed aircraft.</span></div>
     <div><strong>8&ndash;24&times;</strong><b>Reduction in safety violations</b><span>Across simulated drone flight and manipulation, compared to identical guardians operating independently.</span></div>
@@ -88,7 +91,7 @@
       <p><b>Bidirectional refinement.</b> Obligations are refined <span class="dn">downward</span> into enforceable constraints, and failures are reported <span class="upw">upward</span> for recovery.</p>
       <p><b>Evidence-driven revision.</b> Obligations are revised as evidence changes, and relaxing one requires explicit authority.</p>
     </div>
-    <p class="lede resolves">Existing safety mechanisms break down when hazards appear or change during execution. The component that recognizes a new hazard, such as a reasoner noticing an alarm or a person reaching in, often runs at a different abstraction and timescale from the one that can stop it, and the controller only enforces the constraints it was given before the task began. Handshakes carry what one layer learns to the layers that can act on it, while the task is running.</p>
+    <p class="lede resolves">Existing safety mechanisms struggle with hazards that emerge during execution, particularly when detection and enforcement occur at different levels of abstraction and timescales. Safety Handshakes bridge this gap, dynamically communicating new safety obligations to the layers that can enforce them.</p>
   </div>
   <div class="protocol">
     <div class="seg" role="tablist" id="proto-mode">
