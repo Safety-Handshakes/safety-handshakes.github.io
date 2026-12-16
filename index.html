@@ -88,7 +88,7 @@
       <p><b>Bidirectional refinement.</b> Obligations are refined <span class="dn">downward</span> into enforceable constraints, and failures are reported <span class="upw">upward</span> for recovery.</p>
       <p><b>Evidence-driven revision.</b> Obligations are revised as evidence changes, and relaxing one requires explicit authority.</p>
     </div>
-    <p class="lede resolves">Reasoners decide <i>what</i> must be protected, safety mechanisms decide <i>whether</i> an action is admissible, and the protocol decides <i>when</i> requirements change, combining the context of agentic reasoning with the timing and physical guarantees of conventional safety.</p>
+    <p class="lede resolves">Existing safety mechanisms break down when hazards appear or change during execution. The component that recognizes a new hazard, such as a reasoner noticing an alarm or a person reaching in, often runs at a different abstraction and timescale from the one that can stop it, and the controller only enforces the constraints it was given before the task began. Handshakes carry what one layer learns to the layers that can act on it, while the task is running.</p>
   </div>
   <div class="protocol">
     <div class="seg" role="tablist" id="proto-mode">
