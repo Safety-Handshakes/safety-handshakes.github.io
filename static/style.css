@@ -498,3 +498,4 @@ body { font-size: 18px; }
 .reel button:hover .thumb .play { background: none; }
 .reel button .thumb video.ready ~ .play { opacity: 0; }
 .reel button:hover .thumb .play { opacity: 1; }
+u.sh { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .16em; }

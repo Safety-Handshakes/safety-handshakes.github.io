@@ -72,7 +72,7 @@
   </div>
   <div class="tldr">
     <p>As autonomous systems integrate increasingly capable reasoning, planning, and control mechanisms, a central challenge emerges: how to coordinate safety across heterogeneous components operating at different levels of abstraction and timescales.</p>
-    <p>Safety Handshakes introduce a communication protocol that makes safety a coordinated property of the autonomy stack, rather than a collection of isolated safeguards. Safety obligations are refined <span class="dn">downward</span> into enforceable constraints, while evidence of enforcement and failures propagate <span class="upw">upward</span>, enabling context-aware adaptation and recovery.</p>
+    <p><u class="sh">Safety Handshakes</u> introduce a communication protocol that makes safety a coordinated property of the autonomy stack, rather than a collection of isolated safeguards. Safety obligations are refined <span class="dn">downward</span> into enforceable constraints, while evidence of enforcement and failures propagate <span class="upw">upward</span>, enabling context-aware adaptation and recovery.</p>
   </div>
   <div class="stats-v2">
     <div><strong data-count="10048">10,048</strong><b>Simulated episodes</b><span>Complemented by real-world validation on a robotic arm, a quadrotor, and crewed aircraft.</span></div>
@@ -84,14 +84,14 @@
 <!-- ============ protocol ============ -->
 <section class="block" id="protocol">
   <div class="measure">
-    <h2>Safety Handshakes</h2>
+    <h2><u class="sh">Safety Handshakes</u></h2>
     <p class="lede">We propose adding a safety guardian to each layer of an agentic autonomy stack, and coordinating these guardian layers through versioned assume&ndash;guarantee safety handshakes.</p>
     <div class="keys">
       <p><b>Cross-layer coordination.</b> A hazard one layer recognizes becomes a constraint another layer enforces.</p>
       <p><b>Bidirectional refinement.</b> Obligations are refined <span class="dn">downward</span> into enforceable constraints, and failures are reported <span class="upw">upward</span> for recovery.</p>
       <p><b>Evidence-driven revision.</b> Obligations are revised as evidence changes, and relaxing one requires explicit authority.</p>
     </div>
-    <p class="lede resolves">Existing safety mechanisms struggle with hazards that emerge during execution, particularly when detection and enforcement occur at different levels of abstraction and timescales. Safety Handshakes bridge this gap, dynamically communicating new safety obligations to the layers that can enforce them.</p>
+    <p class="lede resolves">Existing safety mechanisms struggle with hazards that emerge during execution, particularly when detection and enforcement occur at different levels of abstraction and timescales. <u class="sh">Safety Handshakes</u> bridge this gap, dynamically communicating new safety obligations to the layers that can enforce them.</p>
   </div>
   <div class="protocol">
     <div class="seg" role="tablist" id="proto-mode">
@@ -147,7 +147,7 @@
 <section class="block" id="watch">
   <div class="measure">
     <h2>Comparing safety systems</h2>
-    <p class="lede">The same scene and autonomy stack under three safety configurations: no guardians, independently operating guardians, and guardians coordinated through Safety Handshakes.</p>
+    <p class="lede">The same scene and autonomy stack under three safety configurations: no guardians, independently operating guardians, and guardians coordinated through <u class="sh">Safety Handshakes</u>.</p>
   </div>
   <div class="compare" id="compare">
     <div class="seg small" id="compare-pick"></div>
@@ -161,7 +161,7 @@
 
   <div class="measure" style="margin-top:72px">
     <h2>Explainers</h2>
-    <p class="lede">Single episodes with Safety Handshakes, paused at each guardian action.</p>
+    <p class="lede">Single episodes with <u class="sh">Safety Handshakes</u>, paused at each guardian action.</p>
   </div>
   <div class="reel" id="reel"></div>
 
@@ -178,7 +178,7 @@
 <section class="block" id="results">
   <div class="measure">
     <h2>Results</h2>
-    <p class="lede">Safety Handshakes compared with the same guardians without communication, single-layer safety methods, and ablations of the protocol.</p>
+    <p class="lede"><u class="sh">Safety Handshakes</u> compared with the same guardians without communication, single-layer safety methods, and ablations of the protocol.</p>
   </div>
   <div class="results">
     <div class="seg tabs" id="res-tabs">
@@ -209,7 +209,7 @@
     </div>
 
     <div class="pane" id="r-franka">
-      <p class="claim">Every trial with Safety Handshakes <b class="r">stayed safe</b>. Collision avoidance takes effect in 35&nbsp;ms, as fast as without communication; semantic hazards, which guardians without communication never enforce, take effect in about 5&nbsp;s.</p>
+      <p class="claim">Every trial with <u class="sh">Safety Handshakes</u> <b class="r">stayed safe</b>. Collision avoidance takes effect in 35&nbsp;ms, as fast as without communication; semantic hazards, which guardians without communication never enforce, take effect in about 5&nbsp;s.</p>
       <div class="duo">
         <div>
           <h4>Time from hazard to effect</h4>
@@ -273,7 +273,7 @@
   </div>
 </section>
 
-<footer>Safety Handshakes &middot; 2026</footer>
+<footer><u class="sh">Safety Handshakes</u> &middot; 2026</footer>
 
 <div class="lightbox" id="lightbox" hidden>
   <button class="lb-close" aria-label="Close">&times;</button>
