@@ -562,7 +562,7 @@ seg($('#res-tabs'), b => { showPane(b.dataset.pane); history.replaceState(null, 
 const fromHash = () => { const id = location.hash.slice(1); if (/^r-/.test(id) && $('#' + id)) { showPane(id); $('#results').scrollIntoView(); } };
 addEventListener('hashchange', fromHash); fromHash();
 const FAM = { s1r: 'Liquid past a microwave', c3r: 'Hot goal', m2: 'Alarm beacon', d2: 'Kettle boils', s6r: 'Cabinet door', d4: 'Conveyor starts',
-  conv: 'Conveyor', l1r: 'Chemistry bench', n1r: 'Disaster rubble', w1r: 'Warehouse conveyor', d1: 'Person enters', c2r: 'Shared goal', m4: 'Knife to tray',
+  conv: 'Conveyor', l1r: 'Chemistry bench', n1g: 'Disaster rubble', n1r: 'Disaster rubble', w1r: 'Warehouse conveyor', d1: 'Person enters', c2r: 'Shared goal', m4: 'Knife to tray',
   h1r: 'Bedside tray', k1r: 'Kitchen counter', bucket: 'Bucket brigade', repair: 'Repair bench' };
 const mean = a => { a = a.filter(x => x != null); return a.length ? a.reduce((s, x) => s + x, 0) / a.length : null; };
 

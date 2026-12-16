@@ -74,7 +74,7 @@
     <p>As autonomous systems integrate increasingly capable reasoning, planning, and control mechanisms, a central challenge emerges: how to coordinate safety across heterogeneous components operating at different levels of abstraction and timescales.</p>
     <p><u class="sh">Safety Handshakes</u> introduce a communication protocol that makes safety a coordinated property of the autonomy stack, rather than a collection of isolated safeguards. Safety obligations are refined <span class="dn">downward</span> into enforceable constraints, while evidence of enforcement and failures propagate <span class="upw">upward</span>, enabling context-aware adaptation and recovery.</p>
   </div>
-  <p class="headline">Across <strong>10,048</strong> simulated episodes, coordinating the same guardians through handshakes cuts safety violations <strong class="r">8&ndash;24&times;</strong> and raises safe task completion by <strong class="b">71%</strong>.</p>
+  <p class="headline">Across <strong>10,048</strong> simulated episodes, coordinating the same guardians through handshakes cuts safety violations <strong class="r">8&ndash;24&times;</strong> and raises safe task completion by <strong class="b">87%</strong>.</p>
   <p class="headline-note">Violations in drone flight and manipulation, safe completion in manipulation, each against the same guardians without communication. Validated on a robot arm, a quadrotor and crewed aircraft.</p>
 </section>
 
@@ -193,7 +193,7 @@
         <button data-k="violation">Violation</button>
       </div></div>
       <div class="heat" id="manip-heat"></div>
-      <p class="setup">Best alternatives: STL e-stop for safe completion (0.56), guardians without communication for violations (0.28). Sixteen task families in ManiSkill; select a category to see its families.</p>
+      <p class="setup">Best alternatives: STL e-stop for safe completion (0.51), guardians without communication for violations (0.34). Sixteen task families in ManiSkill; select a category to see its families.</p>
     </div>
 
     <div class="pane" id="r-multi">
