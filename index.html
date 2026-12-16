@@ -74,13 +74,8 @@
     <p>As autonomous systems integrate increasingly capable reasoning, planning, and control mechanisms, a central challenge emerges: how to coordinate safety across heterogeneous components operating at different levels of abstraction and timescales.</p>
     <p><u class="sh">Safety Handshakes</u> introduce a communication protocol that makes safety a coordinated property of the autonomy stack, rather than a collection of isolated safeguards. Safety obligations are refined <span class="dn">downward</span> into enforceable constraints, while evidence of enforcement and failures propagate <span class="upw">upward</span>, enabling context-aware adaptation and recovery.</p>
   </div>
-  <figure class="shift" id="shift">
-    <div class="row r" data-a="0.283" data-b="0.012"><span class="lab">Safety violations, manipulation</span><span class="track"><i class="seg"></i><i class="dot from"></i><i class="dot to"></i></span><span class="tag">24&times; fewer</span></div>
-    <div class="row r" data-a="0.472" data-b="0.056"><span class="lab">Safety violations, drone flights</span><span class="track"><i class="seg"></i><i class="dot from"></i><i class="dot to"></i></span><span class="tag">8&times; fewer</span></div>
-    <div class="row b" data-a="0.506" data-b="0.867"><span class="lab">Safe task completion, manipulation</span><span class="track"><i class="seg"></i><i class="dot from"></i><i class="dot to"></i></span><span class="tag">+71%</span></div>
-    <figcaption><span><i class="k from"></i>same guardians, without communication</span><span><i class="k to"></i><u class="sh">Safety Handshakes</u></span></figcaption>
-    <p class="n">10,048 simulated episodes, plus hardware trials on a robot arm, a quadrotor and crewed aircraft.</p>
-  </figure>
+  <p class="headline">Across <strong>10,048</strong> simulated episodes, coordinating the same guardians through handshakes cuts safety violations <strong class="r">8&ndash;24&times;</strong> and raises safe task completion by <strong class="b">71%</strong>.</p>
+  <p class="headline-note">Violations in drone flight and manipulation, safe completion in manipulation, each against the same guardians without communication. Validated on a robot arm, a quadrotor and crewed aircraft.</p>
 </section>
 
 <!-- ============ protocol ============ -->

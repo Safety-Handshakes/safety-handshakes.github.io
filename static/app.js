@@ -898,4 +898,3 @@ json('static/data/aerial_results.json').then(A => {
 /* ---------- cite ---------- */
 $('#copy-bib').onclick = () => { navigator.clipboard.writeText($('#bib').innerText).then(() => { $('#copy-bib').textContent = 'Copied'; setTimeout(() => $('#copy-bib').textContent = 'Copy', 1600); }); };
 })();
-shiftIntro();

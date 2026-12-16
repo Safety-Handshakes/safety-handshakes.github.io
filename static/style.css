@@ -528,3 +528,11 @@ u.sh { text-decoration: underline; text-decoration-thickness: .06em; text-underl
 .shift figcaption .to { background: linear-gradient(90deg, #D8343A 50%, var(--blue) 50%); }
 .shift .n { text-align: center; margin: 22px 0 0; font-size: 15.5px; color: var(--ink-2); }
 @media (max-width: 720px) { .shift .row { grid-template-columns: 1fr 74px; gap: 10px; } .shift .lab { grid-column: 1 / -1; text-align: left; } .shift .tag { font-size: 19px; } }
+
+/* headline result: one sentence */
+.headline { max-width: 900px; margin: 48px auto 0; padding: 0 24px; text-align: center; font-size: 28px; line-height: 1.4; font-weight: 500; color: var(--ink); letter-spacing: -.01em; }
+.headline strong { font-weight: 700; }
+.headline strong.r { color: #D8343A; }
+.headline strong.b { color: var(--blue); }
+.headline-note { max-width: 760px; margin: 14px auto 0; padding: 0 24px; text-align: center; font-size: 15px; color: var(--ink-3); }
+@media (max-width: 640px) { .headline { font-size: 22px; } }
