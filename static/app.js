@@ -46,6 +46,11 @@ const seg = (root, onPick) => root.addEventListener('click', e => {
   $$('button', root).forEach(x => x.classList.toggle('on', x === b)); onPick(b);
 });
 
+/* ---------- headline results: each dot slides from the baseline to ours ---------- */
+const shiftIntro = () => { const f = $('#shift'); if (!f) return;
+  $$('.row', f).forEach(r => { r.style.setProperty('--a', r.dataset.a * 100 + '%'); r.style.setProperty('--b', r.dataset.a * 100 + '%'); });
+  once(f, () => $$('.row', f).forEach((r, k) => setTimeout(() => { r.style.setProperty('--b', r.dataset.b * 100 + '%'); r.classList.add('go'); }, 300 + k * 380)), { threshold: .5 });
+};
 /* ---------- top bar, reveal, counters ---------- */
 { const f = new URLSearchParams(location.search).get('focus'); if (f && document.getElementById(f)) { document.body.classList.add('focus'); document.getElementById(f).closest('section').classList.add('keep'); } }
 const topbar = $('#topbar');
@@ -893,3 +898,4 @@ json('static/data/aerial_results.json').then(A => {
 /* ---------- cite ---------- */
 $('#copy-bib').onclick = () => { navigator.clipboard.writeText($('#bib').innerText).then(() => { $('#copy-bib').textContent = 'Copied'; setTimeout(() => $('#copy-bib').textContent = 'Copy', 1600); }); };
 })();
+shiftIntro();

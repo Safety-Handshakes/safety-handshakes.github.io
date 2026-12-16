@@ -74,11 +74,13 @@
     <p>As autonomous systems integrate increasingly capable reasoning, planning, and control mechanisms, a central challenge emerges: how to coordinate safety across heterogeneous components operating at different levels of abstraction and timescales.</p>
     <p><u class="sh">Safety Handshakes</u> introduce a communication protocol that makes safety a coordinated property of the autonomy stack, rather than a collection of isolated safeguards. Safety obligations are refined <span class="dn">downward</span> into enforceable constraints, while evidence of enforcement and failures propagate <span class="upw">upward</span>, enabling context-aware adaptation and recovery.</p>
   </div>
-  <div class="stats-v2">
-    <div><strong data-count="10048">10,048</strong><b>Simulated episodes</b><span>Complemented by real-world validation on a robotic arm, a quadrotor, and crewed aircraft.</span></div>
-    <div><strong>8&ndash;24&times;</strong><b>Reduction in safety violations</b><span>Across simulated drone flight and manipulation, compared to identical guardians operating independently.</span></div>
-    <div><strong>+71%</strong><b>Increase in safe task completion</b><span>In robotic manipulation compared to identical guardians operating independently.</span></div>
-  </div>
+  <figure class="shift" id="shift">
+    <div class="row r" data-a="0.283" data-b="0.012"><span class="lab">Safety violations, manipulation</span><span class="track"><i class="seg"></i><i class="dot from"></i><i class="dot to"></i></span><span class="tag">24&times; fewer</span></div>
+    <div class="row r" data-a="0.472" data-b="0.056"><span class="lab">Safety violations, drone flights</span><span class="track"><i class="seg"></i><i class="dot from"></i><i class="dot to"></i></span><span class="tag">8&times; fewer</span></div>
+    <div class="row b" data-a="0.506" data-b="0.867"><span class="lab">Safe task completion, manipulation</span><span class="track"><i class="seg"></i><i class="dot from"></i><i class="dot to"></i></span><span class="tag">+71%</span></div>
+    <figcaption><span><i class="k from"></i>same guardians, without communication</span><span><i class="k to"></i><u class="sh">Safety Handshakes</u></span></figcaption>
+    <p class="n">10,048 simulated episodes, plus hardware trials on a robot arm, a quadrotor and crewed aircraft.</p>
+  </figure>
 </section>
 
 <!-- ============ protocol ============ -->
