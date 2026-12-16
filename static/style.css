@@ -450,3 +450,7 @@ body.focus section.block.keep { display: block; }
 .keys b { color: var(--ink); font-weight: 600; }
 .keys b .dn, .keys b .upw { color: var(--blue); font-weight: 600; }
 @media (max-width: 760px) { .keys { grid-template-columns: 1fr; } }
+.keys { gap: 14px 36px; }
+.keys p { color: var(--ink-3); }
+.keys p b { display: inline-block; margin-bottom: 4px; font-size: 17px; }
+.keys .dn, .keys .upw { color: var(--blue); font-weight: 500; }
