@@ -492,3 +492,9 @@ body { font-size: 18px; }
 #watch .big-play svg { width: 32px; height: 32px; fill: #fff; margin-left: 4px; }
 #watch .big-play:hover { transform: translate(-50%, -50%) scale(1.08); }
 #watch .big-play.hide { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .3s, visibility 0s .3s; }
+/* explainer play mark: a plain blue triangle */
+.reel .thumb .play { width: auto; height: auto; background: none; box-shadow: none; border-radius: 0; }
+.reel .thumb .play svg { width: 34px; height: 34px; fill: var(--blue); margin: 0; filter: drop-shadow(0 1px 3px rgba(255,255,255,.9)) drop-shadow(0 2px 6px rgba(31,45,82,.25)); }
+.reel button:hover .thumb .play { background: none; }
+.reel button .thumb video.ready ~ .play { opacity: 0; }
+.reel button:hover .thumb .play { opacity: 1; }

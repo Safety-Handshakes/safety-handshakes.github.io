@@ -487,6 +487,7 @@ const REEL = [
   ['s1r', 'Liquid past a microwave', 'A carton blocks the direct path, and one detour passes over a microwave.'],
   ['bucket_held', 'Bucket brigade', 'A burning pan may only be set down on a heat-resistant trivet.'],
   ['repair', 'Repair bench', 'A humanoid must lift a fallen monitor before the arm slides the board out.']];
+const PT = { m4: .6, d1: .6, d4: .6, m2: .45, d2: .45, s1r: .45, bucket_held: .3, repair: .45 };   // preview start, as a fraction of the clip (matches the poster)
 (function reel() {
   const r = $('#reel'), lb = $('#lightbox'), lv = $('#lb-video');
   REEL.forEach(([id, t, d]) => {
@@ -495,9 +496,9 @@ const REEL = [
       el('div', { class: 'thumb' }, [el('img', { src: `static/video/posters/${id}.jpg`, alt: '', loading: 'lazy' }), vid,
         el('span', { class: 'play', html: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>' })]),
       el('span', { class: 't', text: t }), el('span', { class: 'd', text: d })]);
-    b.onmouseenter = () => { if (!vid.src) vid.src = `static/video/explainers/${id}.mp4`; vid.oncanplay = () => vid.classList.add('ready'); vid.currentTime = 4; vid.play().catch(() => {}); };
+    b.onmouseenter = () => { if (!vid.src) vid.src = `static/video/explainers/${id}.mp4`; vid.oncanplay = () => vid.classList.add('ready'); vid.onloadedmetadata = () => { vid.currentTime = vid.duration * (PT[id] || .4); }; vid.play().catch(() => {}); };
     b.onmouseleave = () => { if (!b.vis) vid.pause(); };
-    new IntersectionObserver(es => es.forEach(e => { b.vis = e.isIntersecting; if (b.vis) { if (!vid.src) { vid.src = `static/video/explainers/${id}.mp4`; vid.oncanplay = () => vid.classList.add('ready'); vid.currentTime = 4; } vid.play().catch(() => {}); } else vid.pause(); }), { threshold: .6 }).observe(b);
+    new IntersectionObserver(es => es.forEach(e => { b.vis = e.isIntersecting; if (b.vis) { if (!vid.src) { vid.src = `static/video/explainers/${id}.mp4`; vid.oncanplay = () => vid.classList.add('ready'); vid.onloadedmetadata = () => { vid.currentTime = vid.duration * (PT[id] || .4); }; } vid.play().catch(() => {}); } else vid.pause(); }), { threshold: .6 }).observe(b);
     b.onclick = () => { lv.src = `static/video/explainers/${id}.mp4`; $('#lb-caption').textContent = `${t}. ${d}`; lb.hidden = false; lv.play().catch(() => {}); };
     r.append(b);
   });
