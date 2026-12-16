@@ -83,12 +83,14 @@
   <div class="measure">
     <h2>Method</h2>
     <p class="lede">Semantic reasoners determine <i>what</i> must be protected, faster safety mechanisms determine <i>whether</i> an action is admissible, and the protocol determines <i>when</i> requirements must be established, revised or retired.</p>
-    <ul class="points">
-      <li>Guardians refine versioned assume&ndash;guarantee obligations <span class="dn">downward</span> into constraints each layer can enforce.</li>
-      <li>They report assumption failures, interventions and infeasibilities <span class="upw">upward</span>, so obligations are revised during operation.</li>
-      <li>An update takes effect only after every guardian enforcing it acknowledges it, and relaxing a constraint requires explicit authority.</li>
-      <li>Timing deadlines decide which layer handles each hazard.</li>
-    </ul>
+    <div class="tenets">
+      <p><b>Two hierarchies.</b> The autonomy stack passes goals and commands down as usual. A parallel assurance hierarchy attaches a safety guardian and monitors to each of its layers.</p>
+      <p><b>Handshakes are contracts.</b> Each handshake is a versioned assume&ndash;guarantee contract with its own monitors, enforcer and fallback. A command runs only if it satisfies every active handshake; otherwise the fallback takes over.</p>
+      <p><b>Refined <span class="dn">downward</span>.</b> A parent obligation is split into children that lower guardians can enforce, and together the children must guarantee the parent.</p>
+      <p><b>Reported <span class="upw">upward</span>.</b> When evidence goes stale or an assumption fails, the guardian applies its fallback and reports the failure up, without dropping the obligation.</p>
+      <p><b>Placed by deadline.</b> A guardian may hold an obligation only if it can detect, decide and act before the hazard becomes irrecoverable. A hand entering the workspace goes to the controller&rsquo;s guardian; a semantic hazard can wait for the reasoner.</p>
+      <p><b>Updates never weaken safety by accident.</b> Tightening is always allowed. Relaxing needs explicit authority and stops at a floor, and while an update is pending, enforcers apply both the old and the new constraints.</p>
+    </div>
   </div>
   <div class="protocol">
     <div class="seg" role="tablist" id="proto-mode">

@@ -440,3 +440,8 @@ body.focus section.block.keep { display: block; }
 .points li { position: relative; padding-left: 22px; }
 .points li::before { content: ''; position: absolute; left: 4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
 .points { margin-top: 18px; }
+.tenets { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 40px; margin: 22px 0 34px; }
+.tenets p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--ink-3); }
+.tenets b { color: var(--ink); font-weight: 600; }
+.tenets b .dn, .tenets b .upw { color: var(--blue); font-weight: 600; }
+@media (max-width: 720px) { .tenets { grid-template-columns: 1fr; } }
