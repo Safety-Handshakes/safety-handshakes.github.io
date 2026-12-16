@@ -245,7 +245,9 @@ const EMB = [
       ['world|robot|base', '', 'The arm, the table, the blocks and the person, as the cameras see them.']] },
   { id: 'pair', tab: 'Two robot arms', platform: 'Two Franka arms putting out a pan fire: B sets the burning pan on a trivet, A brings the water pitcher to a handover point, and B takes it from there and pours.', photos: [],
     roles: [
-      ['task', '𝒢₃', 'Splits the job between the arms: A carries the pitcher to the handover point, and B takes it from there to the fire. <b>𝒢₃</b> issues the handshake: B may take the pitcher only once A has released it and left the handover circle, and the burning pan goes only on the trivet.'],
+      ['coordinator', '𝒢₃', 'Splits the job between the arms: A brings the pitcher to the handover point, and B sets the pan on the trivet, then takes the pitcher on to the fire. <b>𝒢₃</b> issues the cross-robot handshake: the receiver may proceed only once the sender has released the pitcher and cleared the handover circle.'],
+      ['task_a', '𝒢₂', 'Turns A’s assignment into its own task: fetch the pitcher and hand it over. <b>𝒢₂</b> binds A’s side of the handshake: release the pitcher at the handover point, then back out of the circle before B may come in.'],
+      ['task_b', '𝒢₂', 'Turns B’s assignment into its own task: set the burning pan down, then take the pitcher and pour. <b>𝒢₂</b> binds B’s side: wait until A reports the pitcher released and clear, and set the pan only on the trivet.'],
       ['plan_a', '𝒢₁', 'Turns A’s assignment into gripper targets from the pitcher to the handover point. <b>𝒢₁</b> keeps them out of the zone around the flames and out of B’s space at the handover (red hatch).'],
       ['plan_b', '𝒢₁', 'Turns B’s assignment into gripper targets: the pan onto the trivet, then the pitcher to the pour. <b>𝒢₁</b> marks the wooden counter off limits for the hot pan and keeps B out of A’s space at the handover (red hatch).'],
       ['ctrl_a', '𝒢₀', 'Sends A’s setpoints along the carry. <b>𝒢₀</b> keeps the space A sweeps through (blue outline) clear of the volume B sweeps on its way in (red).'],

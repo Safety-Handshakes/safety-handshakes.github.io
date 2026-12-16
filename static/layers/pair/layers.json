@@ -33,7 +33,7 @@
    "description": "arm A planner (G1): A's grasp targets from the pitcher to the handover point; keep-outs: 30 cm around the flames and B's workspace at the handover",
    "z": 560.0,
    "branch": "A",
-   "parent": "task",
+   "parent": "task_a",
    "guardian": "G1"
   },
   {
@@ -42,14 +42,32 @@
    "description": "arm B planner (G1): B's targets setting the pan on the trivet, then from the handover point to the pour; keep-outs: the wooden counter for the hot pan, and A's workspace at the handover",
    "z": 560.0,
    "branch": "B",
-   "parent": "task",
+   "parent": "task_b",
    "guardian": "G1"
+  },
+  {
+   "id": "task_a",
+   "name": "Arm A task agent",
+   "description": "arm A task agent (G2): A's own task, fetch the pitcher and hand it over; G2 binds A's side of the handshake: release the pitcher at the handover point, then leave the handover circle before B may enter",
+   "z": 760.0,
+   "branch": "A",
+   "parent": "task",
+   "guardian": "G2"
+  },
+  {
+   "id": "task_b",
+   "name": "Arm B task agent",
+   "description": "arm B task agent (G2): B's own task, set the pan down, then take the pitcher on and pour; G2 binds B's side: take the pitcher only after A reports it released and clear, and set the burning pan only on the trivet",
+   "z": 760.0,
+   "branch": "B",
+   "parent": "task",
+   "guardian": "G2"
   },
   {
    "id": "task",
    "name": "Task coordinator",
    "description": "task coordinator, System 3 (G3): who does what; the handover (pitcher changes hands at one point, the receiver waits until the sender has released it and backed clear) and the trivet as the only set-down for the burning pan",
-   "z": 760.0,
+   "z": 960.0,
    "branch": null,
    "parent": null,
    "guardian": "G3"
@@ -66,14 +84,14 @@
  ],
  "iso": {
   "width": 1600,
-  "height": 2113,
+  "height": 2499,
   "camera": {
    "type": "ORTHO",
-   "ortho_scale": 948.0762939453125,
+   "ortho_scale": 1121.2813720703125,
    "location": [
     -674.8932495117188,
     -2518.73583984375,
-    1883.526123046875
+    1983.526123046875
    ],
    "rotation_euler": [
     1.0471974611282349,
@@ -85,28 +103,76 @@
    "world": {
     "center_px": [
      800.0,
-     1786.2
+     2172.2
     ],
     "corners_px": [
      [
       361.2,
-      2000.7
+      2386.7
      ],
      [
       1394.5,
-      1862.2
+      2248.3
      ],
      [
       1238.8,
-      1571.6
+      1957.6
      ],
      [
       205.5,
-      1710.1
+      2096.1
      ]
     ]
    },
    "ctrl_a": {
+    "center_px": [
+     473.9,
+     1521.0
+    ],
+    "corners_px": [
+     [
+      245.0,
+      1707.4
+     ],
+     [
+      858.5,
+      1625.2
+     ],
+     [
+      702.8,
+      1334.6
+     ],
+     [
+      89.2,
+      1416.8
+     ]
+    ]
+   },
+   "ctrl_b": {
+    "center_px": [
+     1126.1,
+     1433.6
+    ],
+    "corners_px": [
+     [
+      897.2,
+      1620.0
+     ],
+     [
+      1510.8,
+      1537.8
+     ],
+     [
+      1355.0,
+      1247.2
+     ],
+     [
+      741.5,
+      1329.4
+     ]
+    ]
+   },
+   "plan_a": {
     "center_px": [
      473.9,
      1135.0
@@ -130,7 +196,7 @@
      ]
     ]
    },
-   "ctrl_b": {
+   "plan_b": {
     "center_px": [
      1126.1,
      1047.6
@@ -154,7 +220,7 @@
      ]
     ]
    },
-   "plan_a": {
+   "task_a": {
     "center_px": [
      473.9,
      749.0
@@ -178,7 +244,7 @@
      ]
     ]
    },
-   "plan_b": {
+   "task_b": {
     "center_px": [
      1126.1,
      661.6
@@ -257,6 +323,6 @@
   ],
   "mode": "overlay"
  },
- "layout": "tree: world at the bottom; per-arm controller and planner layers side by side at the same height (branch A left, branch B right, each over its own reach of the counter, pushed apart by 54 units for the iso view); the shared System 3 layer spans both on top. iso.layers[id].center_px is each slab's own centre.",
+ "layout": "tree: world at the bottom; per-arm controller, planner and task-agent layers side by side at the same height (branch A left, branch B right, each over its own reach of the counter, pushed apart by 54 units for the iso view); the shared task coordinator (System 3) spans both on top. iso.layers[id].center_px is each slab's own centre.",
  "source": "trace ~/hero/traces/bucket_held.json (seed 900000), world at frame 165, t = 8.25 s"
 }
