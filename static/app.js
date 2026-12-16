@@ -58,7 +58,7 @@ secs.forEach(s => navObs.observe(s));
 const once = (node, fn, opts = { threshold: .25 }) => {
   const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fn(); o.disconnect(); } }), opts); o.observe(node);
 };
-$$('.block > .measure, .stats').forEach(n => { n.classList.add('reveal'); once(n, () => n.classList.add('in'), { threshold: .15 }); });
+$$('.block > .measure, .stats, .stats-v2').forEach(n => { n.classList.add('reveal'); once(n, () => n.classList.add('in'), { threshold: .15 }); });
 $$('.stats .shrink').forEach(n => once(n, () => n.classList.add('go'), { threshold: .6 }));
 $$('[data-from]').forEach(n => once(n, () => {
   const a = +n.dataset.from, b = +n.dataset.to, suf = n.dataset.suffix || '', t0 = performance.now();
