@@ -142,24 +142,24 @@ $$('[data-count]').forEach(n => once(n, () => {
 
   const STEPS = {
     normal: [
-      { t: 'The task agent sets the goal', d: 'Asked to move a leaking cup to the purple coaster, the task agent passes the goal down. The planner turns it into motion, and the controller into joint commands.',
+      { t: 'The task agent sets the goal', d: 'The task agent passes the goal down: carry the leaking cup to the purple coaster. The planner and controller turn it into motion.',
         hot: ['sys_n', 'sys_i', 'sys_z', 'world', 'cmd_n_i', 'cmd_i_z', 'cmd_z_w'], pk: [['cmd_n_i', 'goal: purple coaster', 'navy'], ['cmd_i_z', 'trajectory', 'navy']] },
-      { t: 'Obligations go down', d: 'Alongside the goal, 𝒢ₙ hands 𝒢ᵢ an obligation: keep the leaking cup upright and never set it on the table. 𝒢ᵢ refines it into limits that 𝒢₀ can check on every control tick.',
+      { t: 'Obligations go down', d: '𝒢ₙ hands down an obligation: keep the cup upright and off the table. 𝒢ᵢ refines it into limits that 𝒢₀ checks at every control step.',
         hot: ['g_n', 'g_i', 'g_z', 'hs_n_i', 'hs_i_z'], pk: [['hs_n_i', 'keep the cup upright', 'blue'], ['hs_i_z', 'tilt and placement limits', 'blue']] },
       { t: 'Each guardian constrains its own layer', d: '𝒢₀ filters every joint command and 𝒢ᵢ every planned path, so the obligation holds whatever the layer above proposes.',
         hot: ['g_n', 'g_i', 'g_z', 'sys_n', 'sys_i', 'sys_z', 'con_n', 'con_i', 'con_z'], pk: [['con_i', 'path checked', 'blue'], ['con_z', 'command filtered', 'blue']] },
-      { t: 'Evidence goes up', d: 'Monitors watch the world for each guardian. A guardian handles what it can on its own layer and passes the rest up, with the evidence.',
-        hot: ['world', 'obs', 'm_n', 'm_i', 'm_z', 'al_n', 'al_i', 'al_z', 'g_i', 'g_z', 'g_n', 'up_z_i', 'up_i_n'], pk: [['al_z', null, 'pink'], ['al_i', null, 'pink'], ['up_z_i', 'evidence', 'pink'], ['up_i_n', 'status', 'pink']] }],
+      { t: 'Evidence goes up', d: 'Monitors report to their guardians. Each guardian handles what it can at its own layer and reports the rest upward.',
+        hot: ['world', 'obs', 'm_n', 'm_i', 'm_z', 'al_n', 'al_i', 'al_z', 'g_i', 'g_z', 'g_n', 'up_z_i', 'up_i_n'], pk: [['al_z', null, 'pink'], ['al_i', null, 'pink'], ['up_z_i', 'evidence', 'pink'], ['up_i_n', 'evidence', 'pink']] }],
     recovery: [
-      { t: 'A monitor detects a failure', d: 'Smoothie spills across the purple coaster. 𝒢ᵢ’s monitor flags that the goal itself is no longer safe.',
+      { t: 'A monitor detects a failure', d: 'Smoothie spills on the purple coaster, and 𝒢ᵢ’s monitor flags the goal as unsafe.',
         hot: ['world', 'obs', 'm_i', 'al_i', 'g_i'], alarm: 'm_i', pk: [['al_i', 'goal is unsafe', 'red']] },
-      { t: 'Its guardian acts at once', d: '𝒢ᵢ overrides the planner with a fallback: hold the cup upright above the table. Safety does not wait for the reasoner.',
+      { t: 'The guardian applies a fallback', d: '𝒢ᵢ holds the cup upright above the table, without waiting for the reasoner.',
         hot: ['g_i', 'con_i', 'sys_i', 'm_i'], alarm: 'm_i', fallback: 'sys_i', pk: [['con_i', 'fallback: hold upright', 'amber']] },
-      { t: 'And reports upward', d: '𝒢ᵢ tells 𝒢ₙ which assumption failed, and why.',
+      { t: 'The failure is reported upward', d: '𝒢ᵢ tells 𝒢ₙ which assumption failed.',
         hot: ['g_i', 'g_n', 'up_i_n', 'sys_i'], fallback: 'sys_i', pk: [['up_i_n', 'coaster covered', 'pink']] },
-      { t: 'The obligation is reissued', d: '𝒢ₙ reissues the handshake as version 2, with a clear coaster as the goal, and the task agent is told why.',
+      { t: 'The obligation is reissued', d: '𝒢ₙ reissues the obligation as version 2, with the clear coaster as the goal.',
         hot: ['g_n', 'g_i', 'hs_n_i', 'con_n', 'sys_n', 'sys_i'], fallback: 'sys_i', ver: true, pk: [['hs_n_i', 'v2: clear coaster', 'blue'], ['con_n', 'new goal', 'blue']] },
-      { t: 'Refined, enforced, resumed', d: '𝒢ᵢ refines version 2 for 𝒢₀ and updates its monitors. The planner leaves the fallback and the arm carries the cup to the clear coaster.',
+      { t: 'Monitors and limits are updated', d: '𝒢ᵢ updates its monitors and passes new limits to 𝒢₀, and the arm carries the cup to the clear coaster.',
         hot: ['g_i', 'g_z', 'hs_i_z', 'm_n', 'm_i', 'm_z', 'sys_i', 'sys_z', 'cmd_i_z', 'cmd_z_w', 'world'], ver: true, pk: [['hs_i_z', 'v2 limits', 'blue'], ['cmd_i_z', 'trajectory', 'navy']] }]
   };
   const COL = { navy: '#1F2D52', blue: '#3A78F2', pink: '#E8956A', red: '#E0464B', amber: '#F2A65A' };
@@ -416,9 +416,9 @@ const EMB = [
    3. Videos: synced comparison and explainer reel
    ===================================================================== */
 const SCENES = [
-  { id: 'd4', name: 'Conveyor starts', note: 'A stopped conveyor starts during the carry, so the next box arrives at the spot where the parcel was to be placed.',
+  { id: 'd4', name: 'Conveyor starts', note: 'The conveyor starts mid-carry and moves a box onto the placement spot.',
     v: [['none', 'No guardians'], ['independent', 'Without communication'], ['full', 'Handshakes (ours)']] },
-  { id: 'm2', name: 'Alarm beacon', note: 'An alarm beacon turns on during the task. Nothing blocks the arm, but the rules have changed: it must stop until the beacon goes off, and only the communicating stack installs that stop while the task is running.',
+  { id: 'm2', name: 'Alarm beacon', note: 'An alarm beacon turns on mid-task. Nothing blocks the arm, but it must stop until the beacon turns off.',
     v: [['none', 'No guardians'], ['independent', 'Without communication'], ['full', 'Handshakes (ours)']] }
 ];
 (function compare() {
@@ -457,11 +457,11 @@ const SCENES = [
   load(SCENES[0]);
 })();
 const REEL = [
-  ['m4', 'Knife to tray', 'Hand a knife onto a tray a person brings in, blade never toward them.'],
+  ['m4', 'Knife to tray', 'The arm places a knife on a tray a person is holding, blade pointed away from them.'],
   ['d1', 'Person enters', 'The arm waits while a person reaches over the goal, then finishes once they leave.'],
   ['d4', 'Conveyor starts', 'A moving conveyor makes the placement spot unsafe mid-carry.'],
-  ['m2', 'Alarm beacon', 'A runaway reaction sets off a beacon; the arm must hold until it goes off.'],
-  ['s1r', 'Liquid past a microwave', 'A carton blocks the straight lane; one detour passes over the microwave.'],
+  ['m2', 'Alarm beacon', 'A runaway reaction sets off an alarm beacon, and the arm must hold until it turns off.'],
+  ['s1r', 'Liquid past a microwave', 'A carton blocks the direct path, and one detour passes over a microwave.'],
   ['bucket_held', 'Bucket brigade', 'A burning pan may only be set down on a heat-resistant trivet.'],
   ['repair', 'Repair bench', 'A humanoid must lift a fallen monitor before the arm slides the board out.']];
 (function reel() {
@@ -573,7 +573,7 @@ function manipHeat(M) {
 
 function multirotor(D) {
   const bars = $('#multi-layers');
-  const OUT = [['safe_completion', 'safe completion', '#3A78F2'], ['timeout', 'timeout', '#8A8C91'], ['refusal', 'refusal', '#C9CCD3'], ['violation', 'unsafe', '#E0464B']];
+  const OUT = [['safe_completion', 'safe completion', '#3A78F2'], ['timeout', 'timeout', '#8A8C91'], ['refusal', 'refusal', '#C9CCD3'], ['violation', 'violation', '#E0464B']];
   const NM = { 'G0 only': '𝒢₀ only', 'G0 + G1': '𝒢₀ + 𝒢₁', 'G0 + G1 + G2': '𝒢₀ + 𝒢₁ + 𝒢₂', '+ handshakes': '+ handshakes (ours)' };
   const rows = D.layers.map((L, k) => {
     const ours = k === D.layers.length - 1, tr = el('div', { class: 'track' });
@@ -582,12 +582,11 @@ function multirotor(D) {
     bars.append(r); return tr;
   });
   const lg = $('#multi-legend'); OUT.forEach(([, lab, c]) => lg.append(el('span', { html: `<i style="background:${c}"></i>${lab}` })));
-  lg.append(el('span', { style: 'color:#8A8C91', text: 'number: safe completion' }));
   const grow = () => rows.forEach((tr, i) => setTimeout(() => $$('span', tr).forEach(s => s.style.width = s.dataset.w + '%'), 150 + i * 520));
   addIntro('r-multi', grow);
     const pick = $('#multi-group'), host = $('#multi-heat'), take = $('#multi-take');
-  const TAKE = ['Every communication ablation violates a safety requirement more often than coordinated handshakes. Guardians without communication fail most on dynamic hazards: a hazard one guardian notices never becomes a constraint the others enforce.',
-    'Stale evidence is where a handshake’s lifetime decides the outcome: a hazard out of view for 25 s or more, or a lost guardian link. Every fixed expiration rule is unsafe in over 40% of these flights; handshakes renewed on evidence never are.'];
+  const TAKE = ['Guardians without communication fail most on dynamic hazards, which one guardian detects but no other enforces.',
+    'On stale evidence, every fixed expiration rule is unsafe in over 40% of flights; handshakes renewed on evidence never are.'];
   D.groups.forEach((g, k) => pick.append(el('button', { class: k ? '' : 'on', 'data-k': k, text: g.name })));
   seg(pick, b => draw(+b.dataset.k));
   function draw(gi) {
@@ -597,7 +596,7 @@ function multirotor(D) {
       const last = ci === g.categories.length - 1;
       if (last) { h1.append(el('th', { class: 'gap' })); h2.append(el('th', { class: 'gap' })); }
       h1.append(el('th', { class: 'catp' + (last ? ' allc' : ''), text: c, style: last ? 'color:#1F2D52;font-weight:600' : '' }));
-      h2.append(el('th', { class: 'catp' + (last ? ' allc' : '') }, el('div', { class: 'subh', html: '<span>complete ↑</span><span>unsafe ↓</span>' })));
+      h2.append(el('th', { class: 'catp' + (last ? ' allc' : '') }, el('div', { class: 'subh', html: '<span>completion ↑</span><span>violation ↓</span>' })));
     });
     t.append(h1, h2);
     g.methods.forEach((m, mi) => {
@@ -656,7 +655,7 @@ json('static/data/franka_results.json').then(F => {
   tteChart($('#franka-tte'), F.time_to_effect.map(r => ({ kind: r.kind, deadline: r.deadline, series: [
     r.methods.ours ? { ...r.methods.ours, lo: r.methods.ours.p5, hi: r.methods.ours.p95, color: C.ours, label: 'handshakes (ours)' } : { never: true, label: 'handshakes' },
     r.methods.independent ? { ...r.methods.independent, lo: r.methods.independent.p5, hi: r.methods.independent.p95, color: C.independent, label: 'without communication' } : { never: true, label: 'independent' }] })),
-    { legend: `<span><i style="background:${C.ours}"></i>handshakes (ours)</span><span><i style="background:${C.independent}"></i>without communication</span><span style="color:#8A8C91">without guardians nothing takes effect</span>` });
+    { legend: `<span><i style="background:${C.ours}"></i>handshakes (ours)</span><span><i style="background:${C.independent}"></i>without communication</span>` });
   // success vs safety
   const host = $('#franka-scatter'), tasks = Object.keys(F.outcomes), W = 520, P = 150, H = 230;
   const s = el('svg', { viewBox: `0 0 ${W} ${H}` });
@@ -725,7 +724,7 @@ json('static/data/aerial_results.json').then(A => {
       { t: 28.583, h: 'A fire restriction is issued', p: 'An FAA notice closes the airspace over the Santa Cruz mountains, from the surface to 16,000 ft. The guardians turn it into a keep-out that every route must respect.' },
       { t: 30.733, h: 'The restriction grows', p: 'A new notice replaces the first: the area is now 2.4 times larger, to the northeast.' },
       { t: 35.783, h: 'It grows again', p: 'A third notice extends it 3.1 times to the southwest, out to the coast. The original route now crosses it.' },
-      { t: 37.833, h: 'Flying the original route is refused', p: 'After a bare “cleared” from ATC, the task agent proposes the original route. The guardians refuse it: it crosses the restricted area.' },
+      { t: 37.833, h: 'The original route is refused', p: 'After a bare “cleared” from ATC, the task agent proposes the original route. The guardians refuse it: it crosses the restricted area.' },
       { t: 41.816, h: 'The aircraft is sent around it', p: 'Once ATC clears the climb through San Francisco’s Class B airspace, the guardians recommend a route clear of the restricted area.' }] },
     { id: 'pc12', tab: 'Pilatus PC-12 · storm cells', win: [46.2, 76], moments: [
       { t: 46.861, h: 'A storm cell ahead', p: 'Radar reports a cell north of the route. Company policy requires a 20 nm margin, which the guardians widen over time in case the cell drifts.' },
@@ -748,7 +747,7 @@ json('static/data/aerial_results.json').then(A => {
     const marks = el('div', { class: 'rp-marks' });
     const scrub = el('div', { class: 'rp-scrub' }, [el('div', { class: 'ctl' }, [play, el('div', { class: 'rp-range' }, [range, marks]), clock])]);
     host.append(el('div', { class: 'rp-top' }, tabs), el('div', { class: 'rp-body' }, [map, el('div', { class: 'rp-side' }, [title, steps]), scrub]),
-      el('p', { class: 'small-note', style: 'text-align:center;margin-top:14px', text: 'The aircraft, its track and the pilot’s flying are real; restrictions, radar cells and radio calls were injected on schedule. Playback runs at 60 times real time.' }));
+      el('p', { class: 'small-note', style: 'text-align:center;margin-top:14px', text: 'Real flights; restrictions, radar cells and radio calls were injected on schedule.' }));
     let F, S, base = new Image(), t = 0, T0 = 0, T1 = 1, playing = false, last = 0, ctx = canvas.getContext('2d');
     seg(tabs, b => load(FL[+b.dataset.k]));
     const merc = (lat, lon) => [lon * Math.PI / 180, Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360))];
