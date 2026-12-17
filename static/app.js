@@ -77,7 +77,7 @@ $$('[data-from]').forEach(n => once(n, () => {
     if (!r.ok) throw 0;
     media.addEventListener('mouseenter', () => { if (!hv.src) hv.src = url; hv.currentTime = 0; hv.play().then(() => media.classList.add('playing')).catch(() => {}); });
     media.addEventListener('mouseleave', () => { media.classList.remove('playing'); hv.pause(); });
-    const open = e => { e.preventDefault(); const lb = $('#lightbox'), lv = $('#lb-video'); lv.src = url; lv.muted = false; lv.controls = true; $('#lb-caption').innerHTML = '<u class="sh">Safety Handshakes</u> in three minutes.'; lb.hidden = false; lv.play().catch(() => {}); };
+    const open = e => { e.preventDefault(); const lb = $('#lightbox'), lv = $('#lb-video'); lv.src = url; lv.muted = false; lv.controls = true; $('#lb-caption').innerHTML = '<u class="sh">Safety Handshakes</u>: video overview.'; lv.poster = 'static/video/overview_poster.jpg'; lb.hidden = false; lv.play().catch(() => {}); };
     media.addEventListener('click', open); chip.addEventListener('click', open);
   }).catch(() => { chip.setAttribute('href', '#watch'); });
 })();
