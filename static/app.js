@@ -492,10 +492,16 @@ const REEL = [
   ['s1r', 'Liquid past a microwave', 'A carton blocks the direct path, and one detour passes over a microwave.'],
   ['bucket_held', 'Bucket brigade', 'A burning pan may only be set down on a heat-resistant trivet.'],
   ['repair', 'Repair bench', 'A humanoid must lift a fallen monitor before the arm slides the board out.']];
-const PT = { m4: .6, d1: .6, d4: .6, m2: .45, d2: .45, s1r: .45, bucket_held: .3, repair: .45 };   // preview start, as a fraction of the clip (matches the poster)
-(function reel() {
-  const r = $('#reel'), lb = $('#lightbox'), lv = $('#lb-video');
-  REEL.forEach(([id, t, d]) => {
+const REEL_DRONE = [
+  ['q_fire', 'Dumpster fire', 'A burning dumpster comes into view, and the drone routes around the no-go zone the guardians put over it.'],
+  ['q_deadline', 'Parade under a deadline', 'Running late, the drone drops low-priority zones over barricades but goes the long way round the crowd.'],
+  ['q_freeze', 'Planner freezes', 'The planner stops replanning on a path through a picnic, and the flight guardian refuses every command into the zone.'],
+  ['q_balloons', 'Balloon release', 'Floating balloons are fenced off at once, then released once the reasoner judges them harmless.'],
+  ['q_lookalike', 'Look-alike', 'Unsure about a hay bale on the route, the guardians slow the drone while it checks.']];
+const PT = { q_fire: .45, q_deadline: .45, q_freeze: .45, q_balloons: .45, q_lookalike: .45, m4: .6, d1: .6, d4: .6, m2: .45, d2: .45, s1r: .45, bucket_held: .3, repair: .45 };   // preview start, as a fraction of the clip (matches the poster)
+(function reels() {
+  const lb = $('#lightbox'), lv = $('#lb-video');
+  [['#reel', REEL], ['#reel-drone', REEL_DRONE]].forEach(([sel, list]) => { const r = $(sel); if (r) list.forEach(([id, t, d]) => {
     const vid = el('video', { muted: '', loop: '', playsinline: '', preload: 'none' }); vid.muted = true;
     const b = el('button', {}, [
       el('div', { class: 'thumb' }, [el('img', { src: `static/video/posters/${id}.jpg`, alt: '', loading: 'lazy' }), vid,
@@ -506,7 +512,7 @@ const PT = { m4: .6, d1: .6, d4: .6, m2: .45, d2: .45, s1r: .45, bucket_held: .3
     new IntersectionObserver(es => es.forEach(e => { b.vis = e.isIntersecting; if (b.vis) { if (!vid.src) { vid.src = `static/video/explainers/${id}.mp4`; vid.oncanplay = () => vid.classList.add('ready'); vid.onloadedmetadata = () => { vid.currentTime = vid.duration * (PT[id] || .4); }; } vid.play().catch(() => {}); } else vid.pause(); }), { threshold: .6 }).observe(b);
     b.onclick = () => { lv.src = `static/video/explainers/${id}.mp4`; $('#lb-caption').textContent = `${t}. ${d}`; lb.hidden = false; lv.play().catch(() => {}); };
     r.append(b);
-  });
+  }); });
   const close = () => { lv.pause(); lv.removeAttribute('src'); lv.load(); lb.hidden = true; };
   $('.lb-close').onclick = close; lb.onclick = e => { if (e.target === lb) close(); };
   addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) close(); });

@@ -540,3 +540,9 @@ u.sh { text-decoration: underline; text-decoration-thickness: .06em; text-underl
 .headline .tag-num small { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 9.5px; font-weight: 400; opacity: .8; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); line-height: 1; margin-top: -5px; }
 .headline { line-height: 1.45; padding-bottom: 4px; max-width: 1060px; }
 @media (max-width: 1060px) { .headline .wide-br { display: none; } }   /* fixed line breaks on desktop only; narrow screens wrap freely */
+
+/* drone reel: five clips, 3 + 2 centred */
+.reel.five { display: flex; flex-wrap: wrap; justify-content: center; }
+.reel.five button { width: calc((100% - 36px) / 3); }
+@media (max-width: 900px) { .reel.five button { width: calc((100% - 18px) / 2); } }
+@media (max-width: 640px) { .reel.five button { width: 100%; } }
